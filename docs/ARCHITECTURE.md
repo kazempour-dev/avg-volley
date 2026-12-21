@@ -48,9 +48,8 @@ Dependencies point one way: views → forms/services/selectors → models.
   Without a key, or while the API fails, it reads the public calendar, which has
   only dates and halls. `LeagueSync` keeps the outcome for the panel.
 - Official results replace official results, never one entered by a person.
-- The API's own documentation was offline when this was written. The format was
-  taken from two open-source clients (`touilleio/volley-manager-public-api`,
-  `sensslen/Senss.VolleyballScoresheet`) and is not yet proven with our key.
+- The API is documented at <https://api.volleyball.ch/docs>. On 2026-12-21 its
+  answers for our team matched every result and table row on the site.
 - The key is set on the server with `avg-league-key`.
 
 ## Documents, photos and consent

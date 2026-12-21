@@ -130,14 +130,14 @@ class SyncTests(LeagueTestCase):
 
 
 def api_game(game_id=418209, home=("SNVB M", 500), away=("Afghan VBC", 14137), sets=(), starts="2027-01-14 20:45:00"):
-    """One match in the form of api.volleyball.ch (numbers arrive as texts)."""
+    """One match in the form of api.volleyball.ch (checked against real answers)."""
     won = [sum(pair[side] > pair[1 - side] for pair in sets) for side in (0, 1)]
     return {
         "gameId": game_id, "playDate": starts, "group": {"groupId": 30036},
         "teams": {"home": {"teamId": home[1], "caption": home[0]}, "away": {"teamId": away[1], "caption": away[0]}},
         "hall": {"caption": "Collège de Candolle", "street": "Av. Mirany", "number": "", "zip": "1225",
                  "city": "Chêne-Bourg", "plusCode": "8FR8+22"},
-        "setResults": {str(n): {"home": str(h), "away": str(a)} for n, (h, a) in enumerate(sets, 1)} or [],
+        "setResults": [{"home": home_points, "away": away_points} for home_points, away_points in sets],
         "resultSummary": {"wonSetsHomeTeam": won[0], "wonSetsAwayTeam": won[1]} if sets else [],
     }
 
@@ -173,6 +173,11 @@ class ApiTests(LeagueTestCase):
         # Known teams were recognised although the API spells them differently.
         self.assertEqual((Team.objects.count(), Match.objects.filter(game_id=1).exists()), (teams, False))
         self.assertContains(self.client.get("/", **PUBLIC), "is-ours")
+
+    def test_numbered_sets_are_understood_too(self):
+        numbered = {str(n): {"home": str(h), "away": str(a)} for n, (h, a) in enumerate(self.LOST, 1)}
+        self.run_api(api_game(sets=self.LOST) | {"setResults": numbered})
+        self.assertEqual(self.result().sets, self.LOST)
 
     def test_repeating_changes_nothing(self):
         self.run_api(api_game(sets=self.LOST))

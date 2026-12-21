@@ -71,10 +71,10 @@ def fetch(path, key):
 
 
 def _sets(raw):
-    """{"1": {"home": "25", "away": "20"}, ...}; an empty list before the match."""
-    if not isinstance(raw, dict):
-        return ()
-    pairs = [(int(raw[number]["home"] or 0), int(raw[number]["away"] or 0)) for number in sorted(raw, key=int)]
+    """[{"home": 25, "away": 20}, ...], empty before the match; some versions number the sets."""
+    if isinstance(raw, dict):
+        raw = [raw[number] for number in sorted(raw, key=int)]
+    pairs = [(int(item["home"] or 0), int(item["away"] or 0)) for item in raw or []]
     return tuple(pair for pair in pairs if pair != (0, 0))
 
 
