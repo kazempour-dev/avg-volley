@@ -141,7 +141,7 @@ class MediaTests(ClubTestCase):
             response = self.client.get(f"/media/assets/{asset.pk}/", **PUBLIC)
             self.assertEqual(response["Content-Type"], "application/octet-stream")
             self.assertIn("attachment", response["Content-Disposition"])
-            response.close()
+            b"".join(response.streaming_content)  # close() would also drop the PostgreSQL connection
 
     def test_video_uses_a_video_element(self):
         self.asset(match=self.match, file=SimpleUploadedFile("clip.mp4", b"\0\0\0\x18ftypmp42"))
