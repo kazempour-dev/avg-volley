@@ -1,0 +1,8 @@
+{% extends 'club/base_v3.html' %}
+{% block content %}
+<div class="dashboard-head"><h1>{{ ui.roster }}</h1><p><a class="button" href="{% url 'dashboard-season-new' %}">{{ ui.add_season }}</a> <a class="button" href="{% url 'dashboard-player-new' %}">{{ ui.add_player }}</a> <a class="button" href="{% url 'dashboard-membership-new' %}">{{ ui.membership }}</a></p></div>
+<h2>{{ ui.seasons }}</h2><ul>{% for season in seasons %}<li>{{ season.name }}{% if season.active %} · active{% endif %}</li>{% empty %}<li>—</li>{% endfor %}</ul>
+<h2>{{ ui.players }}</h2><ul>{% for player in players %}<li>{{ player.name }}</li>{% empty %}<li>—</li>{% endfor %}</ul>
+<h2>{{ ui.roster }}</h2><table><thead><tr><th>{{ ui.players }}</th><th>Team</th><th>Season</th><th>#</th><th>Position</th></tr></thead><tbody>{% for membership in memberships %}<tr><td>{{ membership.player }}</td><td>{{ membership.team }}</td><td>{{ membership.season }}</td><td>{{ membership.number }}</td><td>{{ membership.position }}</td></tr>{% empty %}<tr><td colspan="5">—</td></tr>{% endfor %}</tbody></table>
+<p><a href="{% url 'public-roster' %}">{{ ui.roster }} (public)</a></p>
+{% endblock %}

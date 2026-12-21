@@ -1,0 +1,15 @@
+{% extends 'club/base_v3.html' %}
+{% load i18n %}
+{% block content %}
+<p class="eyebrow">AVG</p><h1>{% trans "Club profile" %}</h1>
+<p><a href="{% url 'dashboard-help' %}">{% trans "Management guide for this task" %}</a></p>
+{% if saved %}<p class="message">{% trans "Club profile saved." %} <a href="{{ public_view_url }}">{% trans "View on website" %}</a></p>{% endif %}
+{% if club.logo %}<figure class="logo-preview"><img src="{{ club.logo.url }}" alt="{{ club.name }}"><figcaption>{% trans "Current logo" %}</figcaption></figure>{% endif %}
+<form method="post" enctype="multipart/form-data" class="form" novalidate>{% csrf_token %}
+  {{ form.non_field_errors }}
+  <fieldset><legend>{% trans "Identity and public links" %}</legend>{{ form.name.as_field_group }}{{ form.short_name.as_field_group }}{{ form.logo.as_field_group }}<p>{% trans "JPG, PNG or WebP; maximum 5 MB. A failed upload keeps the current logo." %}</p>{{ form.contact_email.as_field_group }}{{ form.swiss_volley_url.as_field_group }}<p>{% trans "Use a complete HTTPS link. You can open it from the public profile after saving." %}</p></fieldset>
+  <fieldset><legend>{% trans "Club introduction by content language" %}</legend><p>{% trans "Editing one field does not change the other languages." %}</p>{{ form.intro_fr.as_field_group }}{{ form.intro_en.as_field_group }}{{ form.intro_de.as_field_group }}{{ form.intro_fa.as_field_group }}</fieldset>
+  <p>{% trans "Save and publish immediately" %}: {% trans "club profile text, logo and public links become visible on the public site after saving." %}</p>
+  <button class="button" type="submit">{% trans "Save club profile" %}</button>
+</form>
+{% endblock %}

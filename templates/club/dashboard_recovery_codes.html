@@ -1,0 +1,2 @@
+{% extends 'club/base_v3.html' %}{% load i18n %}
+{% block content %}<section class="form"><h1>{% trans "Save recovery codes" %}</h1><p>{% trans "These codes are shown once. Store them somewhere safe; each works once." %}</p><ul>{% for code in codes %}<li><code>{{ code }}</code></li>{% endfor %}</ul><p><a class="button" href="{% url 'dashboard' %}">{% trans "Continue" %}</a></p></section>{% endblock %}

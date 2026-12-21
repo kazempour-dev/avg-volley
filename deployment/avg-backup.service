@@ -1,0 +1,8 @@
+[Unit]
+Description=Back up AVG PostgreSQL database and media
+After=postgresql.service
+Requires=postgresql.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/sbin/avg-backup

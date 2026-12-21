@@ -1,0 +1,4 @@
+/* Kept separate so this mobile overflow correction can be audited easily. */
+.skip{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.skip:focus{position:absolute;inset-inline-start:12px;top:12px;width:auto;height:auto;margin:0;padding:8px;overflow:visible;clip:auto;white-space:normal}
+main>h1,.score-title{max-width:100%;overflow:hidden;overflow-wrap:anywhere;word-break:break-word}

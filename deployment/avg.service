@@ -1,0 +1,22 @@
+[Unit]
+Description=Afghan Volleyball Geneve application
+After=network.target postgresql.service
+Requires=postgresql.service
+
+[Service]
+Type=exec
+User=avg
+Group=avg
+WorkingDirectory=/srv/avg/current
+EnvironmentFile=/etc/avg/production.env
+ExecStart=/srv/avg/venv/bin/gunicorn --workers 2 --bind 127.0.0.1:18012 --access-logfile - --error-logfile - avg_project.wsgi:application
+Restart=on-failure
+RestartSec=3
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/srv/avg/shared/media
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,16 @@
+# Environments and secrets
+.venv/
+venv/
+.env
+
+# Local state: databases and uploads may hold personal data
+*.sqlite3
+*.sqlite3.*
+/media/
+/staticfiles/
+/artifacts/
+
+# Generated
+__pycache__/
+*.pyc
+.ruff_cache/

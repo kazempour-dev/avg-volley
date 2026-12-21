@@ -1,0 +1,13 @@
+{% extends 'club/base_v3.html' %}
+{% block content %}
+<p class="eyebrow">AVG</p><h1>{{ ui.roster }} · {{ ui.preview }}</h1>
+<p>Use the button below that matches the work you want to do. Save keeps changes in the panel; publishing a result is the only step that updates the public match.</p>
+<section class="cards">
+<article><h2>Player photo</h2><p><b>Start:</b> open Players, choose a player, then use the phone file picker. Choose JPG, PNG or WebP under 5 MB. After saving, reopen the roster to check the image.</p><a class="button" href="{% url 'dashboard-roster' %}">{{ ui.players }}</a></article>
+<article><h2>Player and season</h2><p><b>Start:</b> add the player, then add them to a season with number and position. A new season does not change the former number.</p><a class="button" href="{% url 'dashboard-roster' %}">{{ ui.roster }}</a></article>
+<article><h2>Match and result</h2><p><b>Start:</b> create the match, select its venue and time, enter 3–5 sets, then use “{{ ui.save }}”. Preview remains private until “{{ ui.publish }}”.</p><a class="button" href="{% url 'dashboard-create-match' %}">Create match</a></article>
+<article><h2>Venue map</h2><p><b>Start:</b> enter a full map URL. Save changes the public venue immediately; use “Open link for checking” before saving.</p><a class="button" href="{% url 'dashboard-venue-edit' %}">Edit venue</a></article>
+<article><h2>Translations</h2><p>Choose the panel language in the selector. It changes panel instructions only; team names and another language’s content are not overwritten.</p><a class="button" href="{% url 'dashboard' %}">Dashboard</a></article>
+<article><h2>Why is the site unchanged?</h2><p>A saved result is a private draft. Open Preview and use “{{ ui.publish }}”; then open the public-site link. If it still differs, reload the public page and verify the match status.</p></article>
+</section>
+{% endblock %}

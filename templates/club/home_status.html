@@ -1,0 +1,12 @@
+{% extends 'club/base_v3.html' %}
+{% load i18n club_presentation %}
+{% block content %}
+<section class="court hero"><div class="hero-grid"><div>
+  <p class="eyebrow">{{ club.name }}</p>
+  {% if next_match %}<h1>{% trans "Next match" %}</h1><p class="fixture">{{ next_match.home_team }} <strong>vs</strong> {{ next_match.away_team }}</p><p class="fixture-meta">{{ next_match.starts_at|date:"l j F · H:i" }} · {{ next_match.venue.name }}</p>{% if next_match.venue.directions_url %}<a class="button" href="{{ next_match.venue.directions_url }}" target="_blank" rel="noopener">{% trans "Directions" %}</a>{% endif %}
+  {% elif latest %}<h1>{% trans "Latest result" %}</h1><p class="fixture">{{ latest.home_team }} <strong>{{ latest.set_score }}</strong> {{ latest.away_team }}</p><a class="button" href="{{ latest.get_absolute_url }}">{% trans "Match details" %}</a>
+  {% else %}<h1>{{ club.name }}</h1><p>{{ intro }}</p>{% endif %}
+</div><div class="scoreboard">{% if latest %}<p class="eyebrow">{% trans "Latest result" %}</p><p>{{ latest.home_team }}</p><p class="result">{{ latest.set_score }}</p><p>{{ latest.away_team }}</p>{% if latest.published_revision %}<p class="set-line">{% for score in latest.published_revision.scores %}<span>{{ score.0 }}–{{ score.1 }}</span>{% if not forloop.last %} · {% endif %}{% endfor %}</p>{% endif %}<a class="button secondary" href="{{ latest.get_absolute_url }}">{% trans "Match details" %}</a>{% endif %}</div></div></section>
+<section class="club-intro"><div>{% if club.logo %}<img class="club-crest" src="{{ club.logo.url }}" alt="{{ club.name }}">{% else %}<img class="club-crest" src="/static/club/img/avg-logo.jpeg" alt="{{ club.name }}">{% endif %}</div><div><p class="eyebrow">AVG · 2L M</p><h2>{% trans "Club" %}</h2><p>{{ intro }}</p><a class="text-link" href="{% url 'public-roster' %}">{% trans "Players" %}</a></div></section>
+{% if stories %}<section class="cards"><article><h2>{% trans "Club" %}</h2>{% for story in stories %}<h3>{{ story.title }}</h3><p>{{ story.body|truncatewords:35 }}</p>{% endfor %}</article>{% if sponsors %}<article><h2>Partners</h2>{% for sponsor in sponsors %}<p>{% if sponsor.website %}<a href="{{ sponsor.website }}">{{ sponsor.name }}</a>{% else %}{{ sponsor.name }}{% endif %}</p>{% endfor %}</article>{% endif %}</section>{% endif %}
+{% endblock %}
