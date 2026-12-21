@@ -40,4 +40,4 @@ The Club publishes photos and videos of its activities on its website and social
 In the event of a breach, the committee may, after hearing the person concerned: give a warning, suspend them temporarily from training or matches, or propose exclusion under art. 8 of the statutes.
 
 ## 9. Contact
-AVG committee – [club e-mail address] – +41 76 419 22 99
+AVG committee – afghan@avgvolley.ch – +41 76 419 22 99

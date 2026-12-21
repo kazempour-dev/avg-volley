@@ -40,4 +40,4 @@ Der Verein veröffentlicht Fotos und Videos seiner Aktivitäten auf der Website 
 Bei Verstössen kann der Vorstand nach Anhörung der betroffenen Person: eine Verwarnung aussprechen, sie vorübergehend von Trainings oder Spielen ausschliessen oder den Ausschluss nach Art. 8 der Statuten beantragen.
 
 ## 9. Kontakt
-Vorstand AVG – [E-Mail-Adresse des Vereins] – +41 76 419 22 99
+Vorstand AVG – afghan@avgvolley.ch – +41 76 419 22 99

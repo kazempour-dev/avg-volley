@@ -40,4 +40,4 @@ Le Club publie des photos et vidéos de ses activités sur son site et ses rése
 En cas de manquement, le comité peut, après avoir entendu la personne : donner un avertissement, suspendre temporairement des entraînements ou des matchs, ou proposer l'exclusion selon l'art. 8 des statuts.
 
 ## 9. Contact
-Comité AVG – [adresse e-mail du club] – +41 76 419 22 99
+Comité AVG – afghan@avgvolley.ch – +41 76 419 22 99
