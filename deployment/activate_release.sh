@@ -27,6 +27,10 @@ ln -sfn "$release" /srv/avg/current
 systemctl restart avg.service
 if nginx -t && healthy; then
     systemctl reload nginx
+    install -m 0755 deployment/avg-manage deployment/avg-league-key /usr/local/sbin/
+    install -m 0644 deployment/avg-sync.service deployment/avg-sync.timer /etc/systemd/system/
+    systemctl daemon-reload
+    systemctl restart avg-sync.timer
     echo "AVG_RELEASE_ACTIVE $release (previous: $previous)"
 else
     ln -sfn "$previous" /srv/avg/current

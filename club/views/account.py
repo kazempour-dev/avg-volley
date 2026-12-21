@@ -4,10 +4,13 @@ import secrets
 
 import segno
 from django.contrib import messages
-from django.contrib.auth import authenticate, login, logout
+from django.contrib.auth import authenticate, login, logout, update_session_auth_hash
 from django.contrib.auth.decorators import login_required
+from django.contrib.auth.forms import PasswordChangeForm
+from django.contrib.auth.views import PasswordResetConfirmView
 from django.db import transaction
 from django.shortcuts import redirect, render
+from django.urls import reverse_lazy
 from django.utils import timezone
 from django.utils.translation import gettext as _
 from django.views.decorators.http import require_http_methods, require_POST
@@ -15,6 +18,7 @@ from django_otp import login as otp_login
 from django_otp.plugins.otp_totp.models import TOTPDevice
 
 from ..models import MfaRecoveryCode
+from ..permissions import ANY_MANAGER, role_required
 from ..services import record
 
 RECOVERY_CODES = 8
@@ -113,3 +117,39 @@ def _consume_code(user, code):
 def sign_out(request):
     logout(request)
     return redirect("dashboard-login")
+
+
+class AccessView(PasswordResetConfirmView):
+    """The one-time link of an account: choose a password, then sign in."""
+
+    template_name = "club/panel/access.html"
+    success_url = reverse_lazy("dashboard-login")
+
+    def form_valid(self, form):
+        response = super().form_valid(form)
+        logout(self.request)
+        record(self.user, "account.password")
+        messages.success(self.request, _("Your password is set. Now sign in with it."))
+        return response
+
+
+@role_required(ANY_MANAGER)
+@require_http_methods(["GET", "POST"])
+def my_account(request):
+    form = PasswordChangeForm(request.user, request.POST or None)
+    if request.method == "POST" and form.is_valid():
+        update_session_auth_hash(request, form.save())
+        record(request.user, "account.password")
+        messages.success(request, _("Password changed. Other devices were signed out."))
+        return redirect("dashboard-account")
+    return render(request, "club/panel/account.html", {
+        "form": form, "codes_left": MfaRecoveryCode.objects.filter(user=request.user, used_at__isnull=True).count(),
+    })
+
+
+@role_required(ANY_MANAGER)
+@require_POST
+def renew_recovery_codes(request):
+    request.session["new_recovery_codes"] = _new_recovery_codes(request.user)
+    record(request.user, "account.codes")
+    return redirect("dashboard-recovery-codes")

@@ -7,7 +7,7 @@ Afghan Volleyball Genève («AVG», «wir») legt Wert auf den Schutz Ihrer Pers
 ## 1. Verantwortlicher
 Afghan Volleyball Genève, Verein nach Art. 60 ff. ZGB
 [Postadresse], 1207 Genf, Schweiz
-E-Mail: [contact@avgvolley.ch] – Telefon: +41 76 419 22 99
+E-Mail: afghan@avgvolley.ch – Telefon: +41 76 419 22 99
 
 ## 2. Daten, die wir bearbeiten
 
@@ -40,7 +40,7 @@ Einige Daten werden in der Europäischen Union gespeichert, deren Gesetzgebung l
 - Veröffentlichte Sportresultate und Teamfotos: als Vereinsarchiv aufbewahrt, ausser bei Löschantrag.
 
 ## 6. Fotos, Videos und Recht am eigenen Bild
-Wir veröffentlichen Fotos und Videos von Trainings, Spielen und Anlässen. Wir bitten die Mitglieder beim Beitritt um ihre Zustimmung, bei Minderjährigen die gesetzliche Vertretung. Sie können jederzeit an [contact@avgvolley.ch] schreiben und die Entfernung eines Fotos verlangen, auf dem Sie zu sehen sind; wir entfernen es so rasch wie möglich.
+Wir veröffentlichen Fotos und Videos von Trainings, Spielen und Anlässen. Wir bitten die Mitglieder beim Beitritt um ihre Zustimmung, bei Minderjährigen die gesetzliche Vertretung. Sie können jederzeit an afghan@avgvolley.ch schreiben und die Entfernung eines Fotos verlangen, auf dem Sie zu sehen sind; wir entfernen es so rasch wie möglich.
 
 ## 7. Cookies
 Die Website verwendet nur **technisch notwendige Cookies**: Sitzung, Schutz vor Angriffen (CSRF) und gewählte Sprache. Wir verwenden weder Werbe-Cookies noch Tracking-Werkzeuge Dritter. Sollte sich das ändern, holen wir vorher Ihre Zustimmung ein.
@@ -57,7 +57,7 @@ Sie können jederzeit:
 - einer Bearbeitung widersprechen, insbesondere der Veröffentlichung Ihres Bildes;
 - Ihre Daten in einem gängigen Format erhalten (Recht auf Datenherausgabe).
 
-Richten Sie Ihr Gesuch an [contact@avgvolley.ch]. Wir antworten innert 30 Tagen. Sie können sich auch an den Eidgenössischen Datenschutz- und Öffentlichkeitsbeauftragten (EDÖB) wenden, www.edoeb.admin.ch.
+Richten Sie Ihr Gesuch an afghan@avgvolley.ch. Wir antworten innert 30 Tagen. Sie können sich auch an den Eidgenössischen Datenschutz- und Öffentlichkeitsbeauftragten (EDÖB) wenden, www.edoeb.admin.ch.
 
 ## 10. Änderungen
 Wir können diese Erklärung anpassen. Es gilt die auf der Website veröffentlichte Fassung.

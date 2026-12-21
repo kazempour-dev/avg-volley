@@ -2,17 +2,21 @@
 import re
 from copy import deepcopy
 from datetime import date
+from io import BytesIO
 from unittest import mock
+from urllib.error import HTTPError
 
+from django.contrib.auth.models import User
 from django.core.management import CommandError, call_command
 from django.db.models import Count
-from django.test import TestCase
+from django.test import TestCase, override_settings
 from django.utils import timezone
 
-from ..models import ClubSettings, Match, Season, SiteText, Sponsor, Standing, Team, Venue
+from ..models import ClubSettings, LeagueSync, Match, Season, SiteText, Sponsor, Standing, Team, Venue
 from ..selectors import season_record
 from ..services import create_revision, publish_revision
 from ..services.league import import_pack, load_pack, parse_calendar, sync_calendar
+from ..services.swiss_volley import LeagueUnavailable, fetch
 from .base import PUBLIC, STRAIGHT_SETS
 
 OWN = "Afghan Volley Genève"
@@ -125,6 +129,112 @@ class SyncTests(LeagueTestCase):
                     call_command("sync_svrg")
 
 
+def api_game(game_id=418209, home=("SNVB M", 500), away=("Afghan VBC", 14137), sets=(), starts="2027-01-14 20:45:00"):
+    """One match in the form of api.volleyball.ch (numbers arrive as texts)."""
+    won = [sum(pair[side] > pair[1 - side] for pair in sets) for side in (0, 1)]
+    return {
+        "gameId": game_id, "playDate": starts, "group": {"groupId": 30036},
+        "teams": {"home": {"teamId": home[1], "caption": home[0]}, "away": {"teamId": away[1], "caption": away[0]}},
+        "hall": {"caption": "Collège de Candolle", "street": "Av. Mirany", "number": "", "zip": "1225",
+                 "city": "Chêne-Bourg", "plusCode": "8FR8+22"},
+        "setResults": {str(n): {"home": str(h), "away": str(a)} for n, (h, a) in enumerate(sets, 1)} or [],
+        "resultSummary": {"wonSetsHomeTeam": won[0], "wonSetsAwayTeam": won[1]} if sets else [],
+    }
+
+
+def api_row(rank, team_id, name):
+    return {"rank": rank, "teamId": team_id, "teamCaption": name, "games": 9, "points": 30 - rank, "wins": 7,
+            "defeats": 2, "setsWon": 21, "setsLost": 8}
+
+
+@override_settings(SWISS_VOLLEY_KEY="secret-key")
+class ApiTests(LeagueTestCase):
+    LOST = ((25, 20), (25, 20), (25, 20))
+    TABLE = [{"groupId": 1, "ranking": [api_row(1, 9, "Elsewhere")]},
+             {"groupId": 30036, "ranking": [api_row(1, 14137, "Afghan VBC"), api_row(2, 500, "SNVB (M)")]}]
+
+    def run_api(self, *games, table=None):
+        answers = {"/indoor/games?includeCup=1": list(games), "/indoor/ranking": self.TABLE if table is None else table}
+        with mock.patch("club.services.league.fetch", side_effect=lambda path, key: answers[path]):
+            call_command("sync_svrg", stdout=mock.Mock())
+        return LeagueSync.objects.get()
+
+    def result(self):
+        return Match.objects.get(game_id=418209).result
+
+    def test_result_and_table_arrive_by_themselves(self):
+        teams = Team.objects.count()
+        state = self.run_api(api_game(sets=self.LOST), api_game(1, ("X", 1), ("Y", 2)))
+        self.assertEqual((state.source, state.error), ("api", ""))
+        self.assertEqual(self.result().sets, self.LOST)
+        table = list(Standing.objects.values_list("team__is_avg", "rank", "points"))
+        self.assertEqual(table, [(True, 1, 29), (False, 2, 28)])
+        self.assertEqual(Season.objects.get(active=True).standings_as_of, timezone.localdate())
+        # Known teams were recognised although the API spells them differently.
+        self.assertEqual((Team.objects.count(), Match.objects.filter(game_id=1).exists()), (teams, False))
+        self.assertContains(self.client.get("/", **PUBLIC), "is-ours")
+
+    def test_repeating_changes_nothing(self):
+        self.run_api(api_game(sets=self.LOST))
+
+        def state():
+            return list(Match.objects.values_list("pk", "version")), list(Standing.objects.values_list("pk"))
+        before = state()
+        self.run_api(api_game(sets=self.LOST))
+        self.assertEqual(state(), before)
+
+    def test_official_correction_replaces_only_official_results(self):
+        self.run_api(api_game(sets=self.LOST))
+        corrected = ((25, 21), *self.LOST[1:])
+        self.run_api(api_game(sets=corrected))
+        self.assertEqual(self.result().sets, corrected)
+        match = Match.objects.get(game_id=418209)
+        person = User.objects.create_user("person")
+        publish_revision(create_revision(match, STRAIGHT_SETS, person, match.version), match.version + 1, person)
+        state = self.run_api(api_game(sets=corrected))
+        self.assertEqual(self.result().sets, tuple(map(tuple, STRAIGHT_SETS)))
+        self.assertIn("different result", " ".join(state.notices))
+
+    def test_unfinished_and_impossible_scores_are_not_published(self):
+        self.run_api(api_game(sets=((25, 20), (25, 20))))
+        self.assertIsNone(self.result())
+        state = self.run_api(api_game(sets=((26, 20), (25, 20), (25, 20))))
+        self.assertIsNone(self.result())
+        self.assertIn("not usable", " ".join(state.notices))
+
+    def test_swapped_home_advantage(self):
+        self.run_api(api_game())
+        self.run_api(api_game(home=("Afghan VBC", 14137), away=("SNVB M", 500), sets=self.LOST))
+        match = Match.objects.get(game_id=418209)
+        self.assertTrue(match.home_team.is_avg and match.avg_won)
+
+    def test_table_of_another_season_is_kept_out(self):
+        before = list(Standing.objects.values_list("pk"))
+        state = self.run_api(api_game(500001, starts="2027-10-14 20:45:00"))
+        self.assertEqual(list(Standing.objects.values_list("pk")), before)
+        self.assertIn("new season", " ".join(state.notices))
+
+    def test_calendar_takes_over_while_the_api_fails(self):
+        with (mock.patch("club.services.league.fetch", side_effect=LeagueUnavailable("key refused")),
+              mock.patch("club.services.league.fetch_calendar", return_value=calendar(event(starts="20270121T200000")))):
+            call_command("sync_svrg", stdout=mock.Mock())
+        state = LeagueSync.objects.get()
+        self.assertEqual((state.source, state.error), ("calendar", "key refused"))
+        self.assertEqual(timezone.localtime(Match.objects.get(game_id=418209).starts_at).day, 21)
+
+    def test_client_refuses_anything_but_the_expected_answer(self):
+        with mock.patch("club.services.swiss_volley.build_opener") as opener:
+            opener.return_value.open.side_effect = HTTPError("u", 302, "login", {}, None)
+            with self.assertRaisesMessage(LeagueUnavailable, "does not accept the API key"):
+                fetch("/indoor/games", "bad")
+            for body in (b"<html>", b'{"errors": []}'):
+                opener.return_value.open.side_effect = None
+                opener.return_value.open.return_value.__enter__.return_value = BytesIO(body)
+                with self.assertRaises(LeagueUnavailable):
+                    fetch("/indoor/games", "key")
+            self.assertEqual(opener.return_value.open.call_args.args[0].get_header("Authorization"), "key")
+
+
 class PageTests(LeagueTestCase):
     def test_home_in_every_language(self):
         content = self.pack["content"]
@@ -142,7 +252,7 @@ class PageTests(LeagueTestCase):
         self.assertContains(self.client.get("/fa/", **PUBLIC), "\u2066۳-۲\u2069")
 
     def test_outdated_summary_disappears(self):
-        Season.objects.update(standings_as_of=date(2026, 12, 1))
+        SiteText.objects.update(updated_on=date(2026, 12, 1))
         self.assertNotIn("season_summary", self.client.get("/", **PUBLIC).context["texts"])
 
     def test_site_works_without_the_pack(self):

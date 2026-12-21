@@ -1,7 +1,8 @@
 {% extends "club/panel/base.html" %}{% load i18n %}{% block title %}{% translate "Enter result" %}{% endblock %}
-{% block content %}<div class="wrap page narrow"><p><a href="{% url 'dashboard-matches' %}">{% translate "Back" %}</a></p><h1>{% translate "Enter result" %}</h1><p class="lead">{{ match }}</p>
-<p>{% translate "Enter three to five sets. Nothing is public until you publish it on the next page." %}</p>
-<form method="post" class="form" novalidate>{% csrf_token %}{{ form.version }}{% if form.non_field_errors %}<div class="message message--error" role="alert">{{ form.non_field_errors }}</div>{% endif %}
+{% block content %}<div class="wrap page stack narrow"><p><a href="{% url 'dashboard-matches' %}">{% translate "Back" %}</a></p><div><h1>{% translate "Enter result" %}</h1>
+<p class="lead">{% translate "Enter three to five sets. Nothing is public until you publish it on the next page." %}</p></div>{% include "club/panel/_help.html" %}
+<form method="post" class="form" novalidate data-score-form data-guard>{% csrf_token %}{{ form.version }}{% if form.non_field_errors %}<div class="message message--error" role="alert">{{ form.non_field_errors }}</div>{% endif %}
+<div class="tally" data-tally aria-live="polite" hidden><div><bdi>{{ match.home_team }}</bdi><output data-side="home">0</output></div><div><bdi>{{ match.away_team }}</bdi><output data-side="away">0</output></div></div>
 <div class="score-grid"><div class="score-grid__head"><span>{% translate "Set" %}</span><span><bdi>{{ match.home_team }}</bdi></span><span><bdi>{{ match.away_team }}</bdi></span></div>
-{% for number, home, away in form.set_fields %}<div class="score-grid__set{% if home.errors or away.errors %} field--error{% endif %}"><span>{{ number }}</span><label class="visually-hidden" for="{{ home.id_for_label }}">{{ home.label }}</label>{{ home }}<label class="visually-hidden" for="{{ away.id_for_label }}">{{ away.label }}</label>{{ away }}{{ home.errors }}{{ away.errors }}</div>{% endfor %}</div>
+{% for number, home, away in form.set_fields %}<div class="score-grid__set{% if home.errors or away.errors %} field--error{% endif %}" data-set><span>{{ number }}</span><label class="visually-hidden" for="{{ home.id_for_label }}">{{ home.label }}</label>{{ home }}<label class="visually-hidden" for="{{ away.id_for_label }}">{{ away.label }}</label>{{ away }}{{ home.errors }}{{ away.errors }}</div>{% endfor %}</div>
 <button class="button" type="submit">{% translate "Save draft and preview" %}</button></form></div>{% endblock %}

@@ -1,6 +1,6 @@
 from django.urls import path
 
-from .views import account, feeds, panel, public
+from .views import account, accounts, feeds, panel, public
 
 public_patterns = [
     path("", public.home, name="home"),
@@ -31,7 +31,14 @@ panel_patterns = [
     path("dashboard/two-factor/", account.two_factor, name="dashboard-two-factor"),
     path("dashboard/two-factor/recovery-codes/", account.recovery_codes, name="dashboard-recovery-codes"),
     path("dashboard/recover/", account.recover, name="dashboard-recover"),
+    path("dashboard/access/<uidb64>/<token>/", account.AccessView.as_view(), name="dashboard-access"),
+    path("dashboard/account/", account.my_account, name="dashboard-account"),
+    path("dashboard/account/recovery-codes/", account.renew_recovery_codes, name="dashboard-renew-codes"),
+    path("dashboard/accounts/", accounts.account_list, name="dashboard-accounts"),
+    path("dashboard/accounts/link/", accounts.account_link, name="dashboard-account-link"),
+    path("dashboard/accounts/<int:pk>/", accounts.account_change, name="dashboard-account-change"),
     path("dashboard/", panel.overview, name="dashboard"),
+    path("dashboard/history/", panel.history, name="dashboard-history"),
     path("dashboard/help/", panel.guide, name="dashboard-help"),
     path("dashboard/matches/", panel.matches, name="dashboard-matches"),
     path("dashboard/matches/sync/", panel.match_sync, name="dashboard-match-sync"),

@@ -1,5 +1,5 @@
 {% extends "club/panel/base.html" %}{% load i18n %}{% block title %}{% translate "Recover access" %}{% endblock %}
-{% block content %}<div class="wrap page narrow"><h1>{% translate "Recover access" %}</h1><p>{% translate "Use one of the recovery codes you saved. Afterwards you connect a new authenticator app." %}</p>{% if error %}<p class="message message--error" role="alert">{{ error }}</p>{% endif %}
+{% block content %}<div class="wrap page stack narrow"><h1>{% translate "Recover access" %}</h1><p>{% translate "Use one of the recovery codes you saved. Afterwards you connect a new authenticator app." %}</p>{% if error %}<p class="message message--error" role="alert">{{ error }}</p>{% endif %}
 <form method="post" class="form">{% csrf_token %}<div class="field"><label for="username">{% translate "Username" %}</label><input id="username" name="username" autocomplete="username" autocapitalize="none" required></div>
 <div class="field"><label for="password">{% translate "Password" %}</label><input id="password" type="password" name="password" autocomplete="current-password" required></div>
 <div class="field"><label for="recovery_code">{% translate "Recovery code" %}</label><input id="recovery_code" name="recovery_code" autocomplete="off" dir="ltr" required></div><button class="button" type="submit">{% translate "Continue" %}</button></form></div>{% endblock %}

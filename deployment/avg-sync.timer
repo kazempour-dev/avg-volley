@@ -1,9 +1,9 @@
 [Unit]
-Description=Check the Swiss Volley calendar twice a day
+Description=Ask Swiss Volley every half hour, day and evening
 
 [Timer]
-OnCalendar=*-*-* 06,18:20:00
-RandomizedDelaySec=15min
+OnCalendar=*-*-* 07..23:00/30:00
+RandomizedDelaySec=2min
 Persistent=true
 
 [Install]

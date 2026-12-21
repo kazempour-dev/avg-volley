@@ -7,7 +7,7 @@ Afghan Volleyball Genève (« AVG », « nous ») accorde de l'importance à la 
 ## 1. Responsable du traitement
 Afghan Volleyball Genève, association au sens des art. 60 ss CC
 [Adresse postale], 1207 Genève, Suisse
-E-mail : [contact@avgvolley.ch] – Téléphone : +41 76 419 22 99
+E-mail : afghan@avgvolley.ch – Téléphone : +41 76 419 22 99
 
 ## 2. Données que nous traitons
 
@@ -39,7 +39,7 @@ Certaines données sont hébergées dans l'Union européenne, dont la législati
 - Résultats sportifs et photos d'équipe publiés : conservés comme archives du Club, sauf demande de retrait.
 
 ## 6. Photos, vidéos et droit à l'image
-Nous publions des photos et vidéos de nos entraînements, matchs et événements. Nous demandons l'accord des membres lors de l'adhésion, et celui des représentants légaux pour les mineurs. Vous pouvez à tout moment demander le retrait d'une photo où vous apparaissez en écrivant à [contact@avgvolley.ch] ; nous la retirons dans les meilleurs délais.
+Nous publions des photos et vidéos de nos entraînements, matchs et événements. Nous demandons l'accord des membres lors de l'adhésion, et celui des représentants légaux pour les mineurs. Vous pouvez à tout moment demander le retrait d'une photo où vous apparaissez en écrivant à afghan@avgvolley.ch ; nous la retirons dans les meilleurs délais.
 
 ## 7. Cookies
 Le site utilise uniquement des **cookies techniques nécessaires** : session, protection contre les attaques (CSRF) et mémorisation de la langue choisie. Nous n'utilisons ni cookies publicitaires ni outils de suivi tiers. Si cela change, nous vous demanderons votre accord au préalable.
@@ -55,7 +55,7 @@ Vous pouvez à tout moment :
 - vous opposer à un traitement, en particulier à la publication de votre image ;
 - recevoir vos données dans un format courant (droit à la remise des données).
 
-Envoyez votre demande à [contact@avgvolley.ch]. Nous répondons dans un délai de 30 jours. Vous pouvez aussi vous adresser au Préposé fédéral à la protection des données et à la transparence (PFPDT), www.edoeb.admin.ch.
+Envoyez votre demande à afghan@avgvolley.ch. Nous répondons dans un délai de 30 jours. Vous pouvez aussi vous adresser au Préposé fédéral à la protection des données et à la transparence (PFPDT), www.edoeb.admin.ch.
 
 ## 10. Modifications
 Nous pouvons adapter cette politique. La version publiée sur le site fait foi.

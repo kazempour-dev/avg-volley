@@ -1,10 +1,12 @@
 """Management panel. Every view names the roles allowed to use it."""
 import logging
+from urllib.parse import quote
 
+from django.conf import settings
 from django.contrib import messages
 from django.core.exceptions import PermissionDenied, ValidationError
 from django.core.paginator import Paginator
-from django.db.models import ProtectedError
+from django.db.models import ProtectedError, Q
 from django.http import Http404
 from django.shortcuts import get_object_or_404, redirect, render
 from django.urls import reverse
@@ -13,11 +15,12 @@ from django.utils.translation import gettext as _
 from django.views.decorators.http import require_http_methods, require_POST
 
 from ..forms.panel import ClubSettingsForm, MatchForm, ScoreForm
-from ..models import AuditLog, ClubSettings, ContactRequest, Match, MatchRevision, MembershipApplication
+from ..guide import topic_for, topics
+from ..models import AuditLog, ClubSettings, ContactRequest, LeagueSync, Match, MatchRevision
 from ..origins import public_url
-from ..panel import RESOURCES
+from ..panel import RESOURCES, open_items
 from ..permissions import ANY_MANAGER, CLUB_MANAGERS, CONTENT_EDITORS, SPORT_EDITORS, has_role, role_required
-from ..selectors import next_match
+from ..selectors import current_season, finished_matches, next_match, standings
 from ..services import create_fixture, create_revision, publish_revision, record, update_fixture
 from ..services.league import sync_from_league
 
@@ -31,48 +34,75 @@ def _matches():
 
 # --- Overview ---------------------------------------------------------------
 
+def _awaiting_score():
+    return _matches().filter(status=Match.Status.SCHEDULED, starts_at__lt=timezone.now() - Match.DURATION)
+
+
+def _league_state():
+    return {"league": LeagueSync.objects.first(), "league_automatic": bool(settings.SWISS_VOLLEY_KEY)}
+
+
 @role_required(ANY_MANAGER)
 def overview(request):
     sports = has_role(request.user, SPORT_EDITORS)
-    return render(request, "club/panel/overview.html", {
-        "next_match": next_match(),
-        "can_edit_sport": sports,
-        "awaiting_score": Match.objects.none() if not sports else _matches().filter(
-            status=Match.Status.SCHEDULED, starts_at__lt=timezone.now()).order_by("-starts_at")[:5],
-        "unpublished": Match.objects.none() if not sports else _matches().filter(published=False).order_by("starts_at")[:5],
-        "open_requests": ContactRequest.objects.filter(handled=False).count() if sports else 0,
-        "open_applications": MembershipApplication.objects.filter(handled=False).count()
-        if has_role(request.user, CLUB_MANAGERS) else 0,
-        "history": AuditLog.objects.select_related("actor")[:8] if sports else [],
-        "resources": [resource for resource in RESOURCES.values() if has_role(request.user, resource.roles)],
-    })
+    waiting = open_items(request.user)
+    context = {
+        "sports": sports, "waiting": waiting, "quick": [topic for topic in topics(request.user) if topic.quick],
+        "newcomer": not AuditLog.objects.filter(actor=request.user).exclude(action__startswith="account.").exists(),
+        "next_match": next_match(), "last_match": finished_matches().first(),
+        "our_row": next((row for row in standings(current_season()) if row.team.is_avg), None),
+    }
+    if sports:
+        context |= _league_state() | {
+            "awaiting_score": _awaiting_score().order_by("-starts_at")[:5],
+            "unpublished": _matches().filter(published=False).order_by("starts_at")[:5],
+            "history": AuditLog.objects.select_related("actor")[:5],
+        }
+        context["all_done"] = not (context["awaiting_score"] or context["unpublished"] or any(waiting.values()))
+    return render(request, "club/panel/overview.html", context)
 
 
 @role_required(ANY_MANAGER)
 def guide(request):
-    return render(request, "club/panel/help.html")
+    return render(request, "club/panel/help.html", {"topics": topics(request.user)})
+
+
+@role_required(CLUB_MANAGERS)
+def history(request):
+    page = Paginator(AuditLog.objects.select_related("actor"), PER_PAGE).get_page(request.GET.get("page"))
+    return render(request, "club/panel/history.html", {"page": page})
 
 
 # --- Matches ----------------------------------------------------------------
 
 @role_required(SPORT_EDITORS)
 def matches(request):
-    page = Paginator(_matches().order_by("-starts_at"), PER_PAGE).get_page(request.GET.get("page"))
-    return render(request, "club/panel/matches.html", {"matches": page, "public_origin": public_url(request, "")})
+    show = request.GET.get("show", "")
+    found = {
+        "upcoming": _matches().filter(starts_at__gt=timezone.now()).order_by("starts_at"),
+        "waiting": _awaiting_score().order_by("-starts_at"),
+        "finished": _matches().filter(status=Match.Status.FINISHED).order_by("-starts_at"),
+    }.get(show, _matches().order_by("-starts_at"))
+    page = Paginator(found, PER_PAGE).get_page(request.GET.get("page"))
+    return render(request, "club/panel/matches.html", {
+        "matches": page, "show": show, "public_origin": public_url(request, ""), "topic": topic_for("matches"),
+        "filters": [("", _("All matches")), ("upcoming", _("Upcoming")), ("waiting", _("Result missing")),
+                    ("finished", _("Finished"))],
+    } | _league_state())
 
 
 @role_required(SPORT_EDITORS)
 @require_POST
 def match_sync(request):
-    """Fetch new dates and halls from the Swiss Volley calendar now."""
+    """Ask Swiss Volley now instead of waiting for the next automatic run."""
     try:
         report = sync_from_league()
     except (OSError, ValueError):
-        logger.exception("Swiss Volley calendar not available")
-        messages.error(request, _("The Swiss Volley calendar cannot be reached. Nothing was changed."))
+        logger.exception("Swiss Volley not available")
+        messages.error(request, _("Swiss Volley cannot be reached. Nothing was changed."))
     else:
         record(request.user, "match.sync", f"{len(report.changes)} changes")
-        messages.success(request, f"{_("Swiss Volley calendar checked. Changes:")} {len(report.changes)}")
+        messages.success(request, f"{_("Swiss Volley checked. Changes:")} {len(report.changes)}")
         for line in report.notices:
             messages.warning(request, line)
     return redirect("dashboard-matches")
@@ -87,7 +117,7 @@ def match_create(request):
         messages.success(request, _("Match saved."))
         return redirect("dashboard-matches")
     return render(request, "club/panel/form.html", {
-        "form": form, "heading": _("New match"), "back_url": reverse("dashboard-matches"),
+        "form": form, "heading": _("New match"), "back_url": reverse("dashboard-matches"), "topic": topic_for("match-new"),
     })
 
 
@@ -106,7 +136,7 @@ def match_edit(request, pk):
             return redirect("dashboard-matches")
     return render(request, "club/panel/form.html", {
         "form": form, "heading": _("Edit match"), "subject": str(get_object_or_404(_matches(), pk=pk)),
-        "back_url": reverse("dashboard-matches"),
+        "back_url": reverse("dashboard-matches"), "topic": topic_for("match-edit"),
     })
 
 
@@ -122,7 +152,7 @@ def match_score(request, pk):
             form.add_error(None, error)
         else:
             return redirect("dashboard-preview", pk=match.pk, revision=revision.number)
-    return render(request, "club/panel/score.html", {"form": form, "match": match})
+    return render(request, "club/panel/score.html", {"form": form, "match": match, "topic": topic_for("score")})
 
 
 @role_required(ANY_MANAGER)
@@ -165,12 +195,20 @@ def _resource_or_404(request, kind):
 @role_required(ANY_MANAGER)
 def resource_list(request, kind):
     resource = _resource_or_404(request, kind)
-    page = Paginator(resource.queryset(), PER_PAGE).get_page(request.GET.get("page"))
+    query = request.GET.get("q", "").strip()[:80]
+    found = resource.queryset()
+    if query:
+        found = found.filter(Q.create([(f"{name}__icontains", query) for name in resource.search], connector=Q.OR))
+    page = Paginator(found, PER_PAGE).get_page(request.GET.get("page"))
     rows = [{
         "item": item, "summary": resource.summary(item),
         "hidden": bool(resource.public_flag) and not getattr(item, resource.public_flag),
     } for item in page]
-    return render(request, "club/panel/resource_list.html", {"resource": resource, "rows": rows, "page": page})
+    return render(request, "club/panel/resource_list.html", {
+        "resource": resource, "rows": rows, "page": page, "query": query, "query_url": quote(query),
+        "topic": topic_for(kind),
+        "searchable": bool(query) or page.paginator.count > 8,
+    })
 
 
 @role_required(ANY_MANAGER)
@@ -187,7 +225,7 @@ def resource_edit(request, kind, pk=None):
         return redirect(resource.list_url)
     return render(request, "club/panel/form.html", {
         "form": form, "heading": _("Edit") if item else resource.add_label, "subject": subject,
-        "back_url": resource.list_url,
+        "back_url": resource.list_url, "topic": topic_for(kind),
         "delete_url": reverse("dashboard-resource-delete", kwargs={"kind": kind, "pk": pk}) if pk else None,
     })
 
@@ -222,13 +260,15 @@ def club_edit(request):
         record(request.user, "club.update")
         messages.success(request, _("Saved."))
         return redirect("dashboard-club-edit")
-    return render(request, "club/panel/form.html", {"form": form, "heading": _("Club profile")})
+    return render(request, "club/panel/form.html", {
+        "form": form, "heading": _("Club profile"), "topic": topic_for("club"),
+    })
 
 
 @role_required(SPORT_EDITORS)
 def inbox(request):
     page = Paginator(ContactRequest.objects.all(), PER_PAGE).get_page(request.GET.get("page"))
-    return render(request, "club/panel/inbox.html", {"page": page})
+    return render(request, "club/panel/inbox.html", {"page": page, "topic": topic_for("inbox")})
 
 
 @role_required(SPORT_EDITORS)

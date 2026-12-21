@@ -6,6 +6,9 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
+msgid "A result you enter yourself is kept, even if Swiss Volley has a different one. The overview then tells you."
+msgstr "A result you enter yourself is kept, even if Swiss Volley has a different one. The overview then tells you."
+
 msgid "About the club"
 msgstr "About the club"
 
@@ -14,6 +17,12 @@ msgstr "About the player"
 
 msgid "A completed volleyball match has three to five sets."
 msgstr "A completed volleyball match has three to five sets."
+
+msgid "Account"
+msgstr "Account"
+
+msgid "Accounts"
+msgstr "Accounts"
 
 msgid "Achievement"
 msgstr "Achievement"
@@ -45,6 +54,9 @@ msgstr "Add partner"
 msgid "Add person"
 msgstr "Add person"
 
+msgid "Add photos"
+msgstr "Add photos"
+
 msgid "Add player"
 msgstr "Add player"
 
@@ -53,6 +65,9 @@ msgstr "Add team to table"
 
 msgid "Add text"
 msgstr "Add text"
+
+msgid "Added"
+msgstr "Added"
 
 msgid "Address"
 msgstr "Address"
@@ -86,6 +101,9 @@ msgstr "Add to roster"
 msgid "Add venue"
 msgstr "Add venue"
 
+msgid "Administrator: everything, including accounts"
+msgstr "Administrator: everything, including accounts"
+
 msgid "against"
 msgstr "against"
 
@@ -107,8 +125,14 @@ msgstr "All photos"
 msgid "Announce a match"
 msgstr "Announce a match"
 
+msgid "Answer a message"
+msgstr "Answer a message"
+
 msgid "Applications"
 msgstr "Applications"
+
+msgid "Ask everyone recognisable in the picture for permission."
+msgstr "Ask everyone recognisable in the picture for permission."
 
 msgid "Ask the club manager if you need access."
 msgstr "Ask the club manager if you need access."
@@ -121,6 +145,9 @@ msgstr "Ask the player first. For minors, ask the legal guardian."
 
 msgid "Assistant coach"
 msgstr "Assistant coach"
+
+msgid "Authenticator connected"
+msgstr "Authenticator connected"
 
 msgid "Away"
 msgstr "Away"
@@ -143,6 +170,9 @@ msgstr "Beginners"
 msgid "Being played now"
 msgstr "Being played now"
 
+msgid "Calendar"
+msgstr "Calendar"
+
 msgid "Cancel"
 msgstr "Cancel"
 
@@ -155,20 +185,50 @@ msgstr "Caption"
 msgid "Category"
 msgstr "Category"
 
+msgid "Change password"
+msgstr "Change password"
+
+msgid "Change the status and save. Subscribed calendars update by themselves."
+msgstr "Change the status and save. Subscribed calendars update by themselves."
+
+msgid "Change the training times"
+msgstr "Change the training times"
+
+msgid "Changed"
+msgstr "Changed"
+
+msgid "Check the preview and choose Publish result. Until then only managers see it."
+msgstr "Check the preview and choose Publish result. Until then only managers see it."
+
 msgid "Choose a file smaller than 10 MB."
 msgstr "Choose a file smaller than 10 MB."
 
 msgid "Choose a JPG, PNG or WebP image."
 msgstr "Choose a JPG, PNG or WebP image."
 
+msgid "Choose Add story and give it a title."
+msgstr "Choose Add story and give it a title."
+
 msgid "Choose an image smaller than 5 MB."
 msgstr "Choose an image smaller than 5 MB."
 
-msgid "Choose Publish result. Until then only managers see it."
-msgstr "Choose Publish result. Until then only managers see it."
+msgid "Choose how the name appears. Without the player's consent nothing is shown."
+msgstr "Choose how the name appears. Without the player's consent nothing is shown."
+
+msgid "Choose Mark as answered. The message is deleted by itself after 12 months."
+msgstr "Choose Mark as answered. The message is deleted by itself after 12 months."
+
+msgid "Choose the file, an album and a short description."
+msgstr "Choose the file, an album and a short description."
 
 msgid "Choose two different teams."
 msgstr "Choose two different teams."
+
+msgid "Choose what you want to do."
+msgstr "Choose what you want to do."
+
+msgid "Choose your password"
+msgstr "Choose your password"
 
 msgid "Club"
 msgstr "Club"
@@ -181,6 +241,9 @@ msgstr "Club name"
 
 msgid "Club profile"
 msgstr "Club profile"
+
+msgid "Club: everything except accounts"
+msgstr "Club: everything except accounts"
 
 msgid "Coach"
 msgstr "Coach"
@@ -212,11 +275,17 @@ msgstr "Contact"
 msgid "Contact email"
 msgstr "Contact email"
 
+msgid "Content"
+msgstr "Content"
+
 msgid "Continue"
 msgstr "Continue"
 
-msgid "Copy the table from Swiss Volley, then set its date under Seasons."
-msgstr "Copy the table from Swiss Volley, then set its date under Seasons."
+msgid "Copy link"
+msgstr "Copy link"
+
+msgid "Correct a mistake"
+msgstr "Correct a mistake"
 
 msgid "Correct result"
 msgstr "Correct result"
@@ -230,6 +299,9 @@ msgid ""
 msgstr ""
 "Create it under Seasons and tick Current season. Earlier rosters and numbers"
 " are kept."
+
+msgid "Create account and link"
+msgstr "Create account and link"
 
 msgid "Create the player with a photo under Players."
 msgstr "Create the player with a photo under Players."
@@ -248,6 +320,12 @@ msgstr "Date of the league table"
 
 msgid "Date of the picture"
 msgstr "Date of the picture"
+
+msgid "Dates and halls update by themselves. Results and table need the club's API key."
+msgstr "Dates and halls update by themselves. Results and table need the club's API key."
+
+msgid "Dates, results and table update by themselves."
+msgstr "Dates, results and table update by themselves."
 
 msgid "Day"
 msgstr "Day"
@@ -270,6 +348,9 @@ msgstr "Defeats"
 msgid "Delete"
 msgstr "Delete"
 
+msgid "Deleted"
+msgstr "Deleted"
+
 msgid "Deleted."
 msgstr "Deleted."
 
@@ -279,6 +360,9 @@ msgstr "Delete this for good?"
 msgid "Description of the picture"
 msgstr "Description of the picture"
 
+msgid "Details"
+msgstr "Details"
+
 msgid "Directions"
 msgstr "Directions"
 
@@ -287,6 +371,9 @@ msgstr "Document"
 
 msgid "Documents"
 msgstr "Documents"
+
+msgid "Draft saved"
+msgstr "Draft saved"
 
 msgid "Edit"
 msgstr "Edit"
@@ -309,9 +396,6 @@ msgstr "Enter both scores of this set."
 msgid "Enter result"
 msgstr "Enter result"
 
-msgid "Enter the points of each set and check the preview."
-msgstr "Enter the points of each set and check the preview."
-
 msgid ""
 "Enter three to five sets. Nothing is public until you publish it on the next"
 " page."
@@ -333,6 +417,12 @@ msgstr "Fill in every [placeholder] in all languages before publishing."
 
 msgid "Fill in the previous set first."
 msgstr "Fill in the previous set first."
+
+msgid "Filled in by Swiss Volley once the API key is set. Until then, copy it by hand."
+msgstr "Filled in by Swiss Volley once the API key is set. Until then, copy it by hand."
+
+msgid "Filter"
+msgstr "Filter"
 
 msgid "Finished"
 msgstr "Finished"
@@ -381,8 +471,14 @@ msgstr "Gallery"
 msgid "German"
 msgstr "German"
 
+msgid "Give someone access"
+msgstr "Give someone access"
+
 msgid "Give the player a number and position for the season under Roster."
 msgstr "Give the player a number and position for the season under Roster."
+
+msgid "Go there"
+msgstr "Go there"
 
 msgid "Groups of photos on the gallery page."
 msgstr "Groups of photos on the gallery page."
@@ -398,6 +494,9 @@ msgstr "Guardian: phone"
 
 msgid "Guide"
 msgstr "Guide"
+
+msgid "Handle a membership application"
+msgstr "Handle a membership application"
 
 msgid "Hello"
 msgstr "Hello"
@@ -422,6 +521,9 @@ msgstr "hours"
 
 msgid "House rules"
 msgstr "House rules"
+
+msgid "How does it work?"
+msgstr "How does it work?"
 
 msgid "I agree that the club uses these details to answer me."
 msgstr "I agree that the club uses these details to answer me."
@@ -471,6 +573,12 @@ msgstr "I saved them"
 msgid "Invitation to join"
 msgstr "Invitation to join"
 
+msgid "It is shown only once, works once and expires after three days."
+msgstr "It is shown only once, works once and expires after three days."
+
+msgid "It was already used or is older than three days. Ask an administrator for a new one."
+msgstr "It was already used or is older than three days. Ask an administrator for a new one."
+
 msgid "Jersey size"
 msgstr "Jersey size"
 
@@ -507,8 +615,17 @@ msgstr "Last day"
 msgid "Last name"
 msgstr "Last name"
 
+msgid "Last sign-in:"
+msgstr "Last sign-in:"
+
+msgid "Last update:"
+msgstr "Last update:"
+
 msgid "Latest form"
 msgstr "Latest form"
+
+msgid "Latest result"
+msgstr "Latest result"
 
 msgid "Latest results"
 msgstr "Latest results"
@@ -543,8 +660,8 @@ msgstr "Logos and links of the club's partners."
 msgid "Main navigation"
 msgstr "Main navigation"
 
-msgid "Manage"
-msgstr "Manage"
+msgid "Make new codes"
+msgstr "Make new codes"
 
 msgid "Management"
 msgstr "Management"
@@ -576,6 +693,9 @@ msgstr "Match saved."
 msgid "Media"
 msgstr "Media"
 
+msgid "Media: news, photos, partners, texts"
+msgstr "Media: news, photos, partners, texts"
+
 msgid "Members under 18 join as juniors."
 msgstr "Members under 18 join as juniors."
 
@@ -591,11 +711,17 @@ msgstr "Menu"
 msgid "Message"
 msgstr "Message"
 
+msgid "Messages"
+msgstr "Messages"
+
 msgid "minutes"
 msgstr "minutes"
 
 msgid "More photos and videos on Facebook"
 msgstr "More photos and videos on Facebook"
+
+msgid "My account"
+msgstr "My account"
 
 msgid "My first name, last name and shirt number may appear in the list of players."
 msgstr "My first name, last name and shirt number may appear in the list of players."
@@ -608,8 +734,14 @@ msgid ""
 msgstr ""
 "Name, photo and short text. Then add the player to a season under Roster."
 
+msgid "New access link"
+msgstr "New access link"
+
 msgid "New application"
 msgstr "New application"
+
+msgid "New here? The guide explains every task in a few steps."
+msgstr "New here? The guide explains every task in a few steps."
 
 msgid "New match"
 msgstr "New match"
@@ -619,6 +751,9 @@ msgstr "New membership application"
 
 msgid "New membership applications"
 msgstr "New membership applications"
+
+msgid "New recovery codes"
+msgstr "New recovery codes"
 
 msgid "News"
 msgstr "News"
@@ -635,11 +770,11 @@ msgstr "Next match"
 msgid "Next training"
 msgstr "Next training"
 
+msgid "Next you sign in and connect an authenticator app on your phone, such as Google Authenticator."
+msgstr "Next you sign in and connect an authenticator app on your phone, such as Google Authenticator."
+
 msgid "No match is planned at the moment."
 msgstr "No match is planned at the moment."
-
-msgid "No match yet."
-msgstr "No match yet."
 
 msgid "No messages yet."
 msgstr "No messages yet."
@@ -647,17 +782,29 @@ msgstr "No messages yet."
 msgid "No result yet."
 msgstr "No result yet."
 
+msgid "No role"
+msgstr "No role"
+
 msgid "Not on the site (no consent yet)"
 msgstr "Not on the site (no consent yet)"
 
+msgid "Not set up yet"
+msgstr "Not set up yet"
+
 msgid "Note"
 msgstr "Note"
+
+msgid "Nothing found."
+msgstr "Nothing found."
 
 msgid "Nothing here yet."
 msgstr "Nothing here yet."
 
 msgid "Not visible on the site yet"
 msgstr "Not visible on the site yet"
+
+msgid "Nothing here."
+msgstr "Nothing here."
 
 msgid "Official Game Center"
 msgstr "Official Game Center"
@@ -668,27 +815,50 @@ msgstr "On the public site"
 msgid "One team must win three sets (3–0, 3–1 or 3–2)."
 msgstr "One team must win three sets (3–0, 3–1 or 3–2)."
 
+msgid "Only French is required. Where a translation is missing, visitors read the French text."
+msgstr "Only French is required. Where a translation is missing, visitors read the French text."
+
 msgid "Only managers can see this draft."
 msgstr "Only managers can see this draft."
+
+msgid "Open Accounts, choose a username and a role."
+msgstr "Open Accounts, choose a username and a role."
+
+msgid "Open Applications and check the details."
+msgstr "Open Applications and check the details."
+
+msgid "Open Matches and choose Edit beside the match."
+msgstr "Open Matches and choose Edit beside the match."
 
 msgid "Open Matches and choose Enter result."
 msgstr "Open Matches and choose Enter result."
 
-msgid ""
-"Open Matches, choose Edit and change the status. Subscribed calendars update"
-" by themselves."
-msgstr ""
-"Open Matches, choose Edit and change the status. Subscribed calendars update"
-" by themselves."
-
 msgid "Open Matches, choose New match and fill in the form."
 msgstr "Open Matches, choose New match and fill in the form."
+
+msgid "Open Messages and choose the email address to write your reply."
+msgstr "Open Messages and choose the email address to write your reply."
+
+msgid "Open the document and replace every [placeholder] in all languages."
+msgstr "Open the document and replace every [placeholder] in all languages."
+
+msgid "Open the guide"
+msgstr "Open the guide"
+
+msgid "Open the item again, change it and save. The site changes immediately."
+msgstr "Open the item again, change it and save. The site changes immediately."
 
 msgid "Open the map"
 msgstr "Open the map"
 
 msgid "Open to everyone"
 msgstr "Open to everyone"
+
+msgid "Open Training and edit a session, or choose Add session."
+msgstr "Open Training and edit a session, or choose Add session."
+
+msgid "Optional. Where a translation is missing, visitors read the French text."
+msgstr "Optional. Where a translation is missing, visitors read the French text."
 
 msgid "Optional: keep this file private until that result is published."
 msgstr "Optional: keep this file private until that result is published."
@@ -698,6 +868,9 @@ msgstr "Order"
 
 msgid "Other"
 msgstr "Other"
+
+msgid "Other languages"
+msgstr "Other languages"
 
 msgid "Our hall"
 msgstr "Our hall"
@@ -725,6 +898,12 @@ msgstr "Passive member"
 
 msgid "Password"
 msgstr "Password"
+
+msgid "Password changed"
+msgstr "Password changed"
+
+msgid "Password changed. Other devices were signed out."
+msgstr "Password changed. Other devices were signed out."
 
 msgid "Paste the complete https:// link from your map app."
 msgstr "Paste the complete https:// link from your map app."
@@ -813,11 +992,17 @@ msgstr "Protect your account"
 msgid "Pts"
 msgstr "Pts"
 
+msgid "Publish a document"
+msgstr "Publish a document"
+
 msgid "Publish a result"
 msgstr "Publish a result"
 
 msgid "Publish result"
 msgstr "Publish result"
+
+msgid "Published"
+msgstr "Published"
 
 msgid "QR code for the authenticator app"
 msgstr "QR code for the authenticator app"
@@ -825,8 +1010,14 @@ msgstr "QR code for the authenticator app"
 msgid "Rank"
 msgstr "Rank"
 
+msgid "Read"
+msgstr "Read"
+
 msgid "Read aloud to visitors who cannot see the picture."
 msgstr "Read aloud to visitors who cannot see the picture."
+
+msgid "Read from Swiss Volley"
+msgstr "Read from Swiss Volley"
 
 msgid "Ready to share as an Instagram or WhatsApp story."
 msgstr "Ready to share as an Instagram or WhatsApp story."
@@ -836,6 +1027,9 @@ msgstr "Recent changes"
 
 msgid "Recover access"
 msgstr "Recover access"
+
+msgid "Recovered with a code"
+msgstr "Recovered with a code"
 
 msgid "Recovery code"
 msgstr "Recovery code"
@@ -852,11 +1046,17 @@ msgstr "Required for members under 18."
 msgid "Result"
 msgstr "Result"
 
+msgid "Result missing"
+msgstr "Result missing"
+
 msgid "Results"
 msgstr "Results"
 
 msgid "Result version"
 msgstr "Result version"
+
+msgid "Results and table from Swiss Volley"
+msgstr "Results and table from Swiss Volley"
 
 msgid "Role"
 msgstr "Role"
@@ -866,6 +1066,9 @@ msgstr "Roster"
 
 msgid "Save"
 msgstr "Save"
+
+msgid "Save password"
+msgstr "Save password"
 
 msgid "Saved."
 msgstr "Saved."
@@ -886,6 +1089,9 @@ msgstr ""
 msgid "Scheduled"
 msgstr "Scheduled"
 
+msgid "Search"
+msgstr "Search"
+
 msgid "Season"
 msgstr "Season"
 
@@ -904,6 +1110,12 @@ msgstr "Secretary"
 msgid "Send"
 msgstr "Send"
 
+msgid "Send it to this person only:"
+msgstr "Send it to this person only:"
+
+msgid "Send the link to that person only. It works once and expires after three days."
+msgstr "Send the link to that person only. It works once and expires after three days."
+
 msgid "Serve again"
 msgstr "Serve again"
 
@@ -917,6 +1129,9 @@ msgid ""
 msgstr ""
 "Set %(number)s must end at %(target)s points, or later with exactly a two-"
 "point lead."
+
+msgid "Set the day, the times and the hall, then save."
+msgstr "Set the day, the times and the hall, then save."
 
 msgid "Sets"
 msgstr "Sets"
@@ -975,6 +1190,9 @@ msgstr "Six-digit code"
 msgid "Skip to content"
 msgstr "Skip to content"
 
+msgid "Sports: matches, results, players, training"
+msgstr "Sports: matches, results, players, training"
+
 msgid "Starts at"
 msgstr "Starts at"
 
@@ -993,8 +1211,14 @@ msgstr "Subscribe in my calendar"
 msgid "Support the team"
 msgstr "Support the team"
 
-msgid "Swiss Volley calendar checked. Changes:"
-msgstr "Swiss Volley calendar checked. Changes:"
+msgid "Swiss Volley cannot be reached at the moment. The site tries again every half hour."
+msgstr "Swiss Volley cannot be reached at the moment. The site tries again every half hour."
+
+msgid "Swiss Volley cannot be reached. Nothing was changed."
+msgstr "Swiss Volley cannot be reached. Nothing was changed."
+
+msgid "Swiss Volley checked. Changes:"
+msgstr "Swiss Volley checked. Changes:"
 
 msgid "Swiss Volley licence number, if you have one"
 msgstr "Swiss Volley licence number, if you have one"
@@ -1002,8 +1226,17 @@ msgstr "Swiss Volley licence number, if you have one"
 msgid "Swiss Volley page"
 msgstr "Swiss Volley page"
 
-msgid "Sync with Swiss Volley"
-msgstr "Sync with Swiss Volley"
+msgid "Switch off"
+msgstr "Switch off"
+
+msgid "Switch on"
+msgstr "Switch on"
+
+msgid "Switched off"
+msgstr "Switched off"
+
+msgid "Switched on"
+msgstr "Switched on"
 
 msgid "Tagline"
 msgstr "Tagline"
@@ -1050,6 +1283,9 @@ msgstr "Thanks to partners"
 msgid "That ball is out"
 msgstr "That ball is out"
 
+msgid "The current password and phone of this person stop working. Continue?"
+msgstr "The current password and phone of this person stop working. Continue?"
+
 msgid "The current season decides which roster and statistics are shown."
 msgstr "The current season decides which roster and statistics are shown."
 
@@ -1058,13 +1294,6 @@ msgstr "The first photos will be published soon."
 
 msgid "The first stories are on their way."
 msgstr "The first stories are on their way."
-
-msgid ""
-"The language menu changes the interface only. News, names and notes appear "
-"exactly as you write them."
-msgstr ""
-"The language menu changes the interface only. News, names and notes appear "
-"exactly as you write them."
 
 msgid "The French version is binding. # starts a heading, - a list item, **bold**."
 msgstr "The French version is binding. # starts a heading, - a list item, **bold**."
@@ -1083,8 +1312,14 @@ msgstr ""
 msgid "The online form opens soon. Until then, write to us and we will send you everything you need."
 msgstr "The online form opens soon. Until then, write to us and we will send you everything you need."
 
+msgid "The person chooses a password and connects an authenticator app. Nobody else ever knows the password."
+msgstr "The person chooses a password and connects an authenticator app. Nobody else ever knows the password."
+
 msgid "The player agreed to publish this photo"
 msgstr "The player agreed to publish this photo"
+
+msgid "The result arrives by itself. In a hurry? Enter it now."
+msgstr "The result arrives by itself. In a hurry? Enter it now."
 
 msgid "The result is now public."
 msgstr "The result is now public."
@@ -1098,8 +1333,8 @@ msgstr "The season must end after it starts."
 msgid "The season summary is hidden once a later result is published."
 msgstr "The season summary is hidden once a later result is published."
 
-msgid "The Swiss Volley calendar cannot be reached. Nothing was changed."
-msgstr "The Swiss Volley calendar cannot be reached. Nothing was changed."
+msgid "The site asks Swiss Volley every half hour. The overview shows when it last worked."
+msgstr "The site asks Swiss Volley every half hour. The overview shows when it last worked."
 
 msgid "These details were not accepted."
 msgstr "These details were not accepted."
@@ -1118,6 +1353,9 @@ msgid ""
 "They are shown only once. Each code works one time if you lose your phone."
 msgstr ""
 "They are shown only once. Each code works one time if you lose your phone."
+
+msgid "They let you in if you lose your phone. Codes left:"
+msgstr "They let you in if you lose your phone. Codes left:"
 
 msgid "This code is not valid. Wait for the next one and try again."
 msgstr "This code is not valid. Wait for the next one and try again."
@@ -1146,17 +1384,32 @@ msgid ""
 msgstr ""
 "This match was changed by another manager. Reload the page and try again."
 
+msgid "This link no longer works"
+msgstr "This link no longer works"
+
 msgid "This page does not exist or has moved."
 msgstr "This page does not exist or has moved."
 
 msgid "This result is public."
 msgstr "This result is public."
 
+msgid "This section"
+msgstr "This section"
+
+msgid "This username is taken."
+msgstr "This username is taken."
+
+msgid "Tick Dealt with once the member is registered. Delete what you no longer need."
+msgstr "Tick Dealt with once the member is registered. Delete what you no longer need."
+
 msgid "Tick this only after everyone recognisable in the picture has agreed."
 msgstr "Tick this only after everyone recognisable in the picture has agreed."
 
 msgid "Tick this only after the person has agreed."
 msgstr "Tick this only after the person has agreed."
+
+msgid "Tick “Visible on the public site” and save. Without the tick it stays a draft."
+msgstr "Tick “Visible on the public site” and save. Without the tick it stays a draft."
 
 msgid "Title"
 msgstr "Title"
@@ -1171,6 +1424,9 @@ msgstr ""
 
 msgid "To fill in"
 msgstr "To fill in"
+
+msgid "To hide something without deleting it, remove the tick “Visible on the public site”."
+msgstr "To hide something without deleting it, remove the tick “Visible on the public site”."
 
 msgid "Town"
 msgstr "Town"
@@ -1194,6 +1450,9 @@ msgstr ""
 "Try one session for free. Tell us when you would like to come and we will "
 "reply by email."
 
+msgid "Type the points of each set. The total is counted for you."
+msgstr "Type the points of each set. The total is counted for you."
+
 msgid "Unanswered messages"
 msgstr "Unanswered messages"
 
@@ -1209,6 +1468,9 @@ msgid ""
 msgstr ""
 "Use one of the recovery codes you saved. Afterwards you connect a new "
 "authenticator app."
+
+msgid "Update now"
+msgstr "Update now"
 
 msgid "Username"
 msgstr "Username"
@@ -1234,6 +1496,9 @@ msgstr "Volunteering"
 msgid "W"
 msgstr "W"
 
+msgid "waiting"
+msgstr "waiting"
+
 msgid "We received your message"
 msgstr "We received your message"
 
@@ -1249,6 +1514,9 @@ msgstr "We use your details only to answer you."
 msgid "What is it about?"
 msgstr "What is it about?"
 
+msgid "What would you like to do?"
+msgstr "What would you like to do?"
+
 msgid "Whole team"
 msgstr "Whole team"
 
@@ -1258,11 +1526,20 @@ msgstr "Win"
 msgid "Wins"
 msgstr "Wins"
 
+msgid "With the club's API key, results and the league table arrive too. Without it, only dates and halls."
+msgstr "With the club's API key, results and the league table arrive too. Without it, only dates and halls."
+
 msgid "With “Visible on the public site” ticked, it appears immediately."
 msgstr "With “Visible on the public site” ticked, it appears immediately."
 
 msgid "Would you like to support us? Write to us and we will find the right form together."
 msgstr "Would you like to support us? Write to us and we will find the right form together."
+
+msgid "Write a news story"
+msgstr "Write a news story"
+
+msgid "Write the text and add a cover image if you like."
+msgstr "Write the text and add a cover image if you like."
 
 msgid "Write to us"
 msgstr "Write to us"
@@ -1273,5 +1550,17 @@ msgstr "Wrong username or password."
 msgid "Year"
 msgstr "Year"
 
+msgid "You"
+msgstr "You"
+
+msgid "You cannot change your own account here."
+msgstr "You cannot change your own account here."
+
+msgid "Your password is set. Now sign in with it."
+msgstr "Your password is set. Now sign in with it."
+
 msgid "Your role does not include this page"
 msgstr "Your role does not include this page"
+
+msgid "Your username:"
+msgstr "Your username:"

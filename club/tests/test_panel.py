@@ -16,6 +16,7 @@ from ..models import (
     TrainingSession,
     Venue,
 )
+from ..panel import RESOURCES
 from ..services import create_revision
 from .base import PANEL, PUBLIC, STRAIGHT_SETS, ClubTestCase, image_upload
 
@@ -174,3 +175,31 @@ class UploadTests(ClubTestCase):
     def test_team_form(self):
         self.client.post("/dashboard/teams/new/", {"name": "VBC Test"}, **PANEL)
         self.assertTrue(Team.objects.filter(name="VBC Test", is_avg=False).exists())
+
+
+class OverviewTests(ClubTestCase):
+    def test_filters_and_search(self):
+        self.sign_in("Club manager")
+        late = self.make_match("late", days=-1)
+        filters = {"": {self.match, late}, "upcoming": {self.match}, "waiting": {late}, "finished": set()}
+        for show, expected in filters.items():
+            page = self.client.get("/dashboard/matches/", {"show": show}, **PANEL)
+            self.assertEqual(set(page.context["matches"]), expected, show)
+        found = self.client.get("/dashboard/teams/", {"q": "léman"}, **PANEL).context["rows"]
+        self.assertEqual([row["item"] for row in found], [self.other])
+        for kind, resource in RESOURCES.items():
+            self.assertEqual(self.client.get(f"/dashboard/{kind}/", {"q": "2026"}, **PANEL).status_code, 200, resource.slug)
+
+    def test_history_speaks_plainly(self):
+        self.sign_in("Club manager")
+        self.client.post("/dashboard/teams/new/", {"name": "VBC Test"}, **PANEL)
+        page = self.client.get("/en/dashboard/history/", **PANEL)
+        self.assertContains(page, "Teams · Added")
+        self.assertNotContains(page, "teams.create")
+
+    def test_translations_with_errors_are_unfolded(self):
+        self.sign_in("Club manager")
+        url = "/en/dashboard/honours/new/"
+        self.assertNotContains(self.client.get(url, **PANEL), 'class="others" open')
+        data = {"year": 2026, "text_fr": "ok", "text_en": "x" * 300}
+        self.assertContains(self.client.post(url, data, **PANEL), 'class="others" open')

@@ -1,0 +1,1 @@
+{% load club_presentation %}<ul class="history">{% for entry in entries %}<li><time datetime="{{ entry.created_at|date:'c' }}">{{ entry.created_at|date:"j M, H:i" }}</time><div><b>{{ entry|describe }}</b> <bdi>{{ entry.detail }}</bdi></div><span>{% if entry.actor %}<bdi>{{ entry.actor }}</bdi>{% endif %}</span></li>{% endfor %}</ul>

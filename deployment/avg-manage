@@ -1,0 +1,8 @@
+#!/bin/sh
+# Run a management command of the live site, for example:
+#   avg-manage panel_access avg-admin      new one-time link for an account
+#   avg-manage sync_svrg                   read Swiss Volley now
+set -eu
+cd /srv/avg/current
+set -a; . /etc/avg/production.env; set +a
+exec runuser -u avg -- /srv/avg/venv/bin/python manage.py "$@"

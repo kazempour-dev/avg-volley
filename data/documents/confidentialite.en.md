@@ -7,7 +7,7 @@ Afghan Volleyball Genève ("AVG", "we") cares about the protection of your perso
 ## 1. Controller
 Afghan Volleyball Genève, an association under art. 60 ff. of the Swiss Civil Code
 [Postal address], 1207 Geneva, Switzerland
-E-mail: [contact@avgvolley.ch] – Phone: +41 76 419 22 99
+E-mail: afghan@avgvolley.ch – Phone: +41 76 419 22 99
 
 ## 2. Data we process
 
@@ -40,7 +40,7 @@ Some data is hosted in the European Union, whose legislation offers an adequate 
 - Published sports results and team photos: kept as Club archives, unless removal is requested.
 
 ## 6. Photos, videos and image rights
-We publish photos and videos of our training sessions, matches and events. We ask members for their consent when they join, and legal guardians for minors. You can ask at any time for a photo in which you appear to be removed by writing to [contact@avgvolley.ch]; we remove it as soon as possible.
+We publish photos and videos of our training sessions, matches and events. We ask members for their consent when they join, and legal guardians for minors. You can ask at any time for a photo in which you appear to be removed by writing to afghan@avgvolley.ch; we remove it as soon as possible.
 
 ## 7. Cookies
 The site uses only **strictly necessary technical cookies**: session, protection against attacks (CSRF) and your chosen language. We use neither advertising cookies nor third-party tracking tools. If this changes, we will ask for your consent first.
@@ -57,7 +57,7 @@ At any time you may:
 - object to processing, in particular to the publication of your image;
 - receive your data in a common format (right to data portability).
 
-Send your request to [contact@avgvolley.ch]. We reply within 30 days. You can also contact the Federal Data Protection and Information Commissioner (FDPIC), www.edoeb.admin.ch.
+Send your request to afghan@avgvolley.ch. We reply within 30 days. You can also contact the Federal Data Protection and Information Commissioner (FDPIC), www.edoeb.admin.ch.
 
 ## 10. Changes
 We may adapt this policy. The version published on the website applies.

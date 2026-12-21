@@ -123,3 +123,10 @@ EMAIL_TIMEOUT = 5
 # Who receives contact requests; empty means the address in the club profile.
 CONTACT_RECIPIENTS = env_list("AVG_CONTACT_RECIPIENTS", "")
 DEFAULT_FROM_EMAIL = os.environ.get("AVG_EMAIL_FROM", "AVG Volley <noreply@avgvolley.ch>")
+
+# Issued by the club's Volley Manager; without it only dates and halls update.
+SWISS_VOLLEY_KEY = os.environ.get("AVG_SWISS_VOLLEY_KEY", "")
+# One-time links for a new password, made by a club administrator.
+PASSWORD_RESET_TIMEOUT = 3 * 24 * 3600
+# Managers sign in again after half a day.
+SESSION_COOKIE_AGE = 12 * 3600

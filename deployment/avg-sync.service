@@ -1,5 +1,5 @@
 [Unit]
-Description=Update AVG matches and delete expired messages
+Description=Update AVG matches, results and table and delete expired messages
 After=network-online.target postgresql.service
 Wants=network-online.target
 

@@ -1,0 +1,4 @@
+{% extends "club/panel/base.html" %}{% load i18n %}{% block title %}{% translate "My account" %}{% endblock %}
+{% block content %}<div class="wrap page stack narrow"><h1>{% translate "My account" %}</h1>
+<section><h2>{% translate "Change password" %}</h2><form method="post" class="form" novalidate>{% csrf_token %}{% include "club/_form_fields.html" %}<button class="button" type="submit">{% translate "Save password" %}</button></form></section>
+<section><h2>{% translate "Recovery codes" %}</h2><p>{% translate "They let you in if you lose your phone. Codes left:" %} <b>{{ codes_left }}</b></p><form method="post" action="{% url 'dashboard-renew-codes' %}">{% csrf_token %}<button class="button button--ghost">{% translate "Make new codes" %}</button></form></section></div>{% endblock %}

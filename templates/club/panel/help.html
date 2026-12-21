@@ -1,8 +1,3 @@
 {% extends "club/panel/base.html" %}{% load i18n %}{% block title %}{% translate "Guide" %}{% endblock %}
-{% block content %}<div class="wrap page prose"><h1>{% translate "Guide" %}</h1>
-<h2>{% translate "Announce a match" %}</h2><ol><li>{% translate "Add the opponent under Teams and the hall under Venues if they are new." %}</li><li>{% translate "Open Matches, choose New match and fill in the form." %}</li><li>{% translate "With “Visible on the public site” ticked, it appears immediately." %}</li></ol>
-<h2>{% translate "Postpone or cancel a match" %}</h2><p>{% translate "Open Matches, choose Edit and change the status. Subscribed calendars update by themselves." %}</p>
-<h2>{% translate "Publish a result" %}</h2><ol><li>{% translate "Open Matches and choose Enter result." %}</li><li>{% translate "Enter the points of each set and check the preview." %}</li><li>{% translate "Choose Publish result. Until then only managers see it." %}</li></ol>
-<h2>{% translate "Add a player" %}</h2><ol><li>{% translate "Create the player with a photo under Players." %}</li><li>{% translate "Give the player a number and position for the season under Roster." %}</li></ol>
-<h2>{% translate "New season" %}</h2><p>{% translate "Create it under Seasons and tick Current season. Earlier rosters and numbers are kept." %}</p>
-<h2>{% translate "Languages" %}</h2><p>{% translate "The language menu changes the interface only. News, names and notes appear exactly as you write them." %}</p></div>{% endblock %}
+{% block content %}<div class="wrap page stack narrow"><h1>{% translate "Guide" %}</h1><p class="lead">{% translate "Choose what you want to do." %}</p>
+<div class="guide">{% for topic in topics %}<details name="guide" id="{{ topic.slug }}"{% if forloop.first %} open{% endif %}><summary>{{ topic.title }}</summary><ol>{% for step in topic.steps %}<li>{{ step }}</li>{% endfor %}</ol>{% if topic.url %}<p><a class="button button--small" href="{{ topic.url }}">{% translate "Go there" %}</a></p>{% endif %}</details>{% endfor %}</div></div>{% endblock %}

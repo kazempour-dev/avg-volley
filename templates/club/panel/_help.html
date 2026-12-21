@@ -1,0 +1,1 @@
+{% load i18n %}{% if topic %}<details class="howto"><summary>{% translate "How does it work?" %}</summary><ol>{% for step in topic.steps %}<li>{{ step }}</li>{% endfor %}</ol></details>{% endif %}

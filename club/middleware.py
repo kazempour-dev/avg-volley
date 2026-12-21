@@ -66,7 +66,9 @@ class HostSurfaceMiddleware:
 class PanelMfaMiddleware:
     """A signed-in account still needs a verified OTP, on every host."""
 
-    allowed = ("/dashboard/login/", "/dashboard/logout/", "/dashboard/two-factor/", "/dashboard/recover/")
+    allowed = (
+        "/dashboard/login/", "/dashboard/logout/", "/dashboard/two-factor/", "/dashboard/recover/", "/dashboard/access/",
+    )
 
     def __init__(self, get_response):
         self.get_response = get_response

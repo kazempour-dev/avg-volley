@@ -3,7 +3,7 @@
 **Publisher**
 Afghan Volleyball Genève – an association under art. 60 ff. of the Swiss Civil Code
 [Postal address], 1207 Geneva, Switzerland
-E-mail: [contact@avgvolley.ch] – Phone: +41 76 419 22 99
+E-mail: afghan@avgvolley.ch – Phone: +41 76 419 22 99
 Person responsible: [name, role on the committee]
 
 **Hosting**

@@ -1,5 +1,5 @@
 {% extends "club/panel/base.html" %}{% load i18n %}{% block title %}{% translate "Preview" %}{% endblock %}
-{% block content %}<div class="wrap page"><p><a href="{% url 'dashboard-matches' %}">{% translate "Back" %}</a></p><h1>{% translate "Preview" %}</h1>
+{% block content %}<div class="wrap page stack"><p><a href="{% url 'dashboard-matches' %}">{% translate "Back" %}</a></p><h1>{% translate "Preview" %}</h1>
 <p class="lead">{% if is_live %}{% translate "This result is public." %} <a href="{{ public_url }}">{% translate "View on site" %}</a>{% else %}{% translate "Only managers can see this draft." %}{% endif %}</p>
 {% include "club/_scoreboard.html" with result=draft.result %}
 {% if assets %}<section class="section"><h2>{% translate "Media" %}</h2>{% include "club/public/_gallery.html" %}</section>{% endif %}

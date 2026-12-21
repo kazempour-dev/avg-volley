@@ -216,7 +216,6 @@ class SeasonForm(forms.ModelForm):
         }
         help_texts = {
             "name": _("For example 2026–27."),
-            "standings_as_of": _("The season summary is hidden once a later result is published."),
             "active": _("The public roster shows the current season. Only one season can be current."),
         }
         widgets = {"starts_on": _date_input(), "ends_on": _date_input(), "standings_as_of": _date_input()}
@@ -299,6 +298,7 @@ class SiteTextForm(forms.ModelForm):
             "text_de": _("Text in German"),
             "text_fa": _("Text in Persian"),
         }
+        help_texts = {"key": _("The season summary is hidden once a later result is published.")}
         widgets = {
             f"text_{code}": forms.Textarea(attrs={"rows": 3, "dir": "auto", "lang": code})
             for code in ("fr", "en", "de", "fa")

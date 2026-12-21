@@ -74,14 +74,13 @@ def standings(season):
     return season.standings.select_related("team") if season else []
 
 
-def site_texts(language, season):
-    """The club's short texts by key, without a season summary that is out of date."""
-    texts = {item.key: item.text(language) for item in SiteText.objects.all()}
-    latest = finished_matches().first()
-    as_of = season and season.standings_as_of
-    if not as_of or (latest and timezone.localdate(latest.starts_at) > as_of):
-        texts.pop(SiteText.Key.SEASON_SUMMARY, None)
-    return texts
+def site_texts(language):
+    """The club's short texts by key, without a season summary older than the latest result."""
+    items = {item.key: item for item in SiteText.objects.all()}
+    summary, latest = items.get(SiteText.Key.SEASON_SUMMARY), finished_matches().first()
+    if summary and latest and timezone.localdate(latest.starts_at) > summary.updated_on:
+        del items[summary.key]
+    return {key: item.text(language) for key, item in items.items()}
 
 
 def roster(season):

@@ -1,3 +1,3 @@
 {% extends "club/panel/base.html" %}{% load i18n %}{% block title %}{% translate "Recovery codes" %}{% endblock %}
-{% block content %}<div class="wrap page narrow"><h1>{% translate "Save your recovery codes" %}</h1><p>{% translate "They are shown only once. Each code works one time if you lose your phone." %}</p>
+{% block content %}<div class="wrap page stack narrow"><h1>{% translate "Save your recovery codes" %}</h1><p>{% translate "They are shown only once. Each code works one time if you lose your phone." %}</p>
 <ul class="codes" dir="ltr">{% for code in codes %}<li><code>{{ code }}</code></li>{% endfor %}</ul><p><a class="button" href="{% url 'dashboard' %}">{% translate "I saved them" %}</a></p></div>{% endblock %}

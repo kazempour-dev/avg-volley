@@ -13,7 +13,7 @@ One Django project serves two hosts from one database: the public site
 | How is public data read? | `club/selectors.py` (published content only) |
 | What does a URL show? | `club/urls.py` → `club/views/` |
 | Who may do what? | `club/permissions.py` |
-| What can the panel manage? | `club/panel.py`, the `RESOURCES` table |
+| What can the panel manage? | `club/panel.py`: `RESOURCES`, grouped by `SECTIONS` |
 | How are uploads checked? | `club/forms/uploads.py` |
 | How does it look and move? | `templates/club/`, `static/club/css/`, `static/club/js/` |
 
@@ -42,10 +42,16 @@ Dependencies point one way: views → forms/services/selectors → models.
 - `import_avg_content` loads `data/avg-content.json`. Texts already on the site
   are kept unless you add `--replace-texts`. Phone number, coach, history and
   referees stay in the file: the club has not confirmed them for publication.
-- `sync_svrg` reads the Swiss Volley calendar: new matches, new dates, halls.
-  For matches with a `game_id` the league's date and hall win over the panel.
-  The calendar has no set points, so results are entered in the panel, and the
-  league table is updated there too. The panel has a button for the same sync.
+- `sync_svrg` runs every half hour (`avg-sync.timer`) and behind the panel's
+  "Update now" button. With `AVG_SWISS_VOLLEY_KEY` it reads the official API
+  (`services/swiss_volley.py`): matches, dates, halls, results and the table.
+  Without a key, or while the API fails, it reads the public calendar, which has
+  only dates and halls. `LeagueSync` keeps the outcome for the panel.
+- Official results replace official results, never one entered by a person.
+- The API's own documentation was offline when this was written. The format was
+  taken from two open-source clients (`touilleio/volley-manager-public-api`,
+  `sensslen/Senss.VolleyballScoresheet`) and is not yet proven with our key.
+- The key is set on the server with `avg-league-key`.
 
 ## Documents, photos and consent
 
@@ -66,6 +72,16 @@ Dependencies point one way: views → forms/services/selectors → models.
 The privacy policy promises two limits. `purge_messages` (run by
 `avg-sync.timer`) deletes answered contact requests after 12 months, and
 `deployment/journald-retention.conf` keeps server logs for 30 days.
+
+## Panel accounts
+
+Administrators (superusers) create accounts under Club > Accounts. The person
+receives a one-time link, chooses a password and connects an authenticator app.
+If nobody can sign in any more, run on the server:
+`avg-manage panel_access NAME` (new account: add `--role Administrator`).
+
+`club/guide.py` holds the guide once; it feeds the guide page, the cards of the
+overview and the "How does it work?" box of each page.
 
 ## Email
 

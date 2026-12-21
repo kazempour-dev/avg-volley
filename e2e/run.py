@@ -1,6 +1,6 @@
 """Browser checks on a throwaway copy of the app (any operating system).
 
-    python e2e/run.py [--shots DIR]
+    python e2e/run.py [--shots DIR] [--only panel]
 
 Creates a temporary database and media folder, starts the server on a free
 port, drives a real browser and removes everything again. The development
@@ -122,12 +122,14 @@ def check_panel(public, panel, password, shots):
     problems = []
     with sync_playwright() as playwright:
         browser = launch(playwright)
-        page = browser.new_page(viewport={"width": 390, "height": 860})
+        context = browser.new_context(viewport={"width": 390, "height": 860})
+        page = context.new_page()
         watch(page, problems)
 
         def shot(name):
             assert_fits(page)
             if shots:
+                page.wait_for_timeout(500)
                 page.screenshot(path=shots / f"panel-{name}.png", full_page=True)
 
         def submit():
@@ -149,9 +151,19 @@ def check_panel(public, panel, password, shots):
 
         page.goto(panel + "/en/dashboard/")
         shot("overview")
-        for name in ("matches/new", "trainings/new", "players", "media/new", "inbox", "help", "club/edit"):
-            page.goto(f"{panel}/fa/dashboard/{name}/")
-            shot(name.replace("/", "-"))
+        for name in ("", "matches", "matches/new", "trainings/new", "players", "media/new", "inbox", "help", "club/edit",
+                     "history", "account"):
+            page.goto(f"{panel}/fa/dashboard/{name}/".replace("d//", "d/"))
+            shot(name.replace("/", "-") or "overview-fa")
+        if shots:
+            wide = context.new_page()
+            wide.set_viewport_size({"width": 1280, "height": 860})
+            for name in ("", "matches", "documents", "honours/new", "help", "inbox"):
+                wide.goto(f"{panel}/en/dashboard/{name}{'/' if name else ''}")
+                wide.wait_for_timeout(500)
+                assert_fits(wide)
+                wide.screenshot(path=shots / f"panel-wide-{name.replace('/', '-') or 'overview'}.png", full_page=True)
+            wide.close()
 
         page.goto(panel + "/en/dashboard/matches/new/")
         page.select_option("[name=away_team]", label="VBC Salève")
@@ -162,6 +174,8 @@ def check_panel(public, panel, password, shots):
         score_url = page.url
         for name, value in {"home_1": 25, "away_1": 24, "home_2": 25, "away_2": 20, "home_3": 25, "away_3": 18}.items():
             page.fill(f"[name={name}]", str(value))
+        # 25–24 does not end a set, so only two of three count.
+        assert page.locator("[data-side=home]").inner_text() == "2"
         submit()
         assert page.locator(".errorlist").is_visible() and page.input_value("[name=away_1]") == "24"
         shot("score-error")
@@ -187,7 +201,9 @@ def check_panel(public, panel, password, shots):
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--shots", type=Path, help="save full-page screenshots in this folder")
-    shots = parser.parse_args().shots
+    parser.add_argument("--only", default="", help="run only the groups whose name contains this word")
+    options = parser.parse_args()
+    shots = options.shots
     if shots:
         shots.mkdir(parents=True, exist_ok=True)
     with socket.socket() as probe:
@@ -222,9 +238,10 @@ def main():
                     time.sleep(0.2)
             failed = False
             with ThreadPoolExecutor(max_workers=3) as pool:
-                jobs = {f"pages in {code}": pool.submit(check_language, public, code, shots) for code in LANGUAGES}
-                jobs["motion and navigation"] = pool.submit(check_motion, public)
-                jobs["panel workflow"] = pool.submit(check_panel, public, panel, password, shots)
+                checks = {f"pages in {code}": (check_language, public, code, shots) for code in LANGUAGES}
+                checks["motion and navigation"] = (check_motion, public)
+                checks["panel workflow"] = (check_panel, public, panel, password, shots)
+                jobs = {name: pool.submit(*check) for name, check in checks.items() if options.only in name}
                 for name, job in jobs.items():
                     error = job.exception()
                     failed |= error is not None

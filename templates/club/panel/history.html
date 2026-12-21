@@ -1,0 +1,2 @@
+{% extends "club/panel/base.html" %}{% load i18n %}{% block title %}{% translate "Recent changes" %}{% endblock %}
+{% block content %}<div class="wrap page stack"><h1>{% translate "Recent changes" %}</h1>{% include "club/panel/_history.html" with entries=page %}{% include "club/_pagination.html" %}</div>{% endblock %}

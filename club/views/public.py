@@ -31,7 +31,7 @@ def home(request):
         "season": season,
         "photo": selectors.home_photo(),
         "standings": selectors.standings(season),
-        "texts": selectors.site_texts(get_language(), season),
+        "texts": selectors.site_texts(get_language()),
         "record": selectors.season_record(season),
         "training": selectors.next_training(),
         "squad": selectors.roster(season)[:4],
@@ -104,7 +104,7 @@ def story_detail(request, pk):
 
 def club(request):
     return render(request, "club/public/club.html", {
-        "intro": _introduction(), "texts": selectors.site_texts(get_language(), None),
+        "intro": _introduction(), "texts": selectors.site_texts(get_language()),
         "gallery": selectors.club_gallery()[:6], "sponsors": selectors.public_sponsors(),
         "honours": selectors.honours(), "committee": selectors.committee(),
     })
@@ -118,7 +118,7 @@ def gallery(request):
 
 def partners(request):
     return render(request, "club/public/partners.html", {
-        "sponsors": selectors.public_sponsors(), "texts": selectors.site_texts(get_language(), None),
+        "sponsors": selectors.public_sponsors(), "texts": selectors.site_texts(get_language()),
     })
 
 
@@ -171,5 +171,5 @@ def join(request):
         status = 429
     return render(request, "club/public/join.html", {
         "form": form, "sessions": selectors.public_trainings(), "next_training": selectors.next_training(),
-        "texts": selectors.site_texts(get_language(), None),
+        "texts": selectors.site_texts(get_language()),
     }, status=status)

@@ -81,6 +81,8 @@ class SiteText(models.Model):
     text_en = models.TextField(blank=True)
     text_de = models.TextField(blank=True)
     text_fa = models.TextField(blank=True)
+    # A season summary written before the latest result is no longer shown.
+    updated_on = models.DateField(auto_now=True)
 
     def text(self, language):
         """The text in one language, falling back to French."""
@@ -104,6 +106,7 @@ class Team(models.Model):
     is_avg = models.BooleanField(default=False)
     # Lets imports recognise a team after the club has renamed it.
     league_name = models.CharField(max_length=120, blank=True)
+    league_id = models.PositiveIntegerField(null=True, blank=True, unique=True, editable=False)
 
     def __str__(self):
         return self.name
@@ -666,6 +669,20 @@ class MembershipApplication(models.Model):
 
     def __str__(self):
         return f"{self.first_name} {self.last_name}"
+
+
+class LeagueSync(models.Model):
+    """Singleton (pk=1): when Swiss Volley was last read, and with what outcome."""
+
+    class Source(models.TextChoices):
+        API = "api", "API"
+        CALENDAR = "calendar", _("Calendar")
+
+    checked_at = models.DateTimeField(null=True)
+    succeeded_at = models.DateTimeField(null=True)
+    source = models.CharField(max_length=10, choices=Source.choices, blank=True)
+    error = models.CharField(max_length=255, blank=True)
+    notices = models.JSONField(default=list)
 
 
 class AuditLog(models.Model):

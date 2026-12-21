@@ -1,0 +1,17 @@
+#!/bin/bash
+# Store the club's Swiss Volley API key and try it at once. The key is typed
+# hidden, so it reaches neither the screen nor the shell history.
+# Find it in Volley Manager: Administration > Club > Webservice/API.
+set -euo pipefail
+file=/etc/avg/production.env
+read -rsp 'Swiss Volley API key: ' key; echo
+case "$key" in ''|*[!A-Za-z0-9._~+/=-]*) echo 'This does not look like a key. Nothing was changed.' >&2; exit 1;; esac
+umask 077
+new=$(mktemp /etc/avg/.production.env.XXXXXX)
+trap 'rm -f "$new"' EXIT
+{ grep -v '^AVG_SWISS_VOLLEY_KEY=' "$file"; printf 'AVG_SWISS_VOLLEY_KEY=%s\n' "$key"; } > "$new"
+chown root:avg "$new"
+chmod 0640 "$new"
+mv "$new" "$file"
+systemctl restart avg.service
+/usr/local/sbin/avg-manage sync_svrg

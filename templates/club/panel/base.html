@@ -1,6 +1,10 @@
 {% extends "club/base.html" %}{% load i18n static club_presentation %}
 {% block head %}<meta name="robots" content="noindex">{% endblock %}
 {% block styles %}<link rel="stylesheet" href="{% static 'club/css/panel.css' %}">{% endblock %}
+{% block scripts %}<script defer src="{% static 'club/js/panel.js' %}"></script>{% endblock %}
 {% block body_class %}panel{% endblock %}{% block brand_url %}{% url 'dashboard' %}{% endblock %}{% block brand_line %}{% translate "Management" %}{% endblock %}
-{% block navigation %}{% if request.user.is_authenticated and request.user.is_verified %}{% panel_navigation as items %}{% for label, url in items %}<a href="{{ url }}"{% if request.path == url %} aria-current="page"{% endif %}>{{ label }}</a>
-{% endfor %}<form method="post" action="{% url 'dashboard-logout' %}">{% csrf_token %}<button class="link">{% translate "Sign out" %}</button></form>{% endif %}{% endblock %}
+{% block navigation %}{% panel_menu as menu %}{% if menu %}{% for item in menu.sections %}<a href="{{ item.url }}"{% if item.current %} aria-current="true"{% endif %}>{{ item.title }}{% if item.count %} <span class="count">{{ item.count }}<span class="visually-hidden"> {% translate "waiting" %}</span></span>{% endif %}</a>
+{% endfor %}<a href="{% url 'dashboard-help' %}"{% if request.resolver_match.url_name == 'dashboard-help' %} aria-current="true"{% endif %}>{% translate "Guide" %}</a>
+<a class="site-nav__end" href="{% url 'dashboard-account' %}"{% if request.resolver_match.url_name == 'dashboard-account' %} aria-current="true"{% endif %}><bdi>{{ request.user.username }}</bdi></a>
+<form method="post" action="{% url 'dashboard-logout' %}">{% csrf_token %}<button class="link">{% translate "Sign out" %}</button></form>{% endif %}{% endblock %}
+{% block subnav %}{% panel_menu as menu %}{% if menu.tabs %}<nav class="tabs" aria-label="{% translate 'This section' %}"><div class="wrap">{% for tab in menu.tabs %}<a href="{{ tab.url }}"{% if tab.current %} aria-current="page"{% endif %}>{{ tab.title }}</a>{% endfor %}</div></nav>{% endif %}{% endblock %}

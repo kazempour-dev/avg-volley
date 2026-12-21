@@ -1,0 +1,5 @@
+{% extends "club/panel/base.html" %}{% load i18n %}{% block title %}{% translate "Choose your password" %}{% endblock %}
+{% block content %}<div class="wrap page stack narrow">{% if validlink %}<h1>{% translate "Choose your password" %}</h1><p class="lead">{% translate "Your username:" %} <b><bdi>{{ form.user.username }}</bdi></b></p>
+<form method="post" class="form" novalidate>{% csrf_token %}<input type="hidden" name="username" value="{{ form.user.username }}" autocomplete="username">{% include "club/_form_fields.html" %}<button class="button" type="submit">{% translate "Save password" %}</button></form>
+<p>{% translate "Next you sign in and connect an authenticator app on your phone, such as Google Authenticator." %}</p>
+{% else %}<h1>{% translate "This link no longer works" %}</h1><p class="lead">{% translate "It was already used or is older than three days. Ask an administrator for a new one." %}</p><p><a href="{% url 'dashboard-login' %}">{% translate "Sign in" %}</a></p>{% endif %}</div>{% endblock %}

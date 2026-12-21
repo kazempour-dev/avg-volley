@@ -1,0 +1,4 @@
+{% extends "club/panel/base.html" %}{% load i18n %}{% block title %}{% translate "New access link" %}{% endblock %}
+{% block content %}<div class="wrap page stack narrow"><h1>{% translate "New access link" %}</h1><p class="lead">{% translate "Send it to this person only:" %} <b><bdi>{{ username }}</bdi></b></p>
+<p class="access-link" dir="ltr"><code data-copy-source>{{ link }}</code></p><p class="actions"><button class="button" type="button" data-copy="{% translate 'Link copied' %}" hidden>{% translate "Copy link" %}</button> <a href="{% url 'dashboard-accounts' %}">{% translate "Back" %}</a></p>
+<p>{% translate "It is shown only once, works once and expires after three days." %}</p></div>{% endblock %}

@@ -20,9 +20,15 @@ make run
 
 | نقش | دسترسی |
 |---|---|
-| Club manager | همه‌چیز |
+| Administrator | همه‌چیز، از جمله حساب‌های پنل |
+| Club manager | همه‌چیز به‌جز حساب‌ها |
 | Sports manager | مسابقه، نتیجه، تمرین، بازیکن، تیم، سالن، پیام‌ها |
 | Media manager | خبر، رسانه، حامیان، مشخصات باشگاه |
+
+## دسترسی و کلید لیگ روی سرور
+
+- لینک ورود تازه برای یک حساب: `avg-manage panel_access NAME`
+- ثبت کلید Swiss Volley: `avg-league-key`
 
 ## کار روی کد
 
