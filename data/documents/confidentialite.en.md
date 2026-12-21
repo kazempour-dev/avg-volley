@@ -1,12 +1,12 @@
 # Privacy policy
 
-*Last updated: [date]*
+*Last updated: 21 December 2026*
 
 Afghan Volleyball Genève ("AVG", "we") cares about the protection of your personal data. This policy explains which data we process on the website **avgvolley.ch** and in our activities, why, and what your rights are. It follows the Swiss Federal Act on Data Protection (FADP).
 
 ## 1. Controller
 Afghan Volleyball Genève, an association under art. 60 ff. of the Swiss Civil Code
-[Postal address], 1207 Geneva, Switzerland
+1207 Geneva, Switzerland
 E-mail: afghan@avgvolley.ch – Phone: +41 76 419 22 99
 
 ## 2. Data we process
@@ -27,7 +27,7 @@ Your data is accessible only to committee members and coaches who need it. It ma
 
 - to **Swiss Volley** and **Swiss Volley Région Genève**, for licences and competitions;
 - to our **hosting provider** (Hetzner Online GmbH, servers in the European Union);
-- to our **e-mail provider** [name of the provider], for sending and receiving e-mail;
+- to our **e-mail provider** (Infomaniak Network SA, Switzerland), for sending and receiving e-mail;
 - to the authorities, where the law requires it.
 
 ## 4. Disclosure abroad

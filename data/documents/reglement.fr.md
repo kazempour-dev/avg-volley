@@ -1,6 +1,6 @@
 # Règlement interne d'Afghan Volleyball Genève
 
-*Édicté par le comité en application de l'art. 15 des statuts. Version du [date].*
+*Édicté par le comité en application de l'art. 15 des statuts. Version du 21 décembre 2026.*
 
 ## 1. Esprit du Club
 « Your team, your family & your game. » Chaque membre représente le Club, sur le terrain comme en dehors. Respect, fair-play et solidarité passent avant le résultat.
@@ -23,11 +23,11 @@
 1. Aucune forme de violence, d'insulte, de discrimination (origine, religion, genre, orientation, handicap, etc.) ou de harcèlement n'est tolérée.
 2. Alcool, tabac et autres substances sont interdits pendant les entraînements et les matchs. Le dopage est interdit.
 3. Les membres se comportent de manière respectueuse sur les réseaux sociaux et dans les groupes de discussion du Club.
-4. Toute situation d'abus ou de malaise peut être signalée en toute confidentialité à la personne de confiance du Club : [nom, contact].
+4. Toute situation d'abus ou de malaise peut être signalée en toute confidentialité au comité du Club : afghan@avgvolley.ch.
 
 ## 5. Cotisations, licences et assurance
-1. La cotisation annuelle est payable au plus tard le [date] de chaque saison.
-2. La licence Swiss Volley est demandée par le Club pour les joueurs de compétition. Son coût est [inclus / non inclus] dans la cotisation.
+1. La cotisation annuelle est payable chaque saison, au plus tard à la date communiquée par le comité.
+2. La licence Swiss Volley est demandée par le Club pour les joueurs de compétition. Son coût est inclus dans la cotisation.
 3. Chaque membre doit avoir sa propre assurance accidents et maladie.
 
 ## 6. Matériel

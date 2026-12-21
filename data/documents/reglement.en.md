@@ -1,6 +1,6 @@
 # House rules of Afghan Volleyball Genève
 
-*Issued by the committee under art. 15 of the statutes. Version of [date].*
+*Issued by the committee under art. 15 of the statutes. Version of 21 December 2026.*
 
 ## 1. Club spirit
 "Your team, your family & your game." Every member represents the Club, on and off the court. Respect, fair play and solidarity come before the result.
@@ -23,11 +23,11 @@
 1. No form of violence, insult, discrimination (origin, religion, gender, orientation, disability, etc.) or harassment is tolerated.
 2. Alcohol, tobacco and other substances are forbidden during training and matches. Doping is forbidden.
 3. Members behave respectfully on social media and in the Club's chat groups.
-4. Any abuse or uncomfortable situation can be reported in full confidence to the Club's person of trust: [name, contact].
+4. Any abuse or uncomfortable situation can be reported in full confidence to the Club's committee: afghan@avgvolley.ch.
 
 ## 5. Fees, licences and insurance
-1. The annual membership fee is payable by [date] of each season at the latest.
-2. The Club applies for the Swiss Volley licence for competition players. Its cost is [included / not included] in the membership fee.
+1. The annual membership fee is payable each season, at the latest by the date announced by the committee.
+2. The Club applies for the Swiss Volley licence for competition players. Its cost is included in the membership fee.
 3. Every member must have their own accident and health insurance.
 
 ## 6. Equipment

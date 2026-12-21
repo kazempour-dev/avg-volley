@@ -2,15 +2,15 @@
 
 **Éditeur du site**
 Afghan Volleyball Genève – association au sens des art. 60 ss CC
-[Adresse postale], 1207 Genève, Suisse
+1207 Genève, Suisse
 E-mail : afghan@avgvolley.ch – Téléphone : +41 76 419 22 99
-Personne responsable : [nom, fonction au comité]
+Personne responsable : Zabihullah Samim, entraîneur
 
 **Hébergement**
 Hetzner Online GmbH, Industriestr. 25, 91710 Gunzenhausen, Allemagne
 
 **Conception et développement**
-[Hossein Kazempour / nom à afficher]
+Hossein Kazempour
 
 **Données sportives**
 Les calendriers, résultats et classements proviennent du Game Center de Swiss Volley (volleyball.ch). En cas de différence, les données officielles de Swiss Volley font foi.

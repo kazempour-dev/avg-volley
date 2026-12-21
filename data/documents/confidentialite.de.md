@@ -1,12 +1,12 @@
 # Datenschutzerklärung
 
-*Letzte Aktualisierung: [Datum]*
+*Letzte Aktualisierung: 21. Dezember 2026*
 
 Afghan Volleyball Genève («AVG», «wir») legt Wert auf den Schutz Ihrer Personendaten. Diese Erklärung zeigt, welche Daten wir auf der Website **avgvolley.ch** und bei unseren Aktivitäten bearbeiten, warum, und welche Rechte Sie haben. Sie richtet sich nach dem Bundesgesetz über den Datenschutz (DSG).
 
 ## 1. Verantwortlicher
 Afghan Volleyball Genève, Verein nach Art. 60 ff. ZGB
-[Postadresse], 1207 Genf, Schweiz
+1207 Genf, Schweiz
 E-Mail: afghan@avgvolley.ch – Telefon: +41 76 419 22 99
 
 ## 2. Daten, die wir bearbeiten
@@ -27,7 +27,7 @@ Zugang zu Ihren Daten haben nur Vorstandsmitglieder und Trainer, die sie benöti
 
 - an **Swiss Volley** und **Swiss Volley Région Genève** für Lizenzen und Wettkämpfe;
 - an unseren **Hosting-Anbieter** (Hetzner Online GmbH, Server in der Europäischen Union);
-- an unseren **E-Mail-Anbieter** [Name des Anbieters] für Versand und Empfang von E-Mails;
+- an unseren **E-Mail-Anbieter** (Infomaniak Network SA, Schweiz) für Versand und Empfang von E-Mails;
 - an Behörden, wenn das Gesetz es verlangt.
 
 ## 4. Bekanntgabe ins Ausland
