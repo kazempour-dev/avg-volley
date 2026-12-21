@@ -1,8 +1,5 @@
 {% extends "club/public/base.html" %}{% load i18n %}{% block title %}{% translate "Training" %}{% endblock %}
 {% block content %}<div class="wrap page"><h1>{% translate "Training" %}</h1>
 {% if next_training %}<p class="lead">{% translate "Next training" %}: {{ next_training.starts|date:"l j F, H:i" }}, {{ next_training.session.venue.name }}</p>{% endif %}
-{% regroup sessions by get_weekday_display as days %}<div class="timetable">{% for day in days %}<section data-reveal><h2>{{ day.grouper }}</h2><ul>{% for session in day.list %}<li>
-<p class="timetable__time"><bdi dir="ltr">{{ session.hours }}</bdi></p><div><h3 dir="auto">{{ session.title }}</h3><p><span class="badge">{{ session.get_audience_display }}</span></p>
-<p>{% if session.venue.directions_url %}<a href="{{ session.venue.directions_url }}" rel="noopener">{{ session.venue.name }}</a>{% else %}{{ session.venue.name }}{% endif %}, {{ session.venue.address }}</p>{% if session.note %}<p dir="auto">{{ session.note }}</p>{% endif %}</div></li>{% endfor %}</ul></section>
-{% empty %}<p>{% translate "The timetable will be published soon. Write to us and we will tell you when we train." %}</p>{% endfor %}</div>
+{% include "club/public/_timetable.html" %}
 <p class="actions"><a class="button" href="{% url 'contact' %}?kind=trial">{% translate "Try a free session" %}</a></p></div>{% endblock %}

@@ -8,10 +8,12 @@ from django.utils.translation import gettext as _
 from django.views.decorators.http import require_http_methods
 
 from .. import selectors
-from ..forms.public import ContactRequestForm
-from ..models import ClubSettings, ContactRequest, Match
-from ..origins import public_url
-from ..services.notifications import notify_contact
+from ..documents import render as render_markdown
+from ..documents import title_of
+from ..forms.public import ContactRequestForm, MembershipApplicationForm
+from ..models import ClubDocument, ClubSettings, ContactRequest, Match
+from ..origins import panel_url, public_url
+from ..services.notifications import notify_application, notify_contact
 
 CONTACT_LIMIT, CONTACT_WINDOW = 5, 60 * 60
 
@@ -25,7 +27,11 @@ def home(request):
     return render(request, "club/public/home.html", {
         "intro": _introduction(),
         "next_match": selectors.next_match(),
-        "latest": selectors.finished_matches().first(),
+        "results": selectors.finished_matches()[:3],
+        "season": season,
+        "photo": selectors.home_photo(),
+        "standings": selectors.standings(season),
+        "texts": selectors.site_texts(get_language(), season),
         "record": selectors.season_record(season),
         "training": selectors.next_training(),
         "squad": selectors.roster(season)[:4],
@@ -35,12 +41,18 @@ def home(request):
 
 
 def match_list(request):
+    season = selectors.current_season()
     return render(request, "club/public/match_list.html", {
         "upcoming": selectors.upcoming_matches(),
         "results": Paginator(selectors.finished_matches(), 20).get_page(request.GET.get("page")),
-        "record": selectors.season_record(selectors.current_season()),
+        "record": selectors.season_record(season),
         "feed_url": public_url(request, "/calendar.ics").replace("https://", "webcal://").replace("http://", "webcal://"),
     })
+
+
+def standings(request):
+    season = selectors.current_season()
+    return render(request, "club/public/standings.html", {"season": season, "standings": selectors.standings(season)})
 
 
 def _structured_data(request, match):
@@ -67,7 +79,10 @@ def match_detail(request, slug):
 
 def players(request):
     season = selectors.current_season()
-    return render(request, "club/public/players.html", {"season": season, "memberships": selectors.roster(season)})
+    return render(request, "club/public/players.html", {
+        "season": season, "memberships": selectors.roster(season),
+        "coaches": selectors.coaches(),
+    })
 
 
 def trainings(request):
@@ -89,14 +104,36 @@ def story_detail(request, pk):
 
 def club(request):
     return render(request, "club/public/club.html", {
-        "intro": _introduction(), "gallery": selectors.club_gallery()[:24], "sponsors": selectors.public_sponsors(),
+        "intro": _introduction(), "texts": selectors.site_texts(get_language(), None),
+        "gallery": selectors.club_gallery()[:6], "sponsors": selectors.public_sponsors(),
+        "honours": selectors.honours(), "committee": selectors.committee(),
     })
 
 
-def _over_contact_limit(request):
+def gallery(request):
+    return render(request, "club/public/gallery.html", {
+        "albums": selectors.albums(), "general": selectors.club_gallery().filter(album__isnull=True)[:60],
+    })
+
+
+def partners(request):
+    return render(request, "club/public/partners.html", {
+        "sponsors": selectors.public_sponsors(), "texts": selectors.site_texts(get_language(), None),
+    })
+
+
+def document(request, slug):
+    item = get_object_or_404(ClubDocument, slug=slug, published=True)
+    language, text = item.body(get_language())
+    return render(request, "club/public/document.html", {
+        "document": item, "title": title_of(text) or str(item), "body": render_markdown(text), "body_language": language,
+    })
+
+
+def _over_limit(request, purpose):
     # nginx always overwrites X-Real-IP, see deployment/avg-https.conf.
     address = request.headers.get("X-Real-IP") or request.META.get("REMOTE_ADDR", "")
-    key = f"contact:{address}"
+    key = f"{purpose}:{address}"
     cache.add(key, 0, CONTACT_WINDOW)
     return cache.incr(key) > CONTACT_LIMIT
 
@@ -108,10 +145,31 @@ def contact(request):
     form = ContactRequestForm(request.POST or None, initial=initial)
     if request.method == "POST" and form.is_valid():
         if not form.is_spam:
-            if _over_contact_limit(request):
+            if _over_limit(request, "contact"):
                 form.add_error(None, _("Too many requests. Please try again in an hour or write to us by email."))
                 return render(request, "club/public/contact.html", {"form": form}, status=429)
             notify_contact(form.save())
         messages.success(request, _("Thank you! We received your message and will reply by email."))
         return redirect("contact")
     return render(request, "club/public/contact.html", {"form": form})
+
+
+@require_http_methods(["GET", "POST"])
+def join(request):
+    """Training times and the membership form, once its documents are public."""
+    form = None
+    if selectors.can_apply_online():
+        form = MembershipApplicationForm(request.POST or None)
+    status = 200
+    if form and request.method == "POST" and form.is_valid():
+        if form.is_spam or not _over_limit(request, "application"):
+            if not form.is_spam:
+                notify_application(form.save(), panel_url(request, "/dashboard/applications/"))
+            messages.success(request, _("Thank you! We received your application and will reply by email."))
+            return redirect("join")
+        form.add_error(None, _("Too many requests. Please try again in an hour or write to us by email."))
+        status = 429
+    return render(request, "club/public/join.html", {
+        "form": form, "sessions": selectors.public_trainings(), "next_training": selectors.next_training(),
+        "texts": selectors.site_texts(get_language(), None),
+    }, status=status)

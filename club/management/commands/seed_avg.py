@@ -21,7 +21,7 @@ class Command(BaseCommand):
         for role in ANY_MANAGER:
             Group.objects.get_or_create(name=role)
         ClubSettings.objects.get_or_create(pk=1)
-        avg, _ = Team.objects.get_or_create(name="AVG Genève", defaults={"is_avg": True})
+        avg = Team.objects.filter(is_avg=True).first() or Team.objects.create(name="AVG Genève", is_avg=True)
         rivals = [Team.objects.get_or_create(name=name)[0] for name in ("Léman Volley", "VBC Salève", "Rhône Smash")]
         venue, _ = Venue.objects.get_or_create(
             name="Salle des Asters",
@@ -68,7 +68,8 @@ class Command(BaseCommand):
             ("Demo Opposite", 14, "Opposite"),
         )
         for name, number, position in squad:
-            player, _ = Player.objects.get_or_create(name=name, defaults={"bio": f"{position}. Fictional sample profile."})
+            player, _ = Player.objects.get_or_create(name=name, defaults={
+                "bio": f"{position}. Fictional sample profile.", "show_as": Player.ShowAs.FULL_NAME})
             Membership.objects.get_or_create(
                 player=player, team=avg, season=season, defaults={"number": number, "position": position}
             )

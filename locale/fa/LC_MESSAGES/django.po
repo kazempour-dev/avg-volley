@@ -15,8 +15,26 @@ msgstr "دربارهٔ بازیکن"
 msgid "A completed volleyball match has three to five sets."
 msgstr "یک بازی کامل والیبال سه تا پنج ست دارد."
 
+msgid "Achievement"
+msgstr "دستاورد"
+
+msgid "Active member"
+msgstr "عضو فعال"
+
 msgid "Add a player"
 msgstr "افزودن یک بازیکن"
+
+msgid "Add achievement"
+msgstr "افزودن دستاورد"
+
+msgid "Add album"
+msgstr "افزودن آلبوم"
+
+msgid "Add application"
+msgstr "افزودن درخواست"
+
+msgid "Add document"
+msgstr "افزودن سند"
 
 msgid "Add file"
 msgstr "افزودن فایل"
@@ -24,8 +42,17 @@ msgstr "افزودن فایل"
 msgid "Add partner"
 msgstr "افزودن حامی"
 
+msgid "Add person"
+msgstr "افزودن شخص"
+
 msgid "Add player"
 msgstr "افزودن بازیکن"
+
+msgid "Add team to table"
+msgstr "افزودن تیم به جدول"
+
+msgid "Add text"
+msgstr "افزودن متن"
 
 msgid "Address"
 msgstr "آدرس"
@@ -62,20 +89,38 @@ msgstr "افزودن سالن"
 msgid "against"
 msgstr "مقابل"
 
+msgid "Album"
+msgstr "آلبوم"
+
+msgid "Albums"
+msgstr "آلبوم‌ها"
+
 msgid "All matches"
 msgstr "همهٔ مسابقه‌ها"
 
 msgid "All news"
 msgstr "همهٔ خبرها"
 
+msgid "All photos"
+msgstr "همهٔ عکس‌ها"
+
 msgid "Announce a match"
 msgstr "اعلام یک مسابقه"
+
+msgid "Applications"
+msgstr "درخواست‌های عضویت"
 
 msgid "Ask the club manager if you need access."
 msgstr "اگر به دسترسی نیاز دارید، به مدیر باشگاه بگویید."
 
 msgid "A volleyball flying over the net"
 msgstr "توپ والیبال از روی تور رد می‌شود"
+
+msgid "Ask the player first. For minors, ask the legal guardian."
+msgstr "اول از بازیکن اجازه بگیرید؛ برای زیر ۱۸ سال از سرپرست قانونی."
+
+msgid "Assistant coach"
+msgstr "کمک‌مربی"
 
 msgid "Away"
 msgstr "میهمان"
@@ -89,6 +134,9 @@ msgstr "بازگشت"
 msgid "Back to the start page"
 msgstr "بازگشت به صفحهٔ اول"
 
+msgid "Become a partner"
+msgstr "حامی ما شو"
+
 msgid "Beginners"
 msgstr "مبتدی‌ها"
 
@@ -100,6 +148,12 @@ msgstr "انصراف"
 
 msgid "Cancelled"
 msgstr "لغوشده"
+
+msgid "Caption"
+msgstr "زیرنویس"
+
+msgid "Category"
+msgstr "نوع عضویت"
 
 msgid "Choose a file smaller than 10 MB."
 msgstr "فایلی کوچک‌تر از ۱۰ مگابایت انتخاب کنید."
@@ -128,11 +182,29 @@ msgstr "نام باشگاه"
 msgid "Club profile"
 msgstr "مشخصات باشگاه"
 
+msgid "Coach"
+msgstr "مربی"
+
+msgid "Coaches"
+msgstr "مربیان"
+
+msgid "Coaches and committee"
+msgstr "مربیان و کمیته"
+
+msgid "Coaches appear on the team page, the committee on the club page."
+msgstr "مربیان در صفحهٔ تیم و کمیته در صفحهٔ باشگاه دیده می‌شوند."
+
 msgid "Code accepted. Now connect your new authenticator app."
 msgstr "کد پذیرفته شد. حالا برنامهٔ تأیید هویت جدیدتان را وصل کنید."
 
 msgid "Come and play with us"
 msgstr "بیا با ما بازی کن"
+
+msgid "Committee"
+msgstr "کمیته"
+
+msgid "Committee member"
+msgstr "عضو کمیته"
 
 msgid "Contact"
 msgstr "تماس"
@@ -142,6 +214,9 @@ msgstr "ایمیل تماس"
 
 msgid "Continue"
 msgstr "ادامه"
+
+msgid "Copy the table from Swiss Volley, then set its date under Seasons."
+msgstr "جدول را از Swiss Volley وارد کنید، بعد تاریخش را در بخش فصل‌ها بنویسید."
 
 msgid "Correct result"
 msgstr "اصلاح نتیجه"
@@ -165,11 +240,26 @@ msgstr "فصل جاری"
 msgid "Date and time"
 msgstr "تاریخ و ساعت"
 
+msgid "Date of birth"
+msgstr "تاریخ تولد"
+
+msgid "Date of the league table"
+msgstr "تاریخ جدول لیگ"
+
+msgid "Date of the picture"
+msgstr "تاریخ عکس"
+
 msgid "Day"
 msgstr "روز"
 
 msgid "days"
 msgstr "روز"
+
+msgid "Dealt with"
+msgstr "رسیدگی شد"
+
+msgid "Declarations"
+msgstr "اعلام‌ها"
 
 msgid "Defeat"
 msgstr "باخت"
@@ -192,6 +282,12 @@ msgstr "توضیح تصویر"
 msgid "Directions"
 msgstr "مسیر سالن"
 
+msgid "Document"
+msgstr "سند"
+
+msgid "Documents"
+msgstr "سندها"
+
 msgid "Edit"
 msgstr "ویرایش"
 
@@ -203,6 +299,9 @@ msgstr "ایمیل"
 
 msgid "Ends at"
 msgstr "پایان"
+
+msgid "English"
+msgstr "انگلیسی"
 
 msgid "Enter both scores of this set."
 msgstr "امتیاز هر دو تیم را در این ست وارد کنید."
@@ -220,11 +319,17 @@ msgstr ""
 "سه تا پنج ست وارد کنید. تا وقتی در صفحهٔ بعد منتشر نکنید، چیزی عمومی "
 "نمی‌شود."
 
+msgid "Enter your date of birth."
+msgstr "تاریخ تولدتان را وارد کنید."
+
 msgid "Everything is up to date."
 msgstr "همه‌چیز به‌روز است."
 
 msgid "File"
 msgstr "فایل"
+
+msgid "Fill in every [placeholder] in all languages before publishing."
+msgstr "پیش از انتشار، همهٔ [جاهای خالی] را در همهٔ زبان‌ها پر کنید."
 
 msgid "Fill in the previous set first."
 msgstr "اول ست قبلی را پر کنید."
@@ -235,11 +340,20 @@ msgstr "پایان‌یافته"
 msgid "First day"
 msgstr "روز شروع"
 
+msgid "First name"
+msgstr "نام"
+
+msgid "First name only"
+msgstr "فقط نام کوچک"
+
 msgid "Fixtures, results and club life in Geneva."
 msgstr "برنامه، نتایج و زندگی باشگاه در ژنو."
 
 msgid "For example 2026–27."
 msgstr "مثلاً ۲۷–۲۰۲۶."
+
+msgid "For members under 18, please also print the form and bring it signed by the legal guardian."
+msgstr "برای زیر ۱۸ سال، لطفاً فرم را چاپ هم بکنید و با امضای سرپرست قانونی بیاورید."
 
 msgid "For whom"
 msgstr "برای چه کسانی"
@@ -252,14 +366,41 @@ msgid ""
 msgstr ""
 "جلسهٔ آزمایشی رایگان، همکاری داوطلبانه یا حمایت؛ همهٔ پیام‌ها را می‌خوانیم."
 
+msgid "French"
+msgstr "فرانسوی"
+
+msgid "Full name"
+msgstr "نام کامل"
+
 msgid "Full timetable"
 msgstr "برنامهٔ کامل"
+
+msgid "Gallery"
+msgstr "گالری"
+
+msgid "German"
+msgstr "آلمانی"
 
 msgid "Give the player a number and position for the season under Roster."
 msgstr "در «ترکیب تیم» شماره و پست بازیکن را برای فصل مشخص کنید."
 
+msgid "Groups of photos on the gallery page."
+msgstr "دسته‌های عکس در صفحهٔ گالری."
+
+msgid "Guardian: email"
+msgstr "سرپرست: ایمیل"
+
+msgid "Guardian: full name"
+msgstr "سرپرست: نام و نام خانوادگی"
+
+msgid "Guardian: phone"
+msgstr "سرپرست: تلفن"
+
 msgid "Guide"
 msgstr "راهنما"
+
+msgid "Hello"
+msgstr "سلام"
 
 msgid "Hidden"
 msgstr "مخفی"
@@ -270,14 +411,38 @@ msgstr "میزبان"
 msgid "Home team"
 msgstr "تیم میزبان"
 
+msgid "Home venue"
+msgstr "سالن خانگی"
+
+msgid "Honours"
+msgstr "افتخارات"
+
 msgid "hours"
 msgstr "ساعت"
+
+msgid "House rules"
+msgstr "آیین‌نامهٔ داخلی"
+
+msgid "I agree that the club uses these details to answer me."
+msgstr "موافقم که باشگاه برای پاسخ به من از این اطلاعات استفاده کند."
 
 msgid "I cannot scan it"
 msgstr "نمی‌توانم اسکن کنم"
 
+msgid "I confirm that I am insured against accidents and illness."
+msgstr "تأیید می‌کنم که بیمهٔ حوادث و درمان دارم."
+
+msgid "I have read and accept the statutes and the house rules of the club."
+msgstr "اساسنامه و آیین‌نامهٔ داخلی باشگاه را خوانده‌ام و می‌پذیرم."
+
+msgid "I have read the privacy policy."
+msgstr "سیاست حریم خصوصی را خوانده‌ام."
+
 msgid "I lost my phone"
 msgstr "گوشی‌ام را گم کرده‌ام"
+
+msgid "I prefer that only my first name is published."
+msgstr "ترجیح می‌دهم فقط نام کوچکم منتشر شود."
 
 msgid "Image up to 5 MB or MP4 up to 10 MB."
 msgstr "عکس تا ۵ مگابایت یا MP4 تا ۱۰ مگابایت."
@@ -303,8 +468,29 @@ msgstr "دعوت"
 msgid "I saved them"
 msgstr "ذخیره‌شان کردم"
 
+msgid "Invitation to join"
+msgstr "دعوت به پیوستن"
+
+msgid "Jersey size"
+msgstr "سایز پیراهن"
+
+msgid "Join the team"
+msgstr "پیوستن به تیم"
+
+msgid "Join us"
+msgstr "عضویت"
+
 msgid "JPG, PNG or WebP, up to 5 MB."
 msgstr "JPG، PNG یا WebP، تا ۵ مگابایت."
+
+msgid "Junior member (under 18)"
+msgstr "عضو جوان (زیر ۱۸ سال)"
+
+msgid "Junior membership is for members under 18."
+msgstr "عضویت جوان مخصوص زیر ۱۸ سال است."
+
+msgid "L"
+msgstr "باخت"
 
 msgid "Language"
 msgstr "زبان"
@@ -312,17 +498,35 @@ msgstr "زبان"
 msgid "Languages"
 msgstr "زبان‌ها"
 
+msgid "Large picture on the home page"
+msgstr "عکس بزرگ صفحهٔ اصلی"
+
 msgid "Last day"
 msgstr "روز پایان"
+
+msgid "Last name"
+msgstr "نام خانوادگی"
 
 msgid "Latest form"
 msgstr "بازی‌های اخیر"
 
-msgid "Latest result"
-msgstr "آخرین نتیجه"
+msgid "Latest results"
+msgstr "آخرین نتیجه‌ها"
+
+msgid "League"
+msgstr "لیگ"
+
+msgid "League table"
+msgstr "جدول لیگ"
+
+msgid "League table of"
+msgstr "جدول در تاریخ"
 
 msgid "Leave empty for the general club gallery."
 msgstr "برای گالری عمومی باشگاه خالی بگذارید."
+
+msgid "Legal notice"
+msgstr "اطلاعات حقوقی"
 
 msgid "Link copied"
 msgstr "لینک کپی شد"
@@ -372,6 +576,15 @@ msgstr "مسابقه ذخیره شد."
 msgid "Media"
 msgstr "رسانه"
 
+msgid "Members under 18 join as juniors."
+msgstr "افراد زیر ۱۸ سال عضو جوان می‌شوند."
+
+msgid "Membership form"
+msgstr "فرم عضویت"
+
+msgid "Membership forms sent from the site. Personal data: delete what you no longer need."
+msgstr "فرم‌های عضویتِ فرستاده‌شده از سایت. دادهٔ شخصی است: هرچه لازم نیست پاک کنید."
+
 msgid "Menu"
 msgstr "منو"
 
@@ -381,6 +594,12 @@ msgstr "پیام"
 msgid "minutes"
 msgstr "دقیقه"
 
+msgid "More photos and videos on Facebook"
+msgstr "عکس‌ها و ویدیوهای بیشتر در فیسبوک"
+
+msgid "My first name, last name and shirt number may appear in the list of players."
+msgstr "نام، نام خانوادگی و شمارهٔ پیراهنم می‌تواند در فهرست بازیکنان بیاید."
+
 msgid "Name"
 msgstr "نام"
 
@@ -389,8 +608,17 @@ msgid ""
 msgstr ""
 "نام، عکس و متن کوتاه. بعد بازیکن را در «ترکیب تیم» به یک فصل اضافه کنید."
 
+msgid "New application"
+msgstr "درخواست جدید"
+
 msgid "New match"
 msgstr "مسابقهٔ جدید"
+
+msgid "New membership application"
+msgstr "درخواست عضویت جدید"
+
+msgid "New membership applications"
+msgstr "درخواست‌های عضویت جدید"
 
 msgid "News"
 msgstr "خبرها"
@@ -419,6 +647,9 @@ msgstr "هنوز پیامی نیست."
 msgid "No result yet."
 msgstr "هنوز نتیجه‌ای نیست."
 
+msgid "Not on the site (no consent yet)"
+msgstr "در سایت نیست (هنوز رضایت نداده)"
+
 msgid "Note"
 msgstr "یادداشت"
 
@@ -427,6 +658,12 @@ msgstr "هنوز چیزی اینجا نیست."
 
 msgid "Not visible on the site yet"
 msgstr "هنوز در سایت دیده نمی‌شود"
+
+msgid "Official Game Center"
+msgstr "Game Center رسمی"
+
+msgid "On the public site"
+msgstr "در سایت عمومی"
 
 msgid "One team must win three sets (3–0, 3–1 or 3–2)."
 msgstr "یک تیم باید سه ست ببرد."
@@ -447,11 +684,23 @@ msgstr ""
 msgid "Open Matches, choose New match and fill in the form."
 msgstr "«مسابقه‌ها» را باز کنید، «مسابقهٔ جدید» را بزنید و فرم را پر کنید."
 
+msgid "Open the map"
+msgstr "باز کردن نقشه"
+
 msgid "Open to everyone"
 msgstr "برای همه آزاد"
 
 msgid "Optional: keep this file private until that result is published."
 msgstr "اختیاری: این فایل تا انتشار آن نتیجه خصوصی می‌ماند."
+
+msgid "Order"
+msgstr "ترتیب"
+
+msgid "Other"
+msgstr "موضوع دیگر"
+
+msgid "Our hall"
+msgstr "سالن ما"
 
 msgid "Our team"
 msgstr "تیم ما"
@@ -471,11 +720,23 @@ msgstr "حامیان"
 msgid "Partnership"
 msgstr "حمایت و همکاری"
 
+msgid "Passive member"
+msgstr "عضو حامی"
+
 msgid "Password"
 msgstr "رمز عبور"
 
 msgid "Paste the complete https:// link from your map app."
 msgstr "لینک کامل https:// را از برنامهٔ نقشه بچسبانید."
+
+msgid "Persian"
+msgstr "فارسی"
+
+msgid "Person of trust"
+msgstr "فرد مورد اعتماد"
+
+msgid "Phone"
+msgstr "تلفن"
 
 msgid "Photo"
 msgstr "عکس"
@@ -486,14 +747,41 @@ msgstr "عکس‌ها و ویدیوها"
 msgid "Photos and videos for a match or for the club gallery."
 msgstr "عکس و ویدیو برای یک مسابقه یا گالری باشگاه."
 
+msgid "Photos and videos showing me may be published on the club's site and social media."
+msgstr "عکس‌ها و ویدیوهایی که در آن‌ها هستم می‌تواند در سایت و شبکه‌های اجتماعی باشگاه منتشر شود."
+
+msgid "Pictures and name (optional, can be withdrawn at any time)"
+msgstr "تصویر و نام (اختیاری، هر زمان قابل پس گرفتن)"
+
+msgid "Pl"
+msgstr "بازی"
+
+msgid "Place on the site"
+msgstr "جای متن در سایت"
+
+msgid "Place, date"
+msgstr "محل، تاریخ"
+
+msgid "Played"
+msgstr "بازی"
+
 msgid "Player"
 msgstr "بازیکن"
 
 msgid "Players"
 msgstr "بازیکنان"
 
+msgid "Please check the marked fields."
+msgstr "لطفاً قسمت‌های مشخص‌شده را بررسی کنید."
+
+msgid "Points"
+msgstr "امتیاز"
+
 msgid "Position"
 msgstr "پست"
+
+msgid "Postcode"
+msgstr "کد پستی"
 
 msgid "Posters"
 msgstr "پوسترها"
@@ -504,14 +792,26 @@ msgstr "به‌تعویق‌افتاده"
 msgid "Postpone or cancel a match"
 msgstr "تعویق یا لغو مسابقه"
 
+msgid "President"
+msgstr "رئیس"
+
 msgid "Preview"
 msgstr "پیش‌نمایش"
 
 msgid "Previous"
 msgstr "قبلی"
 
+msgid "Print or save as PDF"
+msgstr "چاپ یا ذخیرهٔ PDF"
+
+msgid "Privacy policy"
+msgstr "سیاست حریم خصوصی"
+
 msgid "Protect your account"
 msgstr "از حسابتان محافظت کنید"
+
+msgid "Pts"
+msgstr "امتیاز"
 
 msgid "Publish a result"
 msgstr "انتشار یک نتیجه"
@@ -521,6 +821,9 @@ msgstr "انتشار نتیجه"
 
 msgid "QR code for the authenticator app"
 msgstr "کد QR برای برنامهٔ تأیید هویت"
+
+msgid "Rank"
+msgstr "رتبه"
 
 msgid "Read aloud to visitors who cannot see the picture."
 msgstr "برای بازدیدکنندگانی که تصویر را نمی‌بینند خوانده می‌شود."
@@ -543,6 +846,9 @@ msgstr "کدهای بازیابی"
 msgid "Reopen"
 msgstr "بازکردن دوباره"
 
+msgid "Required for members under 18."
+msgstr "برای زیر ۱۸ سال لازم است."
+
 msgid "Result"
 msgstr "نتیجه"
 
@@ -551,6 +857,9 @@ msgstr "نتایج"
 
 msgid "Result version"
 msgstr "نسخهٔ نتیجه"
+
+msgid "Role"
+msgstr "سمت"
 
 msgid "Roster"
 msgstr "ترکیب تیم"
@@ -579,11 +888,17 @@ msgstr "برنامه‌ریزی‌شده"
 msgid "Season"
 msgstr "فصل"
 
+msgid "Season summary"
+msgstr "خلاصهٔ فصل"
+
 msgid "Seasons"
 msgstr "فصل‌ها"
 
 msgid "seconds"
 msgstr "ثانیه"
+
+msgid "Secretary"
+msgstr "منشی"
 
 msgid "Send"
 msgstr "ارسال"
@@ -608,6 +923,12 @@ msgstr "ست‌ها"
 msgid "Set scores"
 msgstr "امتیاز ست‌ها"
 
+msgid "Sets lost"
+msgstr "ست‌های باخته"
+
+msgid "Sets won"
+msgstr "ست‌های برده"
+
 msgid "Share"
 msgstr "هم‌رسانی"
 
@@ -619,6 +940,9 @@ msgstr "شماره و پست هر بازیکن در هر فصل."
 
 msgid "Short name"
 msgstr "نام کوتاه"
+
+msgid "Short name in the address"
+msgstr "نام کوتاه در نشانی صفحه"
 
 msgid "Shown on the back of the player card. Optional."
 msgstr "پشت کارت بازیکن نمایش داده می‌شود. اختیاری."
@@ -635,6 +959,15 @@ msgstr "ورود"
 msgid "Sign out"
 msgstr "خروج"
 
+msgid "Signature"
+msgstr "امضا"
+
+msgid "Signature of the legal guardian (under 18)"
+msgstr "امضای سرپرست قانونی (زیر ۱۸ سال)"
+
+msgid "Site texts"
+msgstr "متن‌های سایت"
+
 msgid "Six-digit code"
 msgstr "کد شش‌رقمی"
 
@@ -647,11 +980,35 @@ msgstr "شروع"
 msgid "Status"
 msgstr "وضعیت"
 
+msgid "Statutes"
+msgstr "اساسنامه"
+
+msgid "Statutes, rules and legal pages. Fill in the [placeholders], then publish."
+msgstr "اساسنامه، آیین‌نامه و صفحه‌های حقوقی. [جاهای خالی] را پر کنید، بعد منتشر کنید."
+
 msgid "Subscribe in my calendar"
 msgstr "اشتراک در تقویم من"
 
+msgid "Support the team"
+msgstr "حمایت از تیم"
+
+msgid "Swiss Volley calendar checked. Changes:"
+msgstr "تقویم Swiss Volley بررسی شد. تغییرات:"
+
+msgid "Swiss Volley licence number, if you have one"
+msgstr "شمارهٔ مجوز Swiss Volley، اگر دارید"
+
 msgid "Swiss Volley page"
 msgstr "صفحهٔ Swiss Volley"
+
+msgid "Sync with Swiss Volley"
+msgstr "همگام‌سازی با Swiss Volley"
+
+msgid "Tagline"
+msgstr "شعار"
+
+msgid "Tagline, season summary, invitation and thanks, in four languages."
+msgstr "شعار، خلاصهٔ فصل، دعوت و تشکر، به چهار زبان."
 
 msgid "Team"
 msgstr "تیم"
@@ -662,17 +1019,41 @@ msgstr "تیم‌ها"
 msgid "Team squad"
 msgstr "بازیکنان تیم"
 
+msgid "Terms of use"
+msgstr "شرایط استفاده"
+
 msgid "Text"
 msgstr "متن"
 
+msgid "Text in English"
+msgstr "متن انگلیسی"
+
+msgid "Text in French"
+msgstr "متن فرانسوی"
+
+msgid "Text in German"
+msgstr "متن آلمانی"
+
+msgid "Text in Persian"
+msgstr "متن فارسی"
+
+msgid "Thank you! We received your application and will reply by email."
+msgstr "ممنون! درخواستتان رسید و با ایمیل جواب می‌دهیم."
+
 msgid "Thank you! We received your message and will reply by email."
 msgstr "ممنون! پیامتان رسید و با ایمیل جواب می‌دهیم."
+
+msgid "Thanks to partners"
+msgstr "تشکر از حامیان"
 
 msgid "That ball is out"
 msgstr "توپ بیرون رفت!"
 
 msgid "The current season decides which roster and statistics are shown."
 msgstr "ترکیب و آماری که نمایش داده می‌شود به فصل جاری بستگی دارد."
+
+msgid "The first photos will be published soon."
+msgstr "اولین عکس‌ها به‌زودی منتشر می‌شود."
 
 msgid "The first stories are on their way."
 msgstr "اولین خبرها به‌زودی منتشر می‌شوند."
@@ -684,12 +1065,24 @@ msgstr ""
 "منوی زبان فقط رابط را عوض می‌کند. خبرها، نام‌ها و یادداشت‌ها همان‌طور که "
 "می‌نویسید نمایش داده می‌شوند."
 
+msgid "The French version is binding. # starts a heading, - a list item, **bold**."
+msgstr "نسخهٔ فرانسوی معتبر است. # شروع عنوان، - مورد فهرست، **پررنگ**."
+
+msgid "The league table will be published soon."
+msgstr "جدول لیگ به‌زودی منتشر می‌شود."
+
 msgid "The match ends as soon as one team has won three sets."
 msgstr "بازی همان لحظه که یک تیم سه ست ببرد تمام می‌شود."
 
 msgid ""
 "The public roster shows the current season. Only one season can be current."
 msgstr "سایت ترکیب فصل جاری را نشان می‌دهد. فقط یک فصل می‌تواند جاری باشد."
+
+msgid "The online form opens soon. Until then, write to us and we will send you everything you need."
+msgstr "فرم آنلاین به‌زودی باز می‌شود. تا آن زمان برای ما بنویسید تا هرچه لازم است بفرستیم."
+
+msgid "The player agreed to publish this photo"
+msgstr "بازیکن با انتشار این عکس موافقت کرده است"
 
 msgid "The result is now public."
 msgstr "نتیجه منتشر شد."
@@ -699,6 +1092,12 @@ msgstr "ترکیب تیم به‌زودی منتشر می‌شود."
 
 msgid "The season must end after it starts."
 msgstr "پایان فصل باید بعد از شروع آن باشد."
+
+msgid "The season summary is hidden once a later result is published."
+msgstr "وقتی نتیجهٔ جدیدتری منتشر شود، خلاصهٔ فصل پنهان می‌شود."
+
+msgid "The Swiss Volley calendar cannot be reached. Nothing was changed."
+msgstr "تقویم Swiss Volley در دسترس نیست. چیزی تغییر نکرد."
 
 msgid "These details were not accepted."
 msgstr "این اطلاعات پذیرفته نشد."
@@ -722,8 +1121,14 @@ msgstr ""
 msgid "This code is not valid. Wait for the next one and try again."
 msgstr "این کد معتبر نیست. منتظر کد بعدی بمانید و دوباره امتحان کنید."
 
+msgid "This document exists only in French."
+msgstr "این سند فقط به فرانسوی موجود است."
+
 msgid "This file is not a valid MP4 video."
 msgstr "این فایل یک ویدیوی MP4 معتبر نیست."
+
+msgid "This is a translation. Only the French version is binding."
+msgstr "این متن ترجمه است. فقط نسخهٔ فرانسوی معتبر است."
 
 msgid "This is our own team"
 msgstr "این تیم خودمان است"
@@ -745,6 +1150,12 @@ msgstr "این صفحه وجود ندارد یا جابه‌جا شده است."
 msgid "This result is public."
 msgstr "این نتیجه عمومی است."
 
+msgid "Tick this only after everyone recognisable in the picture has agreed."
+msgstr "فقط وقتی تیک بزنید که همهٔ افراد قابل‌شناسایی در عکس موافقت کرده باشند."
+
+msgid "Tick this only after the person has agreed."
+msgstr "فقط پس از موافقت آن شخص تیک بزنید."
+
 msgid "Title"
 msgstr "عنوان"
 
@@ -755,8 +1166,20 @@ msgid ""
 "Too many requests. Please try again in an hour or write to us by email."
 msgstr "تعداد پیام‌ها زیاد است. یک ساعت دیگر امتحان کنید یا ایمیل بفرستید."
 
+msgid "To fill in"
+msgstr "باید پر شود"
+
+msgid "Town"
+msgstr "شهر"
+
 msgid "Training"
 msgstr "تمرین"
+
+msgid "Treasurer"
+msgstr "خزانه‌دار"
+
+msgid "Trophies and rankings on the club page."
+msgstr "جام‌ها و رتبه‌ها در صفحهٔ باشگاه."
 
 msgid "Try a free session"
 msgstr "یک جلسه رایگان امتحان کن"
@@ -770,6 +1193,9 @@ msgstr ""
 
 msgid "Unanswered messages"
 msgstr "پیام‌های بی‌پاسخ"
+
+msgid "Under 18: legal guardian"
+msgstr "زیر ۱۸ سال: سرپرست قانونی"
 
 msgid "Upcoming"
 msgstr "بازی‌های پیش رو"
@@ -802,6 +1228,12 @@ msgstr "نمایش در سایت عمومی"
 msgid "Volunteering"
 msgstr "همکاری داوطلبانه"
 
+msgid "W"
+msgstr "برد"
+
+msgid "We received your message"
+msgstr "پیام شما رسید"
+
 msgid "Website"
 msgstr "وب‌سایت"
 
@@ -826,11 +1258,17 @@ msgstr "بردها"
 msgid "With “Visible on the public site” ticked, it appears immediately."
 msgstr "اگر «نمایش در سایت عمومی» تیک خورده باشد، بلافاصله دیده می‌شود."
 
+msgid "Would you like to support us? Write to us and we will find the right form together."
+msgstr "می‌خواهید از ما حمایت کنید؟ بنویسید تا با هم بهترین راه را پیدا کنیم."
+
 msgid "Write to us"
 msgstr "برای ما بنویسید"
 
 msgid "Wrong username or password."
 msgstr "نام کاربری یا رمز عبور اشتباه است."
+
+msgid "Year"
+msgstr "سال"
 
 msgid "Your role does not include this page"
 msgstr "نقش شما به این صفحه دسترسی ندارد"

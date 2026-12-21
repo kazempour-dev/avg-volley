@@ -2,9 +2,10 @@
 {% block content %}
 <section class="hero"><div class="wrap hero__grid">
   <div class="hero__text">
+    <h1>{{ texts.tagline|default:club.name }}</h1>
     {% if next_match %}
       {% if next_match.in_progress %}<p class="badge badge--live">{% translate "Being played now" %}</p>{% else %}<p class="hero__label">{% translate "Next match" %}</p>{% endif %}
-      <h1 class="versus"><bdi>{{ next_match.home_team }}</bdi> <span>{% translate "against" %}</span> <bdi>{{ next_match.away_team }}</bdi></h1>
+      <h2 class="versus"><bdi>{{ next_match.home_team }}</bdi> <span>{% translate "against" %}</span> <bdi>{{ next_match.away_team }}</bdi></h2>
       <p class="hero__when"><time datetime="{{ next_match.starts_at|date:'c' }}">{{ next_match.starts_at|date:"l j F, H:i" }}</time><br>{{ next_match.venue.name }}</p>
       {% if not next_match.in_progress %}<dl class="countdown" data-countdown="{{ next_match.starts_at|date:'c' }}" hidden>
         <div><dd data-unit="days">0</dd><dt>{% translate "days" %}</dt></div><div><dd data-unit="hours">0</dd><dt>{% translate "hours" %}</dt></div>
@@ -12,25 +13,33 @@
       <p class="actions"><a class="button" href="{{ next_match.get_absolute_url }}">{% translate "Match details" %}</a>
       {% if next_match.venue.directions_url %}<a class="button button--ghost" href="{{ next_match.venue.directions_url }}" rel="noopener">{% translate "Directions" %}</a>{% endif %}</p>
     {% else %}
-      <h1>{{ club.name }}</h1><p class="hero__when">{{ intro|truncatewords:32 }}</p>
+      <p class="hero__when">{{ intro|truncatewords:32 }}</p>
       <p class="actions"><a class="button" href="{% url 'contact' %}?kind=trial">{% translate "Try a free session" %}</a> <a class="button button--ghost" href="{% url 'match-list' %}">{% translate "Matches" %}</a></p>
     {% endif %}
   </div>
-  {% include "club/public/_rally.html" %}
+  {% if photo %}<img class="hero__photo" src="{% url 'media-asset-file' photo.pk %}" alt="{{ photo.alt }}" width="{{ photo.width }}" height="{{ photo.height }}" fetchpriority="high">{% else %}{% include "club/public/_rally.html" %}{% endif %}
 </div></section>
 
-{% if latest and latest.result %}<section class="section wrap"><div class="section__head"><h2>{% translate "Latest result" %}</h2><a href="{% url 'match-list' %}">{% translate "All matches" %}</a></div>
-  {% include "club/_scoreboard.html" with match=latest result=latest.result %}
+{% if results %}{% with latest=results.0 %}<section class="section wrap"><div class="section__head"><h2>{% translate "Latest results" %}</h2><a href="{% url 'match-list' %}">{% translate "All matches" %}</a></div>
+  {% if latest.result %}{% include "club/_scoreboard.html" with match=latest result=latest.result %}{% endif %}
   <p class="actions"><span>{{ latest.starts_at|date:"l j F Y" }} · {{ latest.venue.name }}</span> <a href="{{ latest.get_absolute_url }}">{% translate "Match details" %}</a></p>
-  {% include "club/public/_record.html" %}</section>{% endif %}
+  {% if results|length > 1 %}<div class="fixtures fixtures--more">{% for match in results|slice:"1:" %}{% include "club/public/_match_row.html" %}{% endfor %}</div>{% endif %}
+  {% include "club/public/_record.html" %}</section>{% endwith %}{% endif %}
+
+{% if standings or texts.season_summary %}<section class="section wrap season"><div data-reveal><h2>{% translate "Season" %} <bdi>{{ season.name }}</bdi></h2>
+  {% if texts.season_summary %}<p class="lead" dir="auto">{{ texts.season_summary }}</p>{% endif %}</div>
+  {% include "club/public/_standings.html" %}</section>{% endif %}
 
 <section class="join"><div class="wrap join__grid"><div data-reveal>
   <h2>{% translate "Come and play with us" %}</h2>
+  {% if texts.join %}<p class="join__lead" dir="auto">{{ texts.join }}</p>{% endif %}
   <p>{% translate "Try one session for free. Tell us when you would like to come and we will reply by email." %}</p>
-  <a class="button" href="{% url 'contact' %}?kind=trial">{% translate "Try a free session" %}</a></div>
+  <p class="actions"><a class="button" href="{% url 'join' %}">{% translate "Join us" %}</a> <a class="button button--ghost" href="{% url 'contact' %}?kind=trial">{% translate "Try a free session" %}</a>
+  <a class="button button--ghost" href="{% url 'contact' %}?kind=sponsor">{% translate "Become a partner" %}</a></p></div>
+  {% if photo or training %}<div class="join__side">{% if photo %}{% include "club/public/_rally.html" %}{% endif %}
   {% if training %}<div class="join__next" data-reveal><h3>{% translate "Next training" %}</h3>
   <p class="join__time">{{ training.starts|date:"l j F" }}<br><b><bdi dir="ltr">{{ training.session.hours }}</bdi></b></p>
-  <p>{{ training.session.title }} · {{ training.session.venue.name }}</p><a href="{% url 'trainings' %}">{% translate "Full timetable" %}</a></div>{% endif %}
+  <p>{{ training.session.title }} · {{ training.session.venue.name }}</p><a href="{% url 'trainings' %}">{% translate "Full timetable" %}</a></div>{% endif %}</div>{% endif %}
 </div></section>
 
 {% if squad %}<section class="section wrap"><div class="section__head"><h2>{% translate "Players" %}</h2><a href="{% url 'public-roster' %}">{% translate "Whole team" %}</a></div>

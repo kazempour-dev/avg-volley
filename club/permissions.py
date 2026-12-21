@@ -7,6 +7,7 @@ from django.core.exceptions import PermissionDenied
 CLUB, SPORTS, MEDIA = "Club manager", "Sports manager", "Media manager"
 ANY_MANAGER = frozenset({CLUB, SPORTS, MEDIA})
 SPORT_EDITORS = frozenset({CLUB, SPORTS})
+CLUB_MANAGERS = frozenset({CLUB})
 CONTENT_EDITORS = frozenset({CLUB, MEDIA})
 
 

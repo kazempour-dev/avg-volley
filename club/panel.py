@@ -9,21 +9,29 @@ from dataclasses import dataclass
 from django.db.models import Model, QuerySet
 from django.forms import ModelForm
 from django.urls import reverse
+from django.utils.formats import date_format
 from django.utils.translation import gettext_lazy as _
 
 from .forms import panel as forms
 from .models import (
+    Album,
+    ClubDocument,
     ClubStory,
+    Honour,
     MediaAsset,
     Membership,
+    MembershipApplication,
     Player,
     Season,
+    SiteText,
     Sponsor,
+    StaffMember,
+    Standing,
     Team,
     TrainingSession,
     Venue,
 )
-from .permissions import ANY_MANAGER, CONTENT_EDITORS, SPORT_EDITORS, has_role
+from .permissions import ANY_MANAGER, CLUB_MANAGERS, CONTENT_EDITORS, SPORT_EDITORS, has_role
 
 
 @dataclass(frozen=True)
@@ -38,6 +46,10 @@ class Resource:
     summary: Callable  # one line of detail under the item's name
     queryset: Callable[[], QuerySet]
     public_flag: str | None = None  # boolean field deciding visibility
+    personal: bool = False  # keep names out of the permanent history
+
+    def audit_name(self, item):
+        return f"#{item.pk}" if self.personal else str(item)
 
     @property
     def list_url(self):
@@ -49,6 +61,20 @@ def _session_summary(session):
     return f"{session.get_weekday_display()} \u2066{session.hours}\u2069 · {session.venue}"
 
 
+def _document_summary(document):
+    missing = document.missing
+    return f"{_("To fill in")}: {", ".join(dict.fromkeys(missing))}" if missing else document.body_fr[:90]
+
+
+def _application_summary(application):
+    state = "" if application.handled else f"{_("New application")} · "
+    return f"{state}{application.get_category_display()} · {date_format(application.created_at)}"
+
+
+def _standing_summary(row):
+    return f"{row.season} · {_("Points")}: {row.points}"
+
+
 RESOURCES = {resource.slug: resource for resource in (
     Resource(
         "trainings", TrainingSession, forms.TrainingSessionForm, _("Training"), _("Add session"),
@@ -58,7 +84,12 @@ RESOURCES = {resource.slug: resource for resource in (
     Resource(
         "players", Player, forms.PlayerForm, _("Players"), _("Add player"),
         _("Name, photo and short text. Then add the player to a season under Roster."), SPORT_EDITORS,
-        lambda player: player.bio, lambda: Player.objects.order_by("name"),
+        lambda player: player.get_show_as_display(), lambda: Player.objects.order_by("name"),
+    ),
+    Resource(
+        "staff", StaffMember, forms.StaffMemberForm, _("Coaches and committee"), _("Add person"),
+        _("Coaches appear on the team page, the committee on the club page."), SPORT_EDITORS,
+        lambda person: person.get_role_display(), lambda: StaffMember.objects.all(), "is_public",
     ),
     Resource(
         "roster", Membership, forms.MembershipForm, _("Roster"), _("Add to roster"),
@@ -70,6 +101,12 @@ RESOURCES = {resource.slug: resource for resource in (
         "seasons", Season, forms.SeasonForm, _("Seasons"), _("Add season"),
         _("The current season decides which roster and statistics are shown."), SPORT_EDITORS,
         lambda season: _("Current season") if season.active else "", lambda: Season.objects.order_by("-starts_on"),
+    ),
+    Resource(
+        "standings", Standing, forms.StandingForm, _("League table"), _("Add team to table"),
+        _("Copy the table from Swiss Volley, then set its date under Seasons."), SPORT_EDITORS,
+        _standing_summary,
+        lambda: Standing.objects.select_related("season", "team").order_by("-season__starts_on", "rank"),
     ),
     Resource(
         "teams", Team, forms.TeamForm, _("Teams"), _("Add team"), _("Our team and our opponents."), SPORT_EDITORS,
@@ -90,6 +127,31 @@ RESOURCES = {resource.slug: resource for resource in (
         _("Photos and videos for a match or for the club gallery."), CONTENT_EDITORS,
         lambda asset: asset.match or _("Club gallery"),
         lambda: MediaAsset.objects.select_related("match__home_team", "match__away_team").order_by("-pk"), "is_public",
+    ),
+    Resource(
+        "albums", Album, forms.AlbumForm, _("Albums"), _("Add album"),
+        _("Groups of photos on the gallery page."), CONTENT_EDITORS,
+        lambda album: album.slug, lambda: Album.objects.all(),
+    ),
+    Resource(
+        "honours", Honour, forms.HonourForm, _("Honours"), _("Add achievement"),
+        _("Trophies and rankings on the club page."), CONTENT_EDITORS,
+        lambda honour: honour.text, lambda: Honour.objects.all(), "is_public",
+    ),
+    Resource(
+        "documents", ClubDocument, forms.ClubDocumentForm, _("Documents"), _("Add document"),
+        _("Statutes, rules and legal pages. Fill in the [placeholders], then publish."), CLUB_MANAGERS,
+        _document_summary, lambda: ClubDocument.objects.order_by("pk"), "published",
+    ),
+    Resource(
+        "applications", MembershipApplication, forms.MembershipApplicationPanelForm, _("Applications"),
+        _("Add application"), _("Membership forms sent from the site. Personal data: delete what you no longer need."),
+        CLUB_MANAGERS, _application_summary, lambda: MembershipApplication.objects.all(), personal=True,
+    ),
+    Resource(
+        "texts", SiteText, forms.SiteTextForm, _("Site texts"), _("Add text"),
+        _("Tagline, season summary, invitation and thanks, in four languages."), CONTENT_EDITORS,
+        lambda item: item.text_fr, lambda: SiteText.objects.order_by("pk"),
     ),
     Resource(
         "sponsors", Sponsor, forms.SponsorForm, _("Partners"), _("Add partner"),

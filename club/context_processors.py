@@ -4,11 +4,17 @@ from django.utils.translation import get_language
 
 from .models import ClubSettings
 from .origins import public_origin
+from .selectors import published_documents
 
 
 def club(request):
     """The club profile, loaded only by templates that use it."""
     return {"club": SimpleLazyObject(lambda: ClubSettings.objects.first() or ClubSettings())}
+
+
+def documents(request):
+    """Published club documents by slug, for the footer and the forms."""
+    return {"documents": SimpleLazyObject(published_documents)}
 
 
 def seo(request):

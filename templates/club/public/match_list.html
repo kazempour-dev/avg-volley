@@ -2,7 +2,7 @@
 {% block title %}{% translate "Matches" %}{% endblock %}
 {% block content %}<div class="wrap page">
 <h1>{% translate "Matches" %}</h1>
-<p class="actions"><a class="button button--ghost" href="{{ feed_url }}">{% translate "Subscribe in my calendar" %}</a></p>
+<p class="actions"><a class="button button--ghost" href="{{ feed_url }}">{% translate "Subscribe in my calendar" %}</a> <a class="button button--ghost" href="{% url 'standings' %}">{% translate "League table" %}</a></p>
 {% include "club/public/_record.html" %}
 {% if results.number == 1 %}<section class="section"><h2>{% translate "Upcoming" %}</h2><div class="fixtures">{% for match in upcoming %}{% include "club/public/_match_row.html" %}{% empty %}<p>{% translate "No match is planned at the moment." %}</p>{% endfor %}</div></section>{% endif %}
 <section class="section"><h2>{% translate "Results" %}</h2><div class="fixtures">{% for match in results %}{% include "club/public/_match_row.html" %}{% empty %}<p>{% translate "No result yet." %}</p>{% endfor %}</div>

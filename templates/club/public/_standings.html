@@ -1,0 +1,10 @@
+{% load i18n %}{% if standings %}<div class="standings" data-reveal>
+  <table>
+    <caption>{% if season.league %}<span lang="fr" dir="auto">{{ season.league }}</span>{% else %}{% translate "League table" %}{% endif %}</caption>
+    <thead><tr><th scope="col"><span class="visually-hidden">{% translate "Rank" %}</span></th><th scope="col">{% translate "Team" %}</th><th scope="col"><abbr title="{% translate 'Played' %}">{% translate "Pl" %}</abbr></th><th scope="col"><abbr title="{% translate 'Wins' %}">{% translate "W" %}</abbr></th><th scope="col"><abbr title="{% translate 'Defeats' %}">{% translate "L" %}</abbr></th><th scope="col" class="standings__sets">{% translate "Sets" %}</th><th scope="col"><abbr title="{% translate 'Points' %}">{% translate "Pts" %}</abbr></th></tr></thead>
+    <tbody>{% for row in standings %}<tr{% if row.team.is_avg %} class="is-ours"{% endif %}>
+      <td>{{ row.rank }}</td><th scope="row"><bdi>{{ row.team }}</bdi></th><td>{{ row.played }}</td><td>{{ row.wins }}</td><td>{{ row.losses }}</td>
+      <td class="standings__sets"><bdi dir="ltr">{{ row.sets_won }}:{{ row.sets_lost }}</bdi></td><td class="standings__points" data-count>{{ row.points }}</td></tr>{% endfor %}</tbody>
+  </table>
+  {% if season.standings_as_of %}<p class="field__help">{% translate "League table of" %} <time datetime="{{ season.standings_as_of|date:'Y-m-d' }}">{{ season.standings_as_of|date:"j F Y" }}</time>{% if club.swiss_volley_url %} · <a href="{{ club.swiss_volley_url }}" rel="noopener">Swiss Volley</a>{% endif %}</p>{% endif %}
+</div>{% endif %}

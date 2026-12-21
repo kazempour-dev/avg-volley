@@ -28,7 +28,7 @@ function setUpReveal() {
 function countUp(element) {
   const target = Number(element.textContent);
   if (!Number.isInteger(target) || target < 1) return;
-  const duration = 350 + target * 120;
+  const duration = 380;
   const start = performance.now();
   const step = (now) => {
     const progress = Math.min((now - start) / duration, 1);
@@ -124,6 +124,12 @@ function setUpShare() {
       }
     });
   }
+}
+
+const print = document.querySelector("[data-print]");
+if (print) {
+  print.hidden = false;
+  print.addEventListener("click", () => window.print());
 }
 
 setUpCountdown();

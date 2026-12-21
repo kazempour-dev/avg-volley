@@ -1,0 +1,17 @@
+[Unit]
+Description=Update AVG matches and delete expired messages
+After=network-online.target postgresql.service
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=avg
+Group=avg
+WorkingDirectory=/srv/avg/current
+EnvironmentFile=/etc/avg/production.env
+ExecStart=/srv/avg/venv/bin/python manage.py purge_messages
+ExecStart=/srv/avg/venv/bin/python manage.py sync_svrg
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true

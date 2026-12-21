@@ -1,0 +1,13 @@
+{% extends "club/public/base.html" %}{% load i18n %}{% block title %}{% translate "Join us" %}{% endblock %}
+{% block content %}<div class="wrap page"><div class="no-print"><h1>{% translate "Join us" %}</h1>{% if texts.join %}<p class="lead" dir="auto">{{ texts.join }}</p>{% endif %}
+<p class="actions"><a class="button" href="{% url 'contact' %}?kind=trial">{% translate "Try a free session" %}</a></p>
+<section class="section"><h2>{% translate "Training" %}</h2>{% include "club/public/_timetable.html" %}{% include "club/public/_home_venue.html" %}</section></div>
+<section class="section" id="membership"><h2>{% translate "Membership form" %}</h2>
+{% if form %}<p class="no-print">{% translate "For members under 18, please also print the form and bring it signed by the legal guardian." %}</p>
+<form method="post" class="form form--wide" action="#membership">{% csrf_token %}{% if form.errors %}<div class="message message--error" role="alert">{% translate "Please check the marked fields." %}{{ form.non_field_errors }}</div>{% endif %}
+{% for title, fields in form.groups %}<fieldset>{% if title %}<legend>{{ title }}</legend>{% endif %}{% for field in fields %}{% include "club/_field.html" %}{% endfor %}</fieldset>{% endfor %}
+<div class="trap" aria-hidden="true"><label for="{{ form.website.id_for_label }}">Website</label>{{ form.website }}</div>
+<p class="actions no-print"><button class="button">{% translate "Send" %}</button> <button class="button button--ghost" type="button" data-print hidden>{% translate "Print or save as PDF" %}</button></p>
+<div class="print-only signatures"><p>{% translate "Place, date" %}</p><p>{% translate "Signature" %}</p><p>{% translate "Signature of the legal guardian (under 18)" %}</p></div></form>
+{% else %}<p>{% translate "The online form opens soon. Until then, write to us and we will send you everything you need." %}</p>
+<p class="actions"><a class="button button--ghost" href="{% url 'contact' %}?kind=join">{% translate "Write to us" %}</a></p>{% endif %}</section></div>{% endblock %}

@@ -1,0 +1,505 @@
+{
+  "_meta": {
+    "generated": "2026-12-21",
+    "purpose": "Content pack for avgvolley.ch (Django). Gathered from the club's Facebook page and the Swiss Volley Game Center.",
+    "sources": {
+      "facebook": "https://www.facebook.com/profile.php?id=100063548208094",
+      "game_center_team": "https://www.volleyball.ch/fr/game-center/club/901025/team/14137",
+      "game_center_league": "https://www.volleyball.ch/fr/game-center?sport=indoor&gender=m&season=2026&i_tab=Championnat&i_region=SVRG&i_league=7247&i_phase=14226&i_group=30036",
+      "svrg_regional_leagues": "https://svrge.ch/ligues-regionales",
+      "ics_calendar": "https://volleymanager.volleyball.ch/iCal/schedule/63fa98095be0121373d5b9b9af416b1bf217b942"
+    },
+    "notes": [
+      "Standings and results are a snapshot as of 2026-12-21. Use the ICS feed or Game Center to keep them up to date.",
+      "No public player roster exists on Swiss Volley; the players list must come from the club.",
+      "Photos are NOT included. Get them via Facebook 'Download your information' (page admin) in High quality."
+    ]
+  },
+  "club": {
+    "name_official": "Afghan Volleyball Genève",
+    "name_league": "Afghan Volley Genève",
+    "name_facebook": "Afghans Volleyball club Geneva",
+    "short": "AVG",
+    "swiss_volley_club_id": 901025,
+    "swiss_volley_team_id": 14137,
+    "type": "Non-profit, non-governmental volleyball club for Afghan youth in Geneva",
+    "region": "Swiss Volley Région Genève (SVRG)",
+    "postal_code": "1207",
+    "phone": "+41 76 419 22 99",
+    "coach": "Zabihullah Samim",
+    "home_hall": {
+      "name": "Collège Calvin",
+      "street": "Rue Théodore De-Bèze 2",
+      "zip_city": "1204 Genève",
+      "maps": "https://www.google.com/maps/search/?api=1&query=8FR86522%2B5C"
+    },
+    "home_match_time": "Friday 20:30",
+    "training_note": "An older SVRGe listing gave Collège Calvin, 20:00-22:00. Confirm current training days with the club.",
+    "facebook_followers": "about 2.6K",
+    "logo": "Shield with a blue/yellow volleyball, red flames, text 'AFGHAN VOLLEYBALL GENÈVE' and motto 'Your team, your family & your game'",
+    "kit": "Home kit seen in 2026/27: black jerseys with 'AVG' and sponsor 'Toujours+'. Earlier kit: yellow/black.",
+    "sponsors": [
+      {
+        "name": "Maison Toujours Plus",
+        "instagram": "@maison_toujoursplus",
+        "since": "2026-12-19",
+        "note": "Announced on Facebook as the new team sponsor."
+      }
+    ],
+    "motto": "Your team, your family & your game"
+  },
+  "season_2026_2027": {
+    "league": "2ème ligue masculine (2L M), SVRG",
+    "phase": "2L M - préliminaire",
+    "teams_count": 7,
+    "season_start": "2026-09-14",
+    "season_end": "2027-03-12",
+    "standings_as_of": "2026-12-21",
+    "standings_columns": [
+      "rank",
+      "team",
+      "played",
+      "points",
+      "wins",
+      "wins_3pt",
+      "wins_2pt",
+      "losses",
+      "losses_1pt",
+      "losses_0pt",
+      "sets",
+      "set_quotient",
+      "balls",
+      "ball_quotient"
+    ],
+    "standings": [
+      [
+        1,
+        "VBC Avully M",
+        11,
+        31,
+        10,
+        10,
+        0,
+        1,
+        1,
+        0,
+        "32:5",
+        6.4,
+        "893:654",
+        1.37
+      ],
+      [
+        2,
+        "SNVB M",
+        11,
+        29,
+        10,
+        9,
+        1,
+        1,
+        0,
+        1,
+        "30:8",
+        3.75,
+        "900:740",
+        1.22
+      ],
+      [
+        3,
+        "Pays de Gex 1 M",
+        11,
+        21,
+        7,
+        7,
+        0,
+        4,
+        0,
+        4,
+        "23:17",
+        1.35,
+        "900:898",
+        1.0
+      ],
+      [
+        4,
+        "Afghan Volley Genève",
+        11,
+        16,
+        6,
+        3,
+        3,
+        5,
+        1,
+        4,
+        "20:23",
+        0.87,
+        "894:953",
+        0.94
+      ],
+      [
+        5,
+        "Lancy 1 M",
+        12,
+        15,
+        5,
+        4,
+        1,
+        7,
+        1,
+        6,
+        "20:26",
+        0.77,
+        "999:1035",
+        0.97
+      ],
+      [
+        6,
+        "SSO 3 M",
+        11,
+        3,
+        1,
+        0,
+        1,
+        10,
+        1,
+        9,
+        "10:32",
+        0.31,
+        "822:990",
+        0.83
+      ],
+      [
+        7,
+        "Chênois Genève 3 M",
+        11,
+        2,
+        0,
+        0,
+        0,
+        11,
+        2,
+        9,
+        "9:33",
+        0.27,
+        "844:982",
+        0.86
+      ]
+    ],
+    "avg_summary": {
+      "rank": 4,
+      "played": 11,
+      "won": 6,
+      "lost": 5,
+      "points": 16,
+      "sets": "20:23"
+    },
+    "results": [
+      {
+        "date": "2026-09-18",
+        "time": "20:30",
+        "venue": "Genève",
+        "home": "Afghan Volley Genève",
+        "away": "Pays de Gex 1 M",
+        "score": "3:1",
+        "sets": [
+          "25:20",
+          "25:22",
+          "26:28",
+          "25:23"
+        ],
+        "avg": "W",
+        "game_id": 418170
+      },
+      {
+        "date": "2026-09-23",
+        "time": "20:30",
+        "venue": "Troinex",
+        "home": "SSO 3 M",
+        "away": "Afghan Volley Genève",
+        "score": "2:3",
+        "sets": [
+          "15:25",
+          "25:22",
+          "25:23",
+          "17:25",
+          "11:15"
+        ],
+        "avg": "W",
+        "game_id": 418173
+      },
+      {
+        "date": "2026-10-09",
+        "time": "20:30",
+        "venue": "Genève",
+        "home": "Afghan Volley Genève",
+        "away": "Chênois Genève 3 M",
+        "score": "3:0",
+        "sets": [
+          "27:25",
+          "25:15",
+          "25:21"
+        ],
+        "avg": "W",
+        "game_id": 418180
+      },
+      {
+        "date": "2026-10-14",
+        "time": "19:30",
+        "venue": "Pt. Lancy",
+        "home": "VBC Avully M",
+        "away": "Afghan Volley Genève",
+        "score": "3:0",
+        "sets": [
+          "25:19",
+          "25:15",
+          "25:18"
+        ],
+        "avg": "L",
+        "game_id": 418181
+      },
+      {
+        "date": "2026-10-29",
+        "time": "20:45",
+        "venue": "Plan-les-Ouates",
+        "home": "Lancy 1 M",
+        "away": "Afghan Volley Genève",
+        "score": "3:2",
+        "sets": [
+          "26:24",
+          "24:26",
+          "25:11",
+          "23:25",
+          "15:12"
+        ],
+        "avg": "L",
+        "game_id": 418186
+      },
+      {
+        "date": "2026-11-06",
+        "time": "20:30",
+        "venue": "Genève",
+        "home": "Afghan Volley Genève",
+        "away": "SNVB M",
+        "score": "0:3",
+        "sets": [
+          "9:25",
+          "17:25",
+          "14:25"
+        ],
+        "avg": "L",
+        "game_id": 418188
+      },
+      {
+        "date": "2026-11-11",
+        "time": "20:45",
+        "venue": "Ornex",
+        "home": "Pays de Gex 1 M",
+        "away": "Afghan Volley Genève",
+        "score": "3:0",
+        "sets": [
+          "25:22",
+          "25:16",
+          "25:22"
+        ],
+        "avg": "L",
+        "game_id": 418191
+      },
+      {
+        "date": "2026-11-27",
+        "time": "20:30",
+        "venue": "Genève",
+        "home": "Afghan Volley Genève",
+        "away": "SSO 3 M",
+        "score": "3:1",
+        "sets": [
+          "19:25",
+          "25:22",
+          "25:21",
+          "25:21"
+        ],
+        "avg": "W",
+        "game_id": 418194
+      },
+      {
+        "date": "2026-12-04",
+        "time": "20:00",
+        "venue": "Conches",
+        "home": "Chênois Genève 3 M",
+        "away": "Afghan Volley Genève",
+        "score": "2:3",
+        "sets": [
+          "19:25",
+          "25:19",
+          "20:25",
+          "25:20",
+          "8:15"
+        ],
+        "avg": "W",
+        "game_id": 418201
+      },
+      {
+        "date": "2026-12-11",
+        "time": "20:30",
+        "venue": "Genève",
+        "home": "Afghan Volley Genève",
+        "away": "VBC Avully M",
+        "score": "0:3",
+        "sets": [
+          "16:25",
+          "17:25",
+          "15:25"
+        ],
+        "avg": "L",
+        "game_id": 418202
+      },
+      {
+        "date": "2026-12-18",
+        "time": "20:30",
+        "venue": "Genève (Collège Calvin)",
+        "home": "Afghan Volley Genève",
+        "away": "Lancy 1 M",
+        "score": "3:2",
+        "sets": [
+          "21:25",
+          "25:21",
+          "25:22",
+          "24:26",
+          "15:13"
+        ],
+        "avg": "W",
+        "game_id": 418207,
+        "referees": [
+          "Mihaela Milos",
+          "Marjorie Lauriol Chanzy"
+        ]
+      }
+    ],
+    "upcoming": [
+      {
+        "date": "2027-01-14",
+        "time": "20:45",
+        "venue": "Chêne-Bourg",
+        "home": "SNVB M",
+        "away": "Afghan Volley Genève",
+        "game_id": 418209
+      }
+    ]
+  },
+  "history": [
+    {
+      "date": "2025-09-30",
+      "event": "Tournament in Austria",
+      "result": "2nd place",
+      "source": "Facebook post"
+    },
+    {
+      "date": "2022-03-19",
+      "event": "Tournament in canton Aargau, 14 teams from Switzerland and Austria",
+      "result": "3rd place, 6 matches won",
+      "source": "Facebook featured post (Persian)"
+    },
+    {
+      "season": "2021-2022",
+      "event": "SVRG championship (table posted on Facebook)",
+      "result": "Afghan Volleyball Genève listed 2nd in the posted table",
+      "note": "Read from an image; confirm league name and final rank with the club."
+    },
+    {
+      "event": "AVG announced it would host its own tournament for the second time, open to teams from Switzerland and Europe",
+      "note": "Date not visible; ask the club."
+    },
+    {
+      "event": "Team photo with trophy and medals (yellow kit) used as the Swiss Volley team photo",
+      "note": "Ask the club which tournament."
+    }
+  ],
+  "media_inventory": {
+    "facebook_albums": {
+      "mobile_uploads": 197,
+      "cover_photos": 5,
+      "profile_pictures": 4
+    },
+    "reels": [
+      {
+        "id": "876029431198655",
+        "views": 390
+      },
+      {
+        "id": "319090471107340",
+        "views": 613
+      },
+      {
+        "id": "1413867679363221",
+        "views": 267
+      },
+      {
+        "id": "539711981564680",
+        "views": 300
+      },
+      {
+        "id": "377524182882106",
+        "views": 438
+      }
+    ],
+    "latest_photo_ids": [
+      "2053276856800568",
+      "2033512995443621",
+      "2033512932110294",
+      "2024728949655359",
+      "1996026275858960",
+      "1554748336653425",
+      "1554745329987059",
+      "1438578221603771",
+      "1438578204937106"
+    ],
+    "recurring_post_types": [
+      "Match Day player posters (black/gold design)",
+      "TONIGHT'S MATCH announcements",
+      "Team photos after matches",
+      "Sponsor announcements",
+      "Tournament results and invitations"
+    ],
+    "how_to_get_files": "Page admin: Facebook > Settings > Your Facebook information > Download your information > select the page > Posts + Photos and videos > Quality: High > Format: JSON. The JSON export also contains every post text with dates."
+  },
+  "content": {
+    "fa": {
+      "tagline": "تیم تو، خانواده تو",
+      "about": "افغان والیبال ژنو (AVG) یک باشگاه والیبال غیرانتفاعی و غیردولتی برای جوانان افغان در ژنو است. هدف ما این است که از طریق ورزش، جوانان را دور هم جمع کنیم، دوستی و همبستگی بسازیم و در لیگ‌های سوئیس با افتخار رقابت کنیم. تیم ما در فصل ۲۰۲۶/۲۰۲۷ در لیگ دوم مردان منطقه ژنو (SVRG) بازی می‌کند و بازی‌های خانگی‌اش را جمعه‌ها در سالن کالج کالون برگزار می‌کند.",
+      "season_summary": "پس از ۱۱ بازی، AVG با ۶ برد و ۵ باخت و ۱۶ امتیاز در رده چهارم جدول لیگ دوم ژنو قرار دارد. آخرین بازی: پیروزی ۳-۲ مقابل Lancy در ۱۸ دسامبر ۲۰۲۶.",
+      "join": "می‌خواهی به تیم بپیوندی یا اسپانسر ما شوی؟ با ما تماس بگیر.",
+      "sponsor_thanks": "از اسپانسر جدیدمان Maison Toujours Plus صمیمانه سپاسگزاریم."
+    },
+    "fr": {
+      "tagline": "Ton équipe, ta famille",
+      "about": "Afghan Volleyball Genève (AVG) est un club de volleyball à but non lucratif et non gouvernemental pour les jeunes Afghans de Genève. Notre objectif : rassembler les jeunes par le sport, créer des liens d'amitié et de solidarité, et défendre fièrement nos couleurs dans les championnats suisses. En 2026/2027, l'équipe dispute la 2e ligue masculine de Swiss Volley Région Genève et reçoit ses adversaires le vendredi au Collège Calvin.",
+      "season_summary": "Après 11 matchs, l'AVG occupe la 4e place de la 2e ligue genevoise avec 6 victoires, 5 défaites et 16 points. Dernier match : victoire 3-2 contre Lancy le 18 décembre 2026.",
+      "join": "Tu veux rejoindre l'équipe ou devenir sponsor ? Contacte-nous.",
+      "sponsor_thanks": "Un grand merci à notre nouveau partenaire, Maison Toujours Plus."
+    },
+    "en": {
+      "tagline": "Your team, your family",
+      "about": "Afghan Volleyball Genève (AVG) is a non-profit, non-governmental volleyball club for Afghan youth in Geneva. We bring young people together through sport, build friendship and solidarity, and proudly compete in the Swiss leagues. In 2026/2027 the team plays in the men's 2nd league of Swiss Volley Région Genève, with home matches on Fridays at Collège Calvin.",
+      "season_summary": "After 11 matches, AVG sits 4th in the Geneva 2nd league with 6 wins, 5 losses and 16 points. Latest match: a 3-2 win over Lancy on 18 December 2026.",
+      "join": "Want to join the team or become a sponsor? Get in touch.",
+      "sponsor_thanks": "A big thank you to our new partner, Maison Toujours Plus."
+    },
+    "de": {
+      "tagline": "Dein Team, deine Familie",
+      "about": "Afghan Volleyball Genève (AVG) ist ein gemeinnütziger, nichtstaatlicher Volleyballverein für afghanische Jugendliche in Genf. Wir bringen junge Menschen durch Sport zusammen, fördern Freundschaft und Zusammenhalt und vertreten unsere Farben mit Stolz in den Schweizer Ligen. In der Saison 2026/2027 spielt das Team in der 2. Liga Herren von Swiss Volley Région Genève; Heimspiele finden freitags im Collège Calvin statt.",
+      "season_summary": "Nach 11 Spielen liegt AVG mit 6 Siegen, 5 Niederlagen und 16 Punkten auf Platz 4 der Genfer 2. Liga. Letztes Spiel: 3:2-Sieg gegen Lancy am 18. Dezember 2026.",
+      "join": "Du möchtest mitspielen oder Sponsor werden? Kontaktiere uns.",
+      "sponsor_thanks": "Herzlichen Dank an unseren neuen Partner Maison Toujours Plus."
+    }
+  },
+  "missing_ask_the_club": [
+    "Full player list (names, jersey numbers, positions) and consent to publish names and photos",
+    "Founding year and short history",
+    "Current training days and times",
+    "Final ranks of earlier seasons and tournament names",
+    "Date of the club's own tournament",
+    "High-quality logo file (SVG or PNG)"
+  ],
+  "venues_away": {
+    "Chênois Genève 3 M": "Collège Claparède 3, Chemin de Fossard 61, 1231 Conches"
+  }
+}

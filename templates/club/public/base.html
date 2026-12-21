@@ -9,10 +9,13 @@
 {% block scripts %}<script defer src="{% static 'club/js/public.js' %}"></script>{% endblock %}
 {% block navigation %}{% with here=request.resolver_match.url_name %}
 <a href="{% url 'match-list' %}"{% if here == 'match-list' %} aria-current="page"{% endif %}>{% translate "Matches" %}</a>
-<a href="{% url 'public-roster' %}"{% if here == 'public-roster' %} aria-current="page"{% endif %}>{% translate "Players" %}</a>
-<a href="{% url 'trainings' %}"{% if here == 'trainings' %} aria-current="page"{% endif %}>{% translate "Training" %}</a>
+<a href="{% url 'standings' %}"{% if here == 'standings' %} aria-current="page"{% endif %}>{% translate "League table" %}</a>
+<a href="{% url 'public-roster' %}"{% if here == 'public-roster' %} aria-current="page"{% endif %}>{% translate "Team" %}</a>
+<a href="{% url 'gallery' %}"{% if here == 'gallery' %} aria-current="page"{% endif %}>{% translate "Gallery" %}</a>
 <a href="{% url 'story-list' %}"{% if here == 'story-list' %} aria-current="page"{% endif %}>{% translate "News" %}</a>
 <a href="{% url 'club' %}"{% if here == 'club' %} aria-current="page"{% endif %}>{% translate "Club" %}</a>
+<a href="{% url 'partners' %}"{% if here == 'partners' %} aria-current="page"{% endif %}>{% translate "Partners" %}</a>
+<a href="{% url 'join' %}"{% if here == 'join' %} aria-current="page"{% endif %}>{% translate "Join us" %}</a>
 <a href="{% url 'contact' %}"{% if here == 'contact' %} aria-current="page"{% endif %}>{% translate "Contact" %}</a>{% endwith %}{% endblock %}
 {% block footer %}<footer class="site-footer"><div class="wrap site-footer__row">
   <p><b>{{ club.name }}</b><br><span lang="en" dir="ltr">Your team, your family &amp; your game</span></p>
@@ -22,4 +25,6 @@
     {% if club.facebook_url %}<li><a href="{{ club.facebook_url }}" rel="noopener">Facebook</a></li>{% endif %}
     {% if club.swiss_volley_url %}<li><a href="{{ club.swiss_volley_url }}" rel="noopener">Swiss Volley</a></li>{% endif %}
   </ul>
+</div><div class="wrap site-footer__legal"><p>© {% now "Y" %} {{ club.name }}</p>
+  <ul>{% for document in documents.values %}{% if document.slug != "reglement" %}<li><a href="{{ document.get_absolute_url }}">{{ document }}</a></li>{% endif %}{% endfor %}</ul>
 </div></footer>{% endblock %}

@@ -1,0 +1,2 @@
+<ul class="sponsors">{% for sponsor in sponsors %}<li data-reveal>
+{% if sponsor.website %}<a href="{{ sponsor.website }}" rel="noopener">{% endif %}{% if sponsor.logo %}<img src="{{ sponsor.logo.url }}" alt="{{ sponsor.name }}" loading="lazy" width="160" height="80">{% else %}<bdi class="sponsors__name">{{ sponsor.name }}</bdi>{% endif %}{% if sponsor.website %}</a>{% endif %}</li>{% endfor %}</ul>

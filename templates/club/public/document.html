@@ -1,0 +1,4 @@
+{% extends "club/public/base.html" %}{% load i18n %}{% block title %}{{ title }}{% endblock %}
+{% block content %}<article class="wrap page document" lang="{{ body_language }}" dir="{% if body_language == 'fa' %}rtl{% else %}ltr{% endif %}"><h1>{{ title }}</h1>
+{% get_current_language as LANG %}{% if LANG != "fr" %}<p class="message" lang="{{ LANG }}" dir="auto">{% if body_language == "fr" %}{% translate "This document exists only in French." %}{% else %}{% translate "This is a translation. Only the French version is binding." %}{% endif %}</p>{% endif %}
+<div class="prose">{{ body }}</div></article>{% endblock %}

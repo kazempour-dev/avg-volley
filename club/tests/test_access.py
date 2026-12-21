@@ -91,7 +91,7 @@ class RoleTests(ClubTestCase):
     def test_every_menu_link_opens_for_every_role(self):
         """Regression: menus offered pages that answered 403 or 404."""
         import re
-        for role, count in (("Club manager", 14), ("Sports manager", 10), ("Media manager", 6)):
+        for role, count in (("Club manager", 21), ("Sports manager", 12), ("Media manager", 9)):
             self.sign_in(role)
             page = self.client.get("/dashboard/", **PANEL).content.decode()
             menu = page[page.index('id="site-nav"'):page.index("</nav>")]
@@ -102,11 +102,12 @@ class RoleTests(ClubTestCase):
             self.assertIn("/dashboard/logout/", menu)
 
     def test_role_matrix(self):
-        sports = {"trainings", "players", "roster", "seasons", "teams", "venues"}
-        content = {"stories", "media", "sponsors"}
-        self.assertEqual(sports | content, set(RESOURCES))
+        sports = {"trainings", "players", "staff", "roster", "seasons", "standings", "teams", "venues"}
+        content = {"stories", "media", "texts", "sponsors", "albums", "honours"}
+        club = {"documents", "applications"}
+        self.assertEqual(sports | content | club, set(RESOURCES))
         for role, allowed in (
-            ("Club manager", sports | content), ("Sports manager", sports), ("Media manager", content),
+            ("Club manager", sports | content | club), ("Sports manager", sports), ("Media manager", content),
         ):
             self.sign_in(role)
             for kind in RESOURCES:

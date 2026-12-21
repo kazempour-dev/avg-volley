@@ -1,0 +1,48 @@
+{
+  "_note": "Images are screen captures from the club's Facebook page (web quality). Get players' consent before publishing photos where people are recognisable.",
+  "photos": [
+    {
+      "file": "logo-avg.jpg", "date": "2023-03-01", "album": "club",
+      "alt": { "fr": "Logo d'Afghan Volleyball Genève", "fa": "لوگوی افغان والیبال ژنو", "en": "Afghan Volleyball Genève logo", "de": "Logo von Afghan Volleyball Genève" },
+      "caption": { "fr": "Notre écusson : « Your team, your family & your game ».", "fa": "نشان باشگاه ما: «تیم تو، خانواده تو و بازی تو».", "en": "Our crest: “Your team, your family & your game”.", "de": "Unser Wappen: „Your team, your family & your game“." }
+    },
+    {
+      "file": "2026-12-19_team-sponsor-toujoursplus.jpg", "date": "2026-12-19", "album": "season-2026-27",
+      "alt": { "fr": "Équipe AVG en maillots noirs Toujours+ dans une salle de sport", "fa": "تیم AVG با لباس مشکی اسپانسر Toujours+ در سالن", "en": "AVG team in black Toujours+ jerseys in the gym", "de": "AVG-Team in schwarzen Toujours+-Trikots in der Halle" },
+      "caption": { "fr": "Un nouveau partenaire rejoint l'équipe ! Merci à Maison Toujours Plus.", "fa": "یک اسپانسر جدید به تیم پیوست! سپاس از Maison Toujours Plus.", "en": "A new sponsor joins the team! Thank you, Maison Toujours Plus.", "de": "Ein neuer Partner kommt ins Team! Danke, Maison Toujours Plus." }
+    },
+    {
+      "file": "2026-12-04_matchday-chenois.jpg", "date": "2026-12-04", "album": "matchday-posters",
+      "alt": { "fr": "Affiche Match Day AVG contre Chênois Genève", "fa": "پوستر روز مسابقه AVG مقابل Chênois Genève", "en": "Match Day poster AVG vs Chênois Genève", "de": "Matchday-Plakat AVG gegen Chênois Genève" },
+      "caption": { "fr": "AVG – Chênois Genève 3 M, Collège Claparède, Conches. Victoire 3-2 !", "fa": "AVG مقابل Chênois Genève 3 M، کالج کلاپارد، کونش. پیروزی ۳-۲!", "en": "AVG vs Chênois Genève 3 M at Collège Claparède, Conches. A 3-2 win!", "de": "AVG gegen Chênois Genève 3 M im Collège Claparède, Conches. 3:2-Sieg!" },
+      "note": "The poster shows the year 2024 by mistake; the match was on 04.12.2026."
+    },
+    {
+      "file": "2026-11-27_matchday-sso3.jpg", "date": "2026-11-27", "album": "matchday-posters",
+      "alt": { "fr": "Affiche Match Day AVG contre SSO 3 M", "fa": "پوستر روز مسابقه AVG مقابل SSO 3 M", "en": "Match Day poster AVG vs SSO 3 M", "de": "Matchday-Plakat AVG gegen SSO 3 M" },
+      "caption": { "fr": "Le match de ce soir au Collège Calvin. Victoire 3-1 !", "fa": "بازی امشب در کالج کالون. پیروزی ۳-۱!", "en": "Tonight's match at Collège Calvin. A 3-1 win!", "de": "Das Spiel heute Abend im Collège Calvin. 3:1-Sieg!" }
+    },
+    {
+      "file": "2026-11-06_matchday-snvb.jpg", "date": "2026-11-06", "album": "matchday-posters",
+      "alt": { "fr": "Affiche Match Day AVG contre SNVB M", "fa": "پوستر روز مسابقه AVG مقابل SNVB M", "en": "Match Day poster AVG vs SNVB M", "de": "Matchday-Plakat AVG gegen SNVB M" },
+      "caption": { "fr": "AVG – SNVB M, vendredi 6 novembre 2026 au Collège Calvin. Venez nombreux !", "fa": "AVG مقابل SNVB M، جمعه ۶ نوامبر ۲۰۲۶ در کالج کالون. همه دعوتید!", "en": "AVG vs SNVB M, Friday 6 November 2026 at Collège Calvin. Come and support us!", "de": "AVG gegen SNVB M, Freitag 6. November 2026 im Collège Calvin. Kommt zahlreich!" }
+    },
+    {
+      "file": "2025-09-30_trophies.jpg", "date": "2025-09-30", "album": "palmares",
+      "alt": { "fr": "Vitrine de trophées et médailles du club", "fa": "ویترین جام‌ها و مدال‌های باشگاه", "en": "Display of the club's trophies and medals", "de": "Vitrine mit Pokalen und Medaillen des Vereins" },
+      "caption": { "fr": "Les trophées s'accumulent !", "fa": "جام‌ها در حال افزایش هستند!", "en": "The trophies are mounting!", "de": "Die Pokale werden immer mehr!" }
+    },
+    {
+      "file": "2025-06-22_tournament-award.jpg", "date": "2025-06-22", "album": "tournaments",
+      "alt": { "fr": "Deux joueurs en maillot vert reçoivent un trophée lors d'un tournoi", "fa": "دو بازیکن با لباس سبز در حال دریافت جام در یک تورنمنت", "en": "Two players in green jerseys receiving a trophy at a tournament", "de": "Zwei Spieler in grünen Trikots erhalten einen Pokal bei einem Turnier" },
+      "caption": { "fr": "Remise des prix, tournoi de juin 2025.", "fa": "مراسم اهدای جوایز، تورنمنت ژوئن ۲۰۲۵.", "en": "Award ceremony, June 2025 tournament.", "de": "Siegerehrung, Turnier im Juni 2025." },
+      "note": "Ask the club for the tournament name."
+    }
+  ],
+  "extra_facts_found": [
+    { "date": "2025-09-30", "fact": "Facebook post: 2nd place at a tournament in Austria." },
+    { "date": "2026-12-04", "fact": "Away hall for Chênois: Collège Claparède 3, Chemin de Fossard 61, 1231 Conches." },
+    { "date": "logo", "fact": "Full motto: Your team, your family & your game." }
+  ],
+  "videos": "The 5 Reels cannot be downloaded here. Embed them on the site with Facebook's embed code, or have the page admin export them. IDs are in avg-content.json."
+}

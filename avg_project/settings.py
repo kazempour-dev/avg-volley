@@ -57,6 +57,7 @@ TEMPLATES = [
                 "django.contrib.auth.context_processors.auth",
                 "django.contrib.messages.context_processors.messages",
                 "club.context_processors.club",
+                "club.context_processors.documents",
                 "club.context_processors.seo",
             ]
         },
@@ -119,4 +120,6 @@ EMAIL_HOST_USER = os.environ.get("AVG_EMAIL_USER", "")
 EMAIL_HOST_PASSWORD = os.environ.get("AVG_EMAIL_PASSWORD", "")
 EMAIL_USE_TLS = True
 EMAIL_TIMEOUT = 5
+# Who receives contact requests; empty means the address in the club profile.
+CONTACT_RECIPIENTS = env_list("AVG_CONTACT_RECIPIENTS", "")
 DEFAULT_FROM_EMAIL = os.environ.get("AVG_EMAIL_FROM", "AVG Volley <noreply@avgvolley.ch>")

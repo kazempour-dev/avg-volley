@@ -1,2 +1,1 @@
-{% load i18n %}{% if sponsors %}<section class="section wrap"><h2>{% translate "Partners" %}</h2><ul class="sponsors">{% for sponsor in sponsors %}<li data-reveal>
-{% if sponsor.website %}<a href="{{ sponsor.website }}" rel="noopener">{% endif %}{% if sponsor.logo %}<img src="{{ sponsor.logo.url }}" alt="{{ sponsor.name }}" loading="lazy" width="160" height="80">{% else %}{{ sponsor.name }}{% endif %}{% if sponsor.website %}</a>{% endif %}</li>{% endfor %}</ul></section>{% endif %}
+{% load i18n %}{% if sponsors %}<section class="section wrap"><h2>{% translate "Partners" %}</h2>{% if texts.sponsor_thanks %}<p class="lead" dir="auto">{{ texts.sponsor_thanks }}</p>{% endif %}{% include "club/public/_sponsor_list.html" %}</section>{% endif %}

@@ -1,0 +1,10 @@
+[Unit]
+Description=Check the Swiss Volley calendar twice a day
+
+[Timer]
+OnCalendar=*-*-* 06,18:20:00
+RandomizedDelaySec=15min
+Persistent=true
+
+[Install]
+WantedBy=timers.target

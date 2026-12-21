@@ -65,10 +65,10 @@ class MatchManagementTests(ClubTestCase):
         for number, (home, away) in enumerate(STRAIGHT_SETS, 1):
             data |= {f"home_{number}": home, f"away_{number}": away}
         preview = self.client.post(f"/dashboard/matches/{self.match.pk}/score/", data, **PANEL).url
-        self.assertIsNone(self.client.get("/", **PUBLIC).context["latest"])
+        self.assertFalse(self.client.get("/", **PUBLIC).context["results"])
         self.client.post(preview, {"version": 2}, **PANEL)
         self.assertContains(self.client.get(preview, **PANEL), "http://public.localhost/matches/avg-leman/")
-        self.assertEqual(self.client.get("/", **PUBLIC).context["latest"], self.match)
+        self.assertEqual(self.client.get("/", **PUBLIC).context["results"][0], self.match)
         correction = self.client.get(f"/dashboard/matches/{self.match.pk}/score/", **PANEL)
         self.assertContains(correction, 'value="17"')
 
@@ -131,7 +131,7 @@ class UploadTests(ClubTestCase):
     def test_editing_without_a_new_file_keeps_the_old_one(self):
         """Regression: saving failed whenever a photo or logo already existed."""
         player = Player.objects.create(name="Old", photo=image_upload())
-        self.client.post(f"/dashboard/players/{player.pk}/edit/", {"name": "New"}, **PANEL)
+        self.client.post(f"/dashboard/players/{player.pk}/edit/", {"name": "New", "show_as": "hidden"}, **PANEL)
         photo = player.photo.name
         player.refresh_from_db()
         self.assertEqual((player.name, player.photo.name), ("New", photo))
@@ -148,7 +148,7 @@ class UploadTests(ClubTestCase):
         exif = Image.Exif()
         exif[0x010E] = "secret place"
         upload = image_upload("p.jpg", (3000, 1500), "JPEG", exif=exif)
-        self.client.post("/dashboard/players/new/", {"name": "P", "photo": upload}, **PANEL)
+        self.client.post("/dashboard/players/new/", {"name": "P", "show_as": "hidden", "photo": upload}, **PANEL)
         with Image.open(Player.objects.get().photo.path) as image:
             self.assertEqual((image.format, image.size), ("WEBP", (1600, 800)))
             self.assertFalse(image.getexif())

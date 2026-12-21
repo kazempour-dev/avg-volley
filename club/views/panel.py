@@ -1,4 +1,6 @@
 """Management panel. Every view names the roles allowed to use it."""
+import logging
+
 from django.contrib import messages
 from django.core.exceptions import PermissionDenied, ValidationError
 from django.core.paginator import Paginator
@@ -11,14 +13,16 @@ from django.utils.translation import gettext as _
 from django.views.decorators.http import require_http_methods, require_POST
 
 from ..forms.panel import ClubSettingsForm, MatchForm, ScoreForm
-from ..models import AuditLog, ClubSettings, ContactRequest, Match, MatchRevision
+from ..models import AuditLog, ClubSettings, ContactRequest, Match, MatchRevision, MembershipApplication
 from ..origins import public_url
 from ..panel import RESOURCES
-from ..permissions import ANY_MANAGER, CONTENT_EDITORS, SPORT_EDITORS, has_role, role_required
+from ..permissions import ANY_MANAGER, CLUB_MANAGERS, CONTENT_EDITORS, SPORT_EDITORS, has_role, role_required
 from ..selectors import next_match
 from ..services import create_fixture, create_revision, publish_revision, record, update_fixture
+from ..services.league import sync_from_league
 
 PER_PAGE = 25
+logger = logging.getLogger(__name__)
 
 
 def _matches():
@@ -37,6 +41,8 @@ def overview(request):
             status=Match.Status.SCHEDULED, starts_at__lt=timezone.now()).order_by("-starts_at")[:5],
         "unpublished": Match.objects.none() if not sports else _matches().filter(published=False).order_by("starts_at")[:5],
         "open_requests": ContactRequest.objects.filter(handled=False).count() if sports else 0,
+        "open_applications": MembershipApplication.objects.filter(handled=False).count()
+        if has_role(request.user, CLUB_MANAGERS) else 0,
         "history": AuditLog.objects.select_related("actor")[:8] if sports else [],
         "resources": [resource for resource in RESOURCES.values() if has_role(request.user, resource.roles)],
     })
@@ -53,6 +59,23 @@ def guide(request):
 def matches(request):
     page = Paginator(_matches().order_by("-starts_at"), PER_PAGE).get_page(request.GET.get("page"))
     return render(request, "club/panel/matches.html", {"matches": page, "public_origin": public_url(request, "")})
+
+
+@role_required(SPORT_EDITORS)
+@require_POST
+def match_sync(request):
+    """Fetch new dates and halls from the Swiss Volley calendar now."""
+    try:
+        report = sync_from_league()
+    except (OSError, ValueError):
+        logger.exception("Swiss Volley calendar not available")
+        messages.error(request, _("The Swiss Volley calendar cannot be reached. Nothing was changed."))
+    else:
+        record(request.user, "match.sync", f"{len(report.changes)} changes")
+        messages.success(request, f"{_("Swiss Volley calendar checked. Changes:")} {len(report.changes)}")
+        for line in report.notices:
+            messages.warning(request, line)
+    return redirect("dashboard-matches")
 
 
 @role_required(SPORT_EDITORS)
@@ -159,7 +182,7 @@ def resource_edit(request, kind, pk=None):
     form = resource.form(request.POST or None, request.FILES or None, instance=item)
     if request.method == "POST" and form.is_valid():
         saved = form.save()
-        record(request.user, f"{kind}.{'update' if item else 'create'}", saved)
+        record(request.user, f"{kind}.{'update' if item else 'create'}", resource.audit_name(saved))
         messages.success(request, _("Saved."))
         return redirect(resource.list_url)
     return render(request, "club/panel/form.html", {
@@ -175,7 +198,7 @@ def resource_delete(request, kind, pk):
     resource = _resource_or_404(request, kind)
     item = get_object_or_404(resource.model, pk=pk)
     if request.method == "POST":
-        name = str(item)
+        name = resource.audit_name(item)
         try:
             item.delete()
         except ProtectedError:
@@ -213,5 +236,6 @@ def inbox(request):
 def inbox_toggle(request, pk):
     contact = get_object_or_404(ContactRequest, pk=pk)
     contact.handled = not contact.handled
-    contact.save(update_fields=["handled"])
+    contact.handled_at = timezone.now() if contact.handled else None
+    contact.save(update_fields=["handled", "handled_at"])
     return redirect("dashboard-inbox")

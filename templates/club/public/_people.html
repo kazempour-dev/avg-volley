@@ -1,0 +1,1 @@
+<ul class="people">{% for person in people %}<li data-reveal>{% if person.photo %}<img src="{{ person.photo.url }}" alt="" loading="lazy" width="96" height="96">{% endif %}<div><h3><bdi>{{ person.name }}</bdi></h3><p>{{ person.get_role_display }}</p></div></li>{% endfor %}</ul>

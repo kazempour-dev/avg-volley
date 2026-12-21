@@ -1,0 +1,6 @@
+{% extends "club/public/base.html" %}{% load i18n %}{% block title %}{% translate "Gallery" %}{% endblock %}
+{% block content %}<div class="wrap page"><h1>{% translate "Gallery" %}</h1>
+{% if club.facebook_url %}<p class="actions"><a class="button button--ghost" href="{{ club.facebook_url }}" rel="noopener">{% translate "More photos and videos on Facebook" %}</a></p>{% endif %}
+{% for album in albums %}<section class="section"><h2>{{ album.title }}</h2>{% include "club/public/_gallery.html" with assets=album.photos %}</section>{% endfor %}
+{% if general %}<section class="section"><h2>{% translate "Photos and videos" %}</h2>{% include "club/public/_gallery.html" with assets=general %}</section>{% endif %}
+{% if not albums and not general %}<p>{% translate "The first photos will be published soon." %}</p>{% endif %}</div>{% endblock %}

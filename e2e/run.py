@@ -21,7 +21,8 @@ from urllib.request import Request, urlopen
 from playwright.sync_api import Error, expect, sync_playwright
 
 ROOT = Path(__file__).resolve().parents[1]
-PAGES = ("/", "/matches/", "/matches/demo-result-1/", "/players/", "/training/", "/news/", "/club/", "/contact/")
+PAGES = ("/", "/matches/", "/matches/demo-result-1/", "/players/", "/training/", "/news/", "/club/", "/contact/",
+         "/standings/", "/gallery/", "/partners/", "/join/", "/documents/confidentialite/", "/documents/statuts/")
 LANGUAGES = {"fr": "", "en": "/en", "de": "/de", "fa": "/fa"}
 CREATE_MANAGER = """
 import os
@@ -167,7 +168,7 @@ def check_panel(public, panel, password, shots):
         page.fill("[name=away_1]", "23")
         submit()
         visitor = browser.new_context().new_page()
-        address = public + "/en/matches/avg-geneve-vbc-saleve-2027-03-06/"
+        address = public + "/en/matches/afghan-volley-geneve-vbc-saleve-2027-03-06/"
         visitor.goto(address)
         assert visitor.locator(".scoreboard").count() == 0, "a draft became public"
         shot("preview")
@@ -207,6 +208,7 @@ def main():
                            stdout=subprocess.DEVNULL)
 
         manage("migrate", "-v0")
+        manage("import_avg_content", "--replace-texts", "--show-drafts")
         manage("seed_avg")
         manage("shell", "-v0", "-c", CREATE_MANAGER)
         server = subprocess.Popen([sys.executable, "manage.py", "runserver", f"127.0.0.1:{port}", "--noreload"],

@@ -1,0 +1,1 @@
+{% load i18n %}{% if club.home_venue %}<address class="hall"><h3>{% translate "Our hall" %}</h3><p>{{ club.home_venue.name }}<br>{{ club.home_venue.address }}</p>{% if club.home_venue.directions_url %}<a href="{{ club.home_venue.directions_url }}" rel="noopener">{% translate "Open the map" %}</a>{% endif %}</address>{% endif %}

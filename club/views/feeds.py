@@ -74,7 +74,9 @@ def sitemap(request):
     return render(request, "club/sitemap.xml", {
         "origin": public_origin(request), "matches": selectors.published_matches(),
         "stories": selectors.published_stories(),
-        "pages": ("home", "match-list", "public-roster", "trainings", "story-list", "club", "contact"),
+        "pages": ("home", "match-list", "public-roster", "trainings", "story-list", "club", "contact",
+                  "standings", "gallery", "partners", "join"),
+        "documents": selectors.published_documents().values(),
         "languages": ("fr", "en", "de", "fa"),
     }, content_type="application/xml")
 

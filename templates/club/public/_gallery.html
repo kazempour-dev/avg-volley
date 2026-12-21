@@ -1,1 +1,5 @@
-<div class="gallery">{% for asset in assets %}{% url 'media-asset-file' asset.pk as source %}{% if asset.is_video %}<video src="{{ source }}" controls preload="metadata" aria-label="{{ asset.alt_text }}"></video>{% elif asset.content_type %}<img src="{{ source }}" alt="{{ asset.alt_text }}" loading="lazy" data-reveal>{% endif %}{% endfor %}</div>
+{% load i18n %}<div class="gallery">{% for asset in assets %}{% url 'media-asset-file' asset.pk as source %}{% if asset.content_type %}<figure data-reveal>
+  {% if asset.is_video %}<video src="{{ source }}" controls preload="metadata" aria-label="{{ asset.alt }}"></video>
+  {% else %}<a href="{{ source }}"><img src="{{ source }}" alt="{{ asset.alt }}" loading="lazy"{% if asset.width %} width="{{ asset.width }}" height="{{ asset.height }}"{% endif %}></a>{% endif %}
+  {% if asset.caption %}<figcaption dir="auto">{{ asset.caption }}{% if asset.taken_on %} <time datetime="{{ asset.taken_on|date:'Y-m-d' }}">{{ asset.taken_on|date:"j F Y" }}</time>{% endif %}</figcaption>{% endif %}
+</figure>{% endif %}{% endfor %}</div>

@@ -35,6 +35,45 @@ Dependencies point one way: views → forms/services/selectors → models.
   visitors who prefer reduced motion.
 - **CSP.** Only scripts from `static/` run; inline `<script>` and `onclick` do not.
 
+## League data
+
+`club/services/league.py` feeds two commands, both safe to repeat:
+
+- `import_avg_content` loads `data/avg-content.json`. Texts already on the site
+  are kept unless you add `--replace-texts`. Phone number, coach, history and
+  referees stay in the file: the club has not confirmed them for publication.
+- `sync_svrg` reads the Swiss Volley calendar: new matches, new dates, halls.
+  For matches with a `game_id` the league's date and hall win over the panel.
+  The calendar has no set points, so results are entered in the panel, and the
+  league table is updated there too. The panel has a button for the same sync.
+
+## Documents, photos and consent
+
+- `data/documents/<slug>.<language>.md` and `data/media/` are the starting
+  point; after the import the panel is where they are edited.
+- A document with a `[placeholder]` left in any language cannot be published.
+  The membership form opens when statutes, house rules and privacy policy are
+  public, because applicants declare that they have read them.
+- Photos of people, the coach and every player are hidden until someone records
+  in the panel that they agreed.
+- `import_avg_content --show-drafts` ignores both rules for `make preview` and
+  is refused when `DEBUG=False`.
+- Facebook reels are linked, not embedded: an embed sets third-party cookies,
+  which the privacy policy rules out.
+
+## Retention
+
+The privacy policy promises two limits. `purge_messages` (run by
+`avg-sync.timer`) deletes answered contact requests after 12 months, and
+`deployment/journald-retention.conf` keeps server logs for 30 days.
+
+## Email
+
+`docs/club/07-email-setup-guide.md` explains mailbox and DNS. This project
+prefixes its variables: `AVG_EMAIL_HOST`, `AVG_EMAIL_PORT`, `AVG_EMAIL_USER`,
+`AVG_EMAIL_PASSWORD`, `AVG_EMAIL_FROM` and `AVG_CONTACT_RECIPIENTS`. On the
+server they belong in `/etc/avg/production.env`.
+
 ## Common changes
 
 **A new managed type:** model, migration, form in `forms/panel.py`, one entry

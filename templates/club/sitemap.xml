@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 {% load i18n %}<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 {% for code in languages %}{% language code %}{% for page in pages %}<url><loc>{{ origin }}{% url page %}</loc></url>
+{% endfor %}{% for document in documents %}<url><loc>{{ origin }}{{ document.get_absolute_url }}</loc><lastmod>{{ document.updated_at|date:"c" }}</lastmod></url>
 {% endfor %}{% for match in matches %}<url><loc>{{ origin }}{{ match.get_absolute_url }}</loc><lastmod>{{ match.updated_at|date:"c" }}</lastmod></url>
 {% endfor %}{% for story in stories %}<url><loc>{{ origin }}{{ story.get_absolute_url }}</loc><lastmod>{{ story.updated_at|date:"c" }}</lastmod></url>
 {% endfor %}{% endlanguage %}{% endfor %}</urlset>

@@ -21,7 +21,8 @@ from ..models import (
 )
 from .base import PUBLIC, STRAIGHT_SETS, ClubTestCase, image_upload
 
-PAGES = ("/", "/matches/", "/players/", "/training/", "/news/", "/club/", "/contact/")
+PAGES = ("/", "/matches/", "/players/", "/training/", "/news/", "/club/", "/contact/",
+         "/standings/", "/gallery/", "/partners/", "/join/")
 
 
 class ScoreboardParser(HTMLParser):
@@ -51,7 +52,7 @@ class PageTests(ClubTestCase):
                 self.publish(self.make_match("played", -3), STRAIGHT_SETS)
                 season = Season.objects.create(
                     name="S", active=True, starts_on=date(2020, 1, 1), ends_on=date(2099, 1, 1))
-                player = Player.objects.create(name="Ali", bio="Libero")
+                player = Player.objects.create(name="Ali", bio="Libero", show_as="full")
                 Membership.objects.create(player=player, team=self.avg, season=season, number=4, position="Libero")
                 TrainingSession.objects.create(
                     title="Open", weekday=1, starts=time(19), ends=time(21), venue=self.venue)
@@ -112,7 +113,7 @@ class PageTests(ClubTestCase):
         self.assertContains(self.client.get("/fa/", **PUBLIC), "سلام ژنو")
 
     def test_roster_shows_only_the_current_season(self):
-        player = Player.objects.create(name="Seasonal")
+        player = Player.objects.create(name="Seasonal", show_as="first")
         old = Season.objects.create(name="old", starts_on=date(2025, 8, 1), ends_on=date(2026, 6, 30), active=True)
         new = Season.objects.create(name="new", starts_on=date(2026, 8, 1), ends_on=date(2027, 6, 30), active=True)
         for season, number in ((old, 4), (new, 12)):
@@ -149,7 +150,7 @@ class MediaTests(ClubTestCase):
 
 
 class ContactTests(ClubTestCase):
-    data = {"kind": "trial", "name": "Sara", "email": "sara@example.com", "message": "Tuesday?"}
+    data = {"kind": "trial", "name": "Sara", "email": "sara@example.com", "message": "Tuesday?", "consent": "on"}
 
     def setUp(self):
         super().setUp()
