@@ -1,15 +1,18 @@
 """Create isolated QA data and prove concurrent revision handling on PostgreSQL."""
-import json
+
 import hashlib
+import json
 import threading
 from datetime import timedelta
 from pathlib import Path
-from django.contrib.auth.models import User
+
 from django.conf import settings
+from django.contrib.auth.models import User
 from django.core.files.base import ContentFile
 from django.core.management.base import BaseCommand, CommandError
-from django.db import connection, close_old_connections
+from django.db import close_old_connections, connection
 from django.utils import timezone
+
 from club.models import Match, Player, Team, Venue
 from club.services import create_revision, publish_revision
 
@@ -80,17 +83,22 @@ class Command(BaseCommand):
         restored_hash = self.sha256(restored_file)
         if source_hash != restored_hash:
             raise CommandError("restored media SHA-256 differs from source")
-        self.stdout.write(json.dumps({
-            "database": connection.settings_dict["NAME"],
-            "vendor": connection.vendor,
-            "match_slug": match.slug,
-            "published_score": actual_score,
-            "revision_count": actual_count,
-            "photo": evidence["photo"],
-            "source_sha256": source_hash,
-            "restored_sha256": restored_hash,
-            "verified_read_only": True,
-        }, ensure_ascii=False))
+        self.stdout.write(
+            json.dumps(
+                {
+                    "database": connection.settings_dict["NAME"],
+                    "vendor": connection.vendor,
+                    "match_slug": match.slug,
+                    "published_score": actual_score,
+                    "revision_count": actual_count,
+                    "photo": evidence["photo"],
+                    "source_sha256": source_hash,
+                    "restored_sha256": restored_hash,
+                    "verified_read_only": True,
+                },
+                ensure_ascii=False,
+            )
+        )
 
     def create_fixture(self):
         suffix = timezone.now().strftime("%H%M%S%f")
@@ -100,7 +108,13 @@ class Command(BaseCommand):
         venue = Venue.objects.create(name=f"QA Venue {suffix}", address="Local QA address")
         player = Player.objects.create(name=f"QA Player {suffix}")
         player.photo.save("qa-photo.txt", ContentFile(b"AVG QA media restore evidence"), save=True)
-        match = Match.objects.create(slug=f"qa-concurrent-{suffix}", home_team=home, away_team=away, venue=venue, starts_at=timezone.now() + timedelta(days=1))
+        match = Match.objects.create(
+            slug=f"qa-concurrent-{suffix}",
+            home_team=home,
+            away_team=away,
+            venue=venue,
+            starts_at=timezone.now() + timedelta(days=1),
+        )
         initial_version = match.version
         barrier = threading.Barrier(2)
         outcomes = []
@@ -122,7 +136,10 @@ class Command(BaseCommand):
 
         first = threading.Thread(target=save, args=([[25, 20], [25, 21], [25, 22]],))
         second = threading.Thread(target=save, args=([[25, 17], [25, 18], [25, 19]],))
-        first.start(); second.start(); first.join(15); second.join(15)
+        first.start()
+        second.start()
+        first.join(15)
+        second.join(15)
         if first.is_alive() or second.is_alive():
             raise CommandError("Concurrent revision test timed out.")
         saved = [item for item in outcomes if item[0] == "saved"]
@@ -132,5 +149,15 @@ class Command(BaseCommand):
         published = publish_revision(revision, Match.objects.get(pk=match.pk).version)
         published.refresh_from_db()
         photo_file = Path(settings.MEDIA_ROOT) / player.photo.name
-        payload = {"database": connection.settings_dict["NAME"], "vendor": connection.vendor, "match_slug": published.slug, "revision": revision.number, "score": f"{revision.computed_home_sets}-{revision.computed_away_sets}", "revision_count": published.revisions.count(), "outcomes": outcomes, "photo": player.photo.name, "photo_sha256": self.sha256(photo_file)}
+        payload = {
+            "database": connection.settings_dict["NAME"],
+            "vendor": connection.vendor,
+            "match_slug": published.slug,
+            "revision": revision.number,
+            "score": f"{revision.computed_home_sets}-{revision.computed_away_sets}",
+            "revision_count": published.revisions.count(),
+            "outcomes": outcomes,
+            "photo": player.photo.name,
+            "photo_sha256": self.sha256(photo_file),
+        }
         self.stdout.write(json.dumps(payload, ensure_ascii=False))

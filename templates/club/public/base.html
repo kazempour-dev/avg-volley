@@ -1,0 +1,25 @@
+{% extends "club/base.html" %}{% load i18n static %}
+{% block head %}<meta name="description" content="{% block description %}{% translate 'Fixtures, results and club life in Geneva.' %}{% endblock %}">
+  <link rel="canonical" href="{{ seo.canonical }}">
+  {% for code, url in seo.alternates %}<link rel="alternate" hreflang="{{ code }}" href="{{ url }}">
+  {% endfor %}<link rel="alternate" hreflang="x-default" href="{{ seo.default }}">
+  <meta property="og:site_name" content="{{ club.name }}"><meta property="og:url" content="{{ seo.canonical }}">
+  {% block social %}<meta property="og:title" content="{{ club.name }}"><meta property="og:image" content="{{ seo.origin }}{% static 'club/img/avg-logo.jpeg' %}">{% endblock %}{% endblock %}
+{% block styles %}<link rel="stylesheet" href="{% static 'club/css/public.css' %}">{% endblock %}
+{% block scripts %}<script defer src="{% static 'club/js/public.js' %}"></script>{% endblock %}
+{% block navigation %}{% with here=request.resolver_match.url_name %}
+<a href="{% url 'match-list' %}"{% if here == 'match-list' %} aria-current="page"{% endif %}>{% translate "Matches" %}</a>
+<a href="{% url 'public-roster' %}"{% if here == 'public-roster' %} aria-current="page"{% endif %}>{% translate "Players" %}</a>
+<a href="{% url 'trainings' %}"{% if here == 'trainings' %} aria-current="page"{% endif %}>{% translate "Training" %}</a>
+<a href="{% url 'story-list' %}"{% if here == 'story-list' %} aria-current="page"{% endif %}>{% translate "News" %}</a>
+<a href="{% url 'club' %}"{% if here == 'club' %} aria-current="page"{% endif %}>{% translate "Club" %}</a>
+<a href="{% url 'contact' %}"{% if here == 'contact' %} aria-current="page"{% endif %}>{% translate "Contact" %}</a>{% endwith %}{% endblock %}
+{% block footer %}<footer class="site-footer"><div class="wrap site-footer__row">
+  <p><b>{{ club.name }}</b><br><span lang="en" dir="ltr">Your team, your family &amp; your game</span></p>
+  <ul>
+    {% if club.contact_email %}<li><a href="mailto:{{ club.contact_email }}">{{ club.contact_email }}</a></li>{% endif %}
+    {% if club.instagram_url %}<li><a href="{{ club.instagram_url }}" rel="noopener">Instagram</a></li>{% endif %}
+    {% if club.facebook_url %}<li><a href="{{ club.facebook_url }}" rel="noopener">Facebook</a></li>{% endif %}
+    {% if club.swiss_volley_url %}<li><a href="{{ club.swiss_volley_url }}" rel="noopener">Swiss Volley</a></li>{% endif %}
+  </ul>
+</div></footer>{% endblock %}

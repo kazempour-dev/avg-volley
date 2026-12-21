@@ -1,6 +1,7 @@
 """Production-only switch: deploy with DJANGO_SETTINGS_MODULE=avg_project.settings_production."""
-from .settings import *  # noqa: F403
 from django.core.exceptions import ImproperlyConfigured
+
+from .settings import *  # noqa: F403
 
 # Fail closed instead of silently starting with a development secret, SQLite,
 # or the local hostnames when a production service is misconfigured.
@@ -13,6 +14,15 @@ for required in ("DJANGO_ALLOWED_HOSTS", "AVG_PUBLIC_HOSTS", "AVG_PANEL_HOSTS", 
         raise ImproperlyConfigured(f"{required} must be configured for production.")
 
 STATIC_ROOT = Path(os.environ.get("AVG_STATIC_ROOT", BASE_DIR / "staticfiles"))
+# Hashed file names: browsers may cache assets forever and still see updates.
+STORAGES = {
+    "default": {"BACKEND": "django.core.files.storage.FileSystemStorage"},
+    "staticfiles": {"BACKEND": "django.contrib.staticfiles.storage.ManifestStaticFilesStorage"},
+}
+# Without a mail server, contact requests stay in the panel inbox; the console
+# backend would write visitors' messages into the service log.
+if not EMAIL_HOST:
+    EMAIL_BACKEND = "django.core.mail.backends.dummy.EmailBackend"
 AUTH_PASSWORD_VALIDATORS = [
     {"NAME": "django.contrib.auth.password_validation.UserAttributeSimilarityValidator"},
     {"NAME": "django.contrib.auth.password_validation.MinimumLengthValidator"},

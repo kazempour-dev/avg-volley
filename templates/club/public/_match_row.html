@@ -1,0 +1,14 @@
+{% load i18n %}{% with result=match.result %}<a class="fixture{% if match.status == 'cancelled' or match.status == 'postponed' %} fixture--off{% endif %}" href="{{ match.get_absolute_url }}" data-reveal>
+  <time datetime="{{ match.starts_at|date:'c' }}"><b>{{ match.starts_at|date:"j" }}</b><span>{{ match.starts_at|date:"M" }}</span></time>
+  <span class="fixture__teams">
+    <span{% if result and result.home_won %} class="is-winner"{% endif %}><bdi>{{ match.home_team }}</bdi>{% if result %}<b>{{ result.home_sets }}</b>{% endif %}</span>
+    <span{% if result and not result.home_won %} class="is-winner"{% endif %}><bdi>{{ match.away_team }}</bdi>{% if result %}<b>{{ result.away_sets }}</b>{% endif %}</span>
+  </span>
+  <span class="fixture__meta">
+    {% if match.in_progress %}<span class="badge badge--live">{% translate "Being played now" %}</span>
+    {% elif match.status != "finished" and match.status != "scheduled" %}<span class="badge badge--off">{{ match.get_status_display }}</span>
+    {% elif match.avg_won is True %}<span class="badge badge--win">{% translate "Win" %}</span>
+    {% elif match.avg_won is False %}<span class="badge">{% translate "Defeat" %}</span>{% endif %}
+    <span>{{ match.starts_at|date:"l H:i" }}</span><span>{{ match.venue.name }}</span>
+  </span>
+</a>{% endwith %}

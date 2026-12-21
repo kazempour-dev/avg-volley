@@ -1,0 +1,4 @@
+{% load i18n %}{% if record %}<div class="record" data-reveal>
+  <p>{% translate "Wins" %} <b data-count>{{ record.wins }}</b></p><p>{% translate "Defeats" %} <b data-count>{{ record.losses }}</b></p>
+  <div><h3>{% translate "Latest form" %}</h3><ol class="form-strip">{% for match in record.form %}<li class="{% if match.avg_won %}is-win{% endif %}"><a href="{{ match.get_absolute_url }}" title="{{ match }}">{% if match.avg_won %}{% translate "Win" %}{% else %}{% translate "Defeat" %}{% endif %}</a></li>{% endfor %}</ol></div>
+</div>{% endif %}

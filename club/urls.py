@@ -1,17 +1,46 @@
 from django.urls import path
-from . import views
 
-urlpatterns = [
-    path("", views.home, name="home"), path("matches/", views.match_list, name="match-list"),
-    path("matches/<slug:slug>/", views.match_detail, name="match-detail"),
-    path("matches/<slug:slug>/calendar/", views.calendar, name="calendar"),
-    path("matches/<slug:slug>/poster/<str:kind>/", views.poster, name="poster"),
-    path("media/assets/<int:pk>/", views.media_asset_file, name="media-asset-file"),
-    path("contact/", views.contact, name="contact"), path("sitemap.xml", views.sitemap, name="sitemap"),
-    path("players/", views.public_roster, name="public-roster"),
-    path("dashboard/login/", views.dashboard_login, name="dashboard-login"), path("dashboard/logout/", views.dashboard_logout, name="dashboard-logout"), path("dashboard/two-factor/", views.dashboard_two_factor, name="dashboard-two-factor"), path("dashboard/two-factor/recovery-codes/", views.dashboard_recovery_codes, name="dashboard-recovery-codes"), path("dashboard/recover/", views.dashboard_recover, name="dashboard-recover"), path("dashboard/", views.dashboard, name="dashboard"),
-    path("dashboard/matches/new/", views.dashboard_create_match, name="dashboard-create-match"), path("dashboard/matches/<uuid:pk>/score/", views.dashboard_score, name="dashboard-score"), path("dashboard/matches/<uuid:pk>/preview/<int:revision>/", views.dashboard_preview, name="dashboard-preview"),
-    path("dashboard/club/edit/", views.dashboard_club_edit, name="dashboard-club-edit"),
-    path("dashboard/stories/", views.dashboard_content, {"kind": "stories"}, name="dashboard-stories"), path("dashboard/media/", views.dashboard_content, {"kind": "media"}, name="dashboard-media"), path("dashboard/sponsors/", views.dashboard_content, {"kind": "sponsors"}, name="dashboard-sponsors"),
-    path("dashboard/roster/", views.dashboard_roster, name="dashboard-roster"), path("dashboard/seasons/new/", views.dashboard_season_new, name="dashboard-season-new"), path("dashboard/players/new/", views.dashboard_player_new, name="dashboard-player-new"), path("dashboard/players/<int:pk>/edit/", views.dashboard_player_edit, name="dashboard-player-edit"), path("dashboard/team/edit/", views.dashboard_team_edit, name="dashboard-team-edit"), path("dashboard/venue/edit/", views.dashboard_venue_edit, name="dashboard-venue-edit"), path("dashboard/help/", views.dashboard_help, name="dashboard-help"), path("dashboard/memberships/new/", views.dashboard_membership_new, name="dashboard-membership-new"),
+from .views import account, feeds, panel, public
+
+public_patterns = [
+    path("", public.home, name="home"),
+    path("matches/", public.match_list, name="match-list"),
+    path("matches/<slug:slug>/", public.match_detail, name="match-detail"),
+    path("matches/<slug:slug>/calendar/", feeds.match_calendar, name="calendar"),
+    path("matches/<slug:slug>/poster/<str:kind>/", feeds.poster, name="poster"),
+    path("players/", public.players, name="public-roster"),
+    path("training/", public.trainings, name="trainings"),
+    path("news/", public.story_list, name="story-list"),
+    path("news/<int:pk>/", public.story_detail, name="story-detail"),
+    path("club/", public.club, name="club"),
+    path("contact/", public.contact, name="contact"),
+    path("media/assets/<int:pk>/", feeds.media_asset_file, name="media-asset-file"),
+    path("calendar.ics", feeds.season_calendar, name="season-calendar"),
+    path("sitemap.xml", feeds.sitemap, name="sitemap"),
+    path("robots.txt", feeds.robots, name="robots"),
 ]
+
+panel_patterns = [
+    path("dashboard/login/", account.sign_in, name="dashboard-login"),
+    path("dashboard/logout/", account.sign_out, name="dashboard-logout"),
+    path("dashboard/two-factor/", account.two_factor, name="dashboard-two-factor"),
+    path("dashboard/two-factor/recovery-codes/", account.recovery_codes, name="dashboard-recovery-codes"),
+    path("dashboard/recover/", account.recover, name="dashboard-recover"),
+    path("dashboard/", panel.overview, name="dashboard"),
+    path("dashboard/help/", panel.guide, name="dashboard-help"),
+    path("dashboard/matches/", panel.matches, name="dashboard-matches"),
+    path("dashboard/matches/new/", panel.match_create, name="dashboard-create-match"),
+    path("dashboard/matches/<uuid:pk>/edit/", panel.match_edit, name="dashboard-match-edit"),
+    path("dashboard/matches/<uuid:pk>/score/", panel.match_score, name="dashboard-score"),
+    path("dashboard/matches/<uuid:pk>/preview/<int:revision>/", panel.match_preview, name="dashboard-preview"),
+    path("dashboard/club/edit/", panel.club_edit, name="dashboard-club-edit"),
+    path("dashboard/inbox/", panel.inbox, name="dashboard-inbox"),
+    path("dashboard/inbox/<int:pk>/toggle/", panel.inbox_toggle, name="dashboard-inbox-toggle"),
+    # Generic pages last: "matches", "club" and "inbox" have their own views.
+    path("dashboard/<slug:kind>/", panel.resource_list, name="dashboard-resource"),
+    path("dashboard/<slug:kind>/new/", panel.resource_edit, name="dashboard-resource-new"),
+    path("dashboard/<slug:kind>/<int:pk>/edit/", panel.resource_edit, name="dashboard-resource-edit"),
+    path("dashboard/<slug:kind>/<int:pk>/delete/", panel.resource_delete, name="dashboard-resource-delete"),
+]
+
+urlpatterns = public_patterns + panel_patterns

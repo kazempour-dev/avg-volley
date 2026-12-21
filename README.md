@@ -1,28 +1,27 @@
-# AVG Volley — local development
+# AVG Volley
 
-Run the project with its isolated interpreter:
+Website and management panel of Afghan Volleyball Genève, in French, English,
+German and Persian. [راهنمای فارسی](README_FA.md)
 
-```powershell
-.\.venv\Scripts\python.exe manage.py compile_locales
-.\.venv\Scripts\python.exe manage.py runserver 127.0.0.1:8012 --noreload
+```sh
+make setup      # virtual environment, packages, database
+make demo       # optional: fictional sample data and panel roles
+venv/bin/python manage.py create_local_manager --username me --role "Club manager"
+make run
 ```
 
-Two independently tested local hostnames use the same codebase and database:
+- Site: <http://public.localhost:8012/>
+- Panel: <http://panel.localhost:8012/>
 
-- Public fan site: `http://public.localhost:8012/`
-- Private manager panel: `http://panel.localhost:8012/dashboard/login/`
+| Command | Purpose |
+|---|---|
+| `make -j6 test` | Unit and regression tests |
+| `make e2e` | Real browser, temporary database |
+| `make lint` | Ruff and missing migrations |
 
-`*.localhost` resolves to the local machine in current browsers; no Windows
-hosts-file or external DNS change is needed. The server-side host middleware
-returns 404 for `/dashboard/` and `/admin/` on the public hostname, and for
-fan-site pages on the panel hostname. Manager session cookies are host-only;
-no parent cookie domain is configured.
+Windows without `make`: create a virtual environment, install
+`requirements-dev.txt`, then use the commands listed in the `Makefile`.
 
-## Future production hand-off (do not apply locally)
-
-Point `avgvolley.ch` at the public deployment and `panel.avgvolley.ch` at the
-panel deployment. Set `AVG_PUBLIC_HOSTS=avgvolley.ch` and
-`AVG_PANEL_HOSTS=panel.avgvolley.ch`, restrict `DJANGO_ALLOWED_HOSTS`, set
-HTTPS-only secure session/CSRF cookies, add both HTTPS origins to
-`DJANGO_CSRF_TRUSTED_ORIGINS`, and provision separate TLS certificates before
-enabling `DJANGO_SECURE_SSL_REDIRECT=True`. Do not set a shared cookie domain.
+Read [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) before changing code.
+Configuration is described in [.env.example](.env.example), server files and
+recovery in [deployment/](deployment/ROLLBACK_FA.md).

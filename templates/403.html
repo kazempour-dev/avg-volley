@@ -1,0 +1,2 @@
+{% extends "club/panel/base.html" %}{% load i18n %}{% block title %}403{% endblock %}
+{% block content %}<div class="wrap page"><h1>{% translate "Your role does not include this page" %}</h1><p class="lead">{% translate "Ask the club manager if you need access." %}</p><p class="actions"><a class="button" href="{% url 'dashboard' %}">{% translate "Overview" %}</a></p></div>{% endblock %}

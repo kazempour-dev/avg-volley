@@ -1,1 +1,40 @@
-{% load i18n %}<!doctype html><html lang="{{ LANGUAGE_CODE }}" dir="{% if LANGUAGE_CODE == 'fa' %}rtl{% else %}ltr{% endif %}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Afghan Volleyball Genève"><link rel="stylesheet" href="/static/club/site.css?v=4"><title>{% block title %}AVG{% endblock %}</title></head><body><a class="skip" href="#main">{% trans "Aller au contenu" %}</a><header><a class="brand" href="{% url 'home' %}"><b>AVG</b><span>Afghan Volleyball Genève</span></a><nav aria-label="Navigation principale"><a href="{% url 'match-list' %}">{% trans "Matches" %}</a><a href="{% url 'contact' %}">{% trans "Contact" %}</a><a href="/admin/">{% trans "Administration" %}</a></nav><form action="/i18n/setlang/" method="post" class="language">{% csrf_token %}<input type="hidden" name="next" value="{{ request.path }}"><label for="language">{% trans "Langue" %}</label><select id="language" name="language" onchange="this.form.submit()">{% get_current_language as CURRENT %}{% get_available_languages as langs %}{% for code,name in langs %}<option value="{{ code }}" {% if code == CURRENT %}selected{% endif %}>{{ name }}</option>{% endfor %}</select></form></header><main id="main">{% if messages %}{% for message in messages %}<p class="message">{{ message }}</p>{% endfor %}{% endif %}{% block content %}{% endblock %}</main><footer>AVG · Genève · {% if club.contact_email %}<a href="mailto:{{ club.contact_email }}">{{ club.contact_email }}</a>{% endif %}</footer></body></html>
+{% load i18n static %}{% get_current_language as LANG %}{% get_current_language_bidi as BIDI %}<!doctype html>
+<html lang="{{ LANG }}" dir="{% if BIDI %}rtl{% else %}ltr{% endif %}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}{{ club.name }}{% endblock %} · {{ club.short_name }}</title>
+  {% block head %}{% endblock %}
+  <link rel="icon" type="image/png" sizes="32x32" href="{% static 'club/img/favicon-32.png' %}">
+  <link rel="stylesheet" href="{% static 'club/css/base.css' %}">
+  <link rel="stylesheet" href="{% static 'club/css/components.css' %}">
+  {% block styles %}{% endblock %}
+  <script defer src="{% static 'club/js/common.js' %}"></script>
+  {% block scripts %}{% endblock %}
+</head>
+<body class="{% block body_class %}{% endblock %}">
+<a class="skip" href="#main">{% translate "Skip to content" %}</a>
+<header class="site-header" data-nav>
+  <div class="wrap site-header__row">
+    <a class="brand" href="{% block brand_url %}{% url 'home' %}{% endblock %}">
+      <img src="{% if club.logo %}{{ club.logo.url }}{% else %}{% static 'club/img/avg-logo.jpeg' %}{% endif %}" alt="" width="48" height="48">
+      <span><b>{{ club.short_name }}</b><small>{% block brand_line %}{{ club.name }}{% endblock %}</small></span>
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" hidden>{% translate "Menu" %}</button>
+    <nav id="site-nav" class="site-nav" aria-label="{% translate 'Main navigation' %}">{% block navigation %}{% endblock %}</nav>
+    <form action="{% url 'set_language' %}" method="post" class="language">{% csrf_token %}
+      <input type="hidden" name="next" value="{{ request.get_full_path }}">
+      <select name="language" aria-label="{% translate 'Language' %}" data-autosubmit>
+        {% get_available_languages as LANGUAGES %}{% for code, name in LANGUAGES %}<option value="{{ code }}" lang="{{ code }}"{% if code == LANG %} selected{% endif %}>{{ name }}</option>{% endfor %}
+      </select>
+      <noscript><button class="button button--small">OK</button></noscript>
+    </form>
+  </div>
+</header>
+<main id="main">
+  {% if messages %}<div class="wrap messages" role="status">{% for message in messages %}<p class="message message--{{ message.level_tag }}">{{ message }}</p>{% endfor %}</div>{% endif %}
+  {% block content %}{% endblock %}
+</main>
+{% block footer %}{% endblock %}
+</body>
+</html>

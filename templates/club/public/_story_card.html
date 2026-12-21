@@ -1,0 +1,3 @@
+<article class="story" data-reveal>{% if story.cover %}<img src="{{ story.cover.url }}" alt="" loading="lazy" width="640" height="360">{% endif %}
+  <p class="story__date"><time datetime="{{ story.published_at|date:'c' }}">{{ story.published_at|date:"j F Y" }}</time></p>
+  <h3 dir="auto"><a href="{{ story.get_absolute_url }}">{{ story.title }}</a></h3><p dir="auto">{{ story.body|truncatewords:28 }}</p></article>

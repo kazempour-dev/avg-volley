@@ -1,1 +1,6 @@
-<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>{{ public_origin }}{% url 'home' %}</loc></url>{% for match in matches %}<url><loc>{{ public_origin }}{{ match.get_absolute_url }}</loc></url>{% for code,label in languages %}{% if code != 'fr' %}<url><loc>{{ public_origin }}/{{ code }}{{ match.get_absolute_url }}</loc></url>{% endif %}{% endfor %}{% endfor %}</urlset>
+<?xml version="1.0" encoding="UTF-8"?>
+{% load i18n %}<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+{% for code in languages %}{% language code %}{% for page in pages %}<url><loc>{{ origin }}{% url page %}</loc></url>
+{% endfor %}{% for match in matches %}<url><loc>{{ origin }}{{ match.get_absolute_url }}</loc><lastmod>{{ match.updated_at|date:"c" }}</lastmod></url>
+{% endfor %}{% for story in stories %}<url><loc>{{ origin }}{{ story.get_absolute_url }}</loc><lastmod>{{ story.updated_at|date:"c" }}</lastmod></url>
+{% endfor %}{% endlanguage %}{% endfor %}</urlset>

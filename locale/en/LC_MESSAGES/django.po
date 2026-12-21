@@ -1,47 +1,839 @@
+#
 msgid ""
 msgstr ""
 "Language: en\n"
+"MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+msgid "About the club"
+msgstr "About the club"
+
+msgid "About the player"
+msgstr "About the player"
+
+msgid "A completed volleyball match has three to five sets."
+msgstr "A completed volleyball match has three to five sets."
+
+msgid "Add a player"
+msgstr "Add a player"
+
+msgid "Add file"
+msgstr "Add file"
+
+msgid "Add partner"
+msgstr "Add partner"
+
+msgid "Add player"
+msgstr "Add player"
+
+msgid "Address"
+msgstr "Address"
+
+msgid "Addresses and map links. Changes are public immediately."
+msgstr "Addresses and map links. Changes are public immediately."
+
+msgid "Add season"
+msgstr "Add season"
+
+msgid "Add session"
+msgstr "Add session"
+
+msgid "Add story"
+msgstr "Add story"
+
+msgid "Add team"
+msgstr "Add team"
+
+msgid ""
+"Add the opponent under Teams and the hall under Venues if they are new."
+msgstr ""
+"Add the opponent under Teams and the hall under Venues if they are new."
+
+msgid "Add to calendar"
+msgstr "Add to calendar"
+
+msgid "Add to roster"
+msgstr "Add to roster"
+
+msgid "Add venue"
+msgstr "Add venue"
+
+msgid "against"
+msgstr "against"
+
+msgid "All matches"
+msgstr "All matches"
+
+msgid "All news"
+msgstr "All news"
+
+msgid "Announce a match"
+msgstr "Announce a match"
+
+msgid "Ask the club manager if you need access."
+msgstr "Ask the club manager if you need access."
+
+msgid "A volleyball flying over the net"
+msgstr "A volleyball flying over the net"
+
+msgid "Away"
+msgstr "Away"
+
+msgid "Away team"
+msgstr "Away team"
+
+msgid "Back"
+msgstr "Back"
+
+msgid "Back to the start page"
+msgstr "Back to the start page"
+
+msgid "Beginners"
+msgstr "Beginners"
+
+msgid "Being played now"
+msgstr "Being played now"
+
+msgid "Cancel"
+msgstr "Cancel"
+
+msgid "Cancelled"
+msgstr "Cancelled"
+
+msgid "Choose a file smaller than 10 MB."
+msgstr "Choose a file smaller than 10 MB."
+
+msgid "Choose a JPG, PNG or WebP image."
+msgstr "Choose a JPG, PNG or WebP image."
+
+msgid "Choose an image smaller than 5 MB."
+msgstr "Choose an image smaller than 5 MB."
+
+msgid "Choose Publish result. Until then only managers see it."
+msgstr "Choose Publish result. Until then only managers see it."
+
+msgid "Choose two different teams."
+msgstr "Choose two different teams."
+
+msgid "Club"
+msgstr "Club"
+
+msgid "Club gallery"
+msgstr "Club gallery"
+
+msgid "Club name"
+msgstr "Club name"
+
+msgid "Club profile"
+msgstr "Club profile"
+
+msgid "Code accepted. Now connect your new authenticator app."
+msgstr "Code accepted. Now connect your new authenticator app."
+
+msgid "Come and play with us"
+msgstr "Come and play with us"
+
+msgid "Contact"
+msgstr "Contact"
+
+msgid "Contact email"
+msgstr "Contact email"
+
+msgid "Continue"
+msgstr "Continue"
+
+msgid "Correct result"
+msgstr "Correct result"
+
+msgid "Cover image"
+msgstr "Cover image"
+
+msgid ""
+"Create it under Seasons and tick Current season. Earlier rosters and numbers"
+" are kept."
+msgstr ""
+"Create it under Seasons and tick Current season. Earlier rosters and numbers"
+" are kept."
+
+msgid "Create the player with a photo under Players."
+msgstr "Create the player with a photo under Players."
+
+msgid "Current season"
+msgstr "Current season"
+
+msgid "Date and time"
+msgstr "Date and time"
+
+msgid "Day"
+msgstr "Day"
+
+msgid "days"
+msgstr "days"
+
+msgid "Defeat"
+msgstr "Defeat"
+
+msgid "Defeats"
+msgstr "Defeats"
+
+msgid "Delete"
+msgstr "Delete"
+
+msgid "Deleted."
+msgstr "Deleted."
+
+msgid "Delete this for good?"
+msgstr "Delete this for good?"
+
+msgid "Description of the picture"
+msgstr "Description of the picture"
+
+msgid "Directions"
+msgstr "Directions"
+
+msgid "Edit"
+msgstr "Edit"
+
+msgid "Edit match"
+msgstr "Edit match"
+
+msgid "Email"
+msgstr "Email"
+
+msgid "Ends at"
+msgstr "Ends at"
+
+msgid "Enter both scores of this set."
+msgstr "Enter both scores of this set."
+
+msgid "Enter result"
+msgstr "Enter result"
+
+msgid "Enter the points of each set and check the preview."
+msgstr "Enter the points of each set and check the preview."
+
+msgid ""
+"Enter three to five sets. Nothing is public until you publish it on the next"
+" page."
+msgstr ""
+"Enter three to five sets. Nothing is public until you publish it on the next"
+" page."
+
+msgid "Everything is up to date."
+msgstr "Everything is up to date."
+
+msgid "File"
+msgstr "File"
+
+msgid "Fill in the previous set first."
+msgstr "Fill in the previous set first."
+
+msgid "Finished"
+msgstr "Finished"
+
+msgid "First day"
+msgstr "First day"
+
+msgid "Fixtures, results and club life in Geneva."
+msgstr "Fixtures, results and club life in Geneva."
+
+msgid "For example 2026–27."
+msgstr "For example 2026–27."
+
+msgid "For whom"
+msgstr "For whom"
+
+msgid "Free trial session"
+msgstr "Free trial session"
+
+msgid ""
+"Free trial session, volunteering or partnership: we read every message."
+msgstr ""
+"Free trial session, volunteering or partnership: we read every message."
+
+msgid "Full timetable"
+msgstr "Full timetable"
+
+msgid "Give the player a number and position for the season under Roster."
+msgstr "Give the player a number and position for the season under Roster."
+
+msgid "Guide"
+msgstr "Guide"
+
+msgid "Hidden"
+msgstr "Hidden"
+
+msgid "Home"
+msgstr "Home"
+
+msgid "Home team"
+msgstr "Home team"
+
+msgid "hours"
+msgstr "hours"
+
+msgid "I cannot scan it"
+msgstr "I cannot scan it"
+
+msgid "I lost my phone"
+msgstr "I lost my phone"
+
+msgid "Image up to 5 MB or MP4 up to 10 MB."
+msgstr "Image up to 5 MB or MP4 up to 10 MB."
+
+msgid "Inbox"
+msgstr "Inbox"
+
+msgid "Introduction in English"
+msgstr "Introduction in English"
+
+msgid "Introduction in French"
+msgstr "Introduction in French"
+
+msgid "Introduction in German"
+msgstr "Introduction in German"
+
+msgid "Introduction in Persian"
+msgstr "Introduction in Persian"
+
+msgid "Invitation"
+msgstr "Invitation"
+
+msgid "I saved them"
+msgstr "I saved them"
+
+msgid "JPG, PNG or WebP, up to 5 MB."
+msgstr "JPG, PNG or WebP, up to 5 MB."
+
+msgid "Language"
+msgstr "Language"
+
+msgid "Languages"
+msgstr "Languages"
+
+msgid "Last day"
+msgstr "Last day"
+
+msgid "Latest form"
+msgstr "Latest form"
+
+msgid "Latest result"
+msgstr "Latest result"
+
+msgid "Leave empty for the general club gallery."
+msgstr "Leave empty for the general club gallery."
+
+msgid "Link copied"
+msgstr "Link copied"
+
+msgid "Local time in Geneva."
+msgstr "Local time in Geneva."
+
+msgid "Logo"
+msgstr "Logo"
+
+msgid "Logos and links of the club's partners."
+msgstr "Logos and links of the club's partners."
+
+msgid "Main navigation"
+msgstr "Main navigation"
+
+msgid "Manage"
+msgstr "Manage"
+
+msgid "Management"
+msgstr "Management"
+
+msgid "Map link"
+msgstr "Map link"
+
+msgid "Mark as answered"
+msgstr "Mark as answered"
+
+msgid "Match"
+msgstr "Match"
+
+msgid "Match details"
+msgstr "Match details"
+
+msgid "Matches"
+msgstr "Matches"
+
+msgid "Match report"
+msgstr "Match report"
+
+msgid "Match reports and club life."
+msgstr "Match reports and club life."
+
+msgid "Match saved."
+msgstr "Match saved."
+
+msgid "Media"
+msgstr "Media"
+
+msgid "Menu"
+msgstr "Menu"
+
+msgid "Message"
+msgstr "Message"
+
+msgid "minutes"
+msgstr "minutes"
+
+msgid "Name"
+msgstr "Name"
+
+msgid ""
+"Name, photo and short text. Then add the player to a season under Roster."
+msgstr ""
+"Name, photo and short text. Then add the player to a season under Roster."
+
+msgid "New match"
+msgstr "New match"
+
+msgid "News"
+msgstr "News"
+
+msgid "New season"
+msgstr "New season"
+
+msgid "Next"
+msgstr "Next"
+
+msgid "Next match"
+msgstr "Next match"
+
+msgid "Next training"
+msgstr "Next training"
+
+msgid "No match is planned at the moment."
+msgstr "No match is planned at the moment."
+
+msgid "No match yet."
+msgstr "No match yet."
+
+msgid "No messages yet."
+msgstr "No messages yet."
+
+msgid "No result yet."
+msgstr "No result yet."
+
+msgid "Note"
+msgstr "Note"
+
+msgid "Nothing here yet."
+msgstr "Nothing here yet."
+
+msgid "Not visible on the site yet"
+msgstr "Not visible on the site yet"
+
+msgid "One team must win three sets (3–0, 3–1 or 3–2)."
+msgstr "One team must win three sets (3–0, 3–1 or 3–2)."
+
+msgid "Only managers can see this draft."
+msgstr "Only managers can see this draft."
+
+msgid "Open Matches and choose Enter result."
+msgstr "Open Matches and choose Enter result."
+
+msgid ""
+"Open Matches, choose Edit and change the status. Subscribed calendars update"
+" by themselves."
+msgstr ""
+"Open Matches, choose Edit and change the status. Subscribed calendars update"
+" by themselves."
+
+msgid "Open Matches, choose New match and fill in the form."
+msgstr "Open Matches, choose New match and fill in the form."
+
+msgid "Open to everyone"
+msgstr "Open to everyone"
+
+msgid "Optional: keep this file private until that result is published."
+msgstr "Optional: keep this file private until that result is published."
+
+msgid "Our team"
+msgstr "Our team"
+
+msgid "Our team and our opponents."
+msgstr "Our team and our opponents."
+
+msgid "Overview"
+msgstr "Overview"
+
+msgid "Pages"
+msgstr "Pages"
+
+msgid "Partners"
+msgstr "Partners"
+
+msgid "Partnership"
+msgstr "Partnership"
+
+msgid "Password"
+msgstr "Password"
+
+msgid "Paste the complete https:// link from your map app."
+msgstr "Paste the complete https:// link from your map app."
+
+msgid "Photo"
+msgstr "Photo"
+
+msgid "Photos and videos"
+msgstr "Photos and videos"
+
+msgid "Photos and videos for a match or for the club gallery."
+msgstr "Photos and videos for a match or for the club gallery."
+
+msgid "Player"
+msgstr "Player"
+
+msgid "Players"
+msgstr "Players"
+
+msgid "Position"
+msgstr "Position"
+
+msgid "Posters"
+msgstr "Posters"
+
+msgid "Postponed"
+msgstr "Postponed"
+
+msgid "Postpone or cancel a match"
+msgstr "Postpone or cancel a match"
+
+msgid "Preview"
+msgstr "Preview"
+
+msgid "Previous"
+msgstr "Previous"
+
+msgid "Protect your account"
+msgstr "Protect your account"
+
+msgid "Publish a result"
+msgstr "Publish a result"
+
+msgid "Publish result"
+msgstr "Publish result"
+
+msgid "QR code for the authenticator app"
+msgstr "QR code for the authenticator app"
+
+msgid "Read aloud to visitors who cannot see the picture."
+msgstr "Read aloud to visitors who cannot see the picture."
+
+msgid "Ready to share as an Instagram or WhatsApp story."
+msgstr "Ready to share as an Instagram or WhatsApp story."
+
+msgid "Recent changes"
+msgstr "Recent changes"
+
+msgid "Recover access"
+msgstr "Recover access"
+
+msgid "Recovery code"
+msgstr "Recovery code"
+
+msgid "Recovery codes"
+msgstr "Recovery codes"
+
+msgid "Reopen"
+msgstr "Reopen"
+
+msgid "Result"
+msgstr "Result"
+
+msgid "Results"
+msgstr "Results"
+
+msgid "Result version"
+msgstr "Result version"
+
+msgid "Roster"
+msgstr "Roster"
+
+msgid "Save"
+msgstr "Save"
+
+msgid "Saved."
+msgstr "Saved."
+
+msgid "Save draft and preview"
+msgstr "Save draft and preview"
+
+msgid "Save your recovery codes"
+msgstr "Save your recovery codes"
+
+msgid ""
+"Scan this picture with an authenticator app, then enter the six-digit code "
+"it shows."
+msgstr ""
+"Scan this picture with an authenticator app, then enter the six-digit code "
+"it shows."
+
+msgid "Scheduled"
+msgstr "Scheduled"
+
+msgid "Season"
+msgstr "Season"
+
+msgid "Seasons"
+msgstr "Seasons"
+
+msgid "seconds"
+msgstr "seconds"
+
+msgid "Send"
+msgstr "Send"
+
+msgid "Serve again"
+msgstr "Serve again"
+
+msgid "Set"
+msgstr "Set"
+
+#, python-format
+msgid ""
+"Set %(number)s must end at %(target)s points, or later with exactly a two-"
+"point lead."
+msgstr ""
+"Set %(number)s must end at %(target)s points, or later with exactly a two-"
+"point lead."
+
+msgid "Sets"
+msgstr "Sets"
+
+msgid "Set scores"
+msgstr "Set scores"
+
+msgid "Share"
+msgstr "Share"
+
+msgid "Shirt number"
+msgstr "Shirt number"
+
+msgid "Shirt number and position of each player, per season."
+msgstr "Shirt number and position of each player, per season."
+
+msgid "Short name"
+msgstr "Short name"
+
+msgid "Shown on the back of the player card. Optional."
+msgstr "Shown on the back of the player card. Optional."
+
+msgid "Shown on the match page. Optional."
+msgstr "Shown on the match page. Optional."
+
+msgid "Shown on the site. New contact requests are sent here."
+msgstr "Shown on the site. New contact requests are sent here."
+
+msgid "Sign in"
+msgstr "Sign in"
+
+msgid "Sign out"
+msgstr "Sign out"
+
+msgid "Six-digit code"
+msgstr "Six-digit code"
 
 msgid "Skip to content"
 msgstr "Skip to content"
-msgid "Main navigation"
-msgstr "Main navigation"
-msgid "Matches"
-msgstr "Matches"
-msgid "Players"
-msgstr "Players"
-msgid "Contact"
-msgstr "Contact"
-msgid "Language"
-msgstr "Language"
-msgid "Next match"
-msgstr "Next match"
-msgid "No upcoming match"
-msgstr "No upcoming match"
-msgid "Directions"
-msgstr "Directions"
-msgid "Latest result"
-msgstr "Latest result"
-msgid "Match details"
-msgstr "Match details"
-msgid "Set scores"
-msgstr "Set scores"
-msgid "Club"
-msgstr "Club"
-msgid "Fixtures, results and club life in Geneva."
-msgstr "Fixtures, results and club life in Geneva."
-msgid "Add to calendar"
-msgstr "Add to calendar"
-msgid "Set"
-msgstr "Set"
-msgid "Home"
-msgstr "Home"
-msgid "Away"
-msgstr "Away"
-msgid "Posters"
-msgstr "Posters"
-msgid "Invitation"
-msgstr "Invitation"
-msgid "Result"
-msgstr "Result"
+
+msgid "Starts at"
+msgstr "Starts at"
+
+msgid "Status"
+msgstr "Status"
+
+msgid "Subscribe in my calendar"
+msgstr "Subscribe in my calendar"
+
+msgid "Swiss Volley page"
+msgstr "Swiss Volley page"
+
+msgid "Team"
+msgstr "Team"
+
+msgid "Teams"
+msgstr "Teams"
+
+msgid "Team squad"
+msgstr "Team squad"
+
+msgid "Text"
+msgstr "Text"
+
+msgid "Thank you! We received your message and will reply by email."
+msgstr "Thank you! We received your message and will reply by email."
+
+msgid "That ball is out"
+msgstr "That ball is out"
+
+msgid "The current season decides which roster and statistics are shown."
+msgstr "The current season decides which roster and statistics are shown."
+
+msgid "The first stories are on their way."
+msgstr "The first stories are on their way."
+
+msgid ""
+"The language menu changes the interface only. News, names and notes appear "
+"exactly as you write them."
+msgstr ""
+"The language menu changes the interface only. News, names and notes appear "
+"exactly as you write them."
+
+msgid "The match ends as soon as one team has won three sets."
+msgstr "The match ends as soon as one team has won three sets."
+
+msgid ""
+"The public roster shows the current season. Only one season can be current."
+msgstr ""
+"The public roster shows the current season. Only one season can be current."
+
+msgid "The result is now public."
+msgstr "The result is now public."
+
+msgid "The roster will be published soon."
+msgstr "The roster will be published soon."
+
+msgid "The season must end after it starts."
+msgstr "The season must end after it starts."
+
+msgid "These details were not accepted."
+msgstr "These details were not accepted."
+
+msgid "The session must end after it starts."
+msgstr "The session must end after it starts."
+
+msgid ""
+"The timetable will be published soon. Write to us and we will tell you when "
+"we train."
+msgstr ""
+"The timetable will be published soon. Write to us and we will tell you when "
+"we train."
+
+msgid ""
+"They are shown only once. Each code works one time if you lose your phone."
+msgstr ""
+"They are shown only once. Each code works one time if you lose your phone."
+
+msgid "This code is not valid. Wait for the next one and try again."
+msgstr "This code is not valid. Wait for the next one and try again."
+
+msgid "This file is not a valid MP4 video."
+msgstr "This file is not a valid MP4 video."
+
+msgid "This is our own team"
+msgstr "This is our own team"
+
+msgid ""
+"This is still used by a match or a training session, so it cannot be "
+"deleted."
+msgstr ""
+"This is still used by a match or a training session, so it cannot be "
+"deleted."
+
+msgid ""
+"This match was changed by another manager. Reload the page and try again."
+msgstr ""
+"This match was changed by another manager. Reload the page and try again."
+
+msgid "This page does not exist or has moved."
+msgstr "This page does not exist or has moved."
+
+msgid "This result is public."
+msgstr "This result is public."
+
+msgid "Title"
+msgstr "Title"
+
+msgid "To do"
+msgstr "To do"
+
+msgid ""
+"Too many requests. Please try again in an hour or write to us by email."
+msgstr ""
+"Too many requests. Please try again in an hour or write to us by email."
+
+msgid "Training"
+msgstr "Training"
+
+msgid "Try a free session"
+msgstr "Try a free session"
+
+msgid ""
+"Try one session for free. Tell us when you would like to come and we will "
+"reply by email."
+msgstr ""
+"Try one session for free. Tell us when you would like to come and we will "
+"reply by email."
+
+msgid "Unanswered messages"
+msgstr "Unanswered messages"
+
+msgid "Upcoming"
+msgstr "Upcoming"
+
+msgid ""
+"Use one of the recovery codes you saved. Afterwards you connect a new "
+"authenticator app."
+msgstr ""
+"Use one of the recovery codes you saved. Afterwards you connect a new "
+"authenticator app."
+
+msgid "Username"
+msgstr "Username"
+
+msgid "Venue"
+msgstr "Venue"
+
+msgid "Venues"
+msgstr "Venues"
+
+msgid "Verification code"
+msgstr "Verification code"
+
+msgid "View on site"
+msgstr "View on site"
+
+msgid "Visible on the public site"
+msgstr "Visible on the public site"
+
+msgid "Volunteering"
+msgstr "Volunteering"
+
+msgid "Website"
+msgstr "Website"
+
+msgid "Weekly sessions on the public timetable."
+msgstr "Weekly sessions on the public timetable."
+
+msgid "We use your details only to answer you."
+msgstr "We use your details only to answer you."
+
+msgid "What is it about?"
+msgstr "What is it about?"
+
+msgid "Whole team"
+msgstr "Whole team"
+
+msgid "Win"
+msgstr "Win"
+
+msgid "Wins"
+msgstr "Wins"
+
+msgid "With “Visible on the public site” ticked, it appears immediately."
+msgstr "With “Visible on the public site” ticked, it appears immediately."
+
+msgid "Write to us"
+msgstr "Write to us"
+
+msgid "Wrong username or password."
+msgstr "Wrong username or password."
+
+msgid "Your role does not include this page"
+msgstr "Your role does not include this page"

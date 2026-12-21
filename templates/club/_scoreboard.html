@@ -1,0 +1,12 @@
+{% load i18n %}{% comment %}
+One row per team: each number sits beside its own team, so the score reads the
+same in left-to-right and right-to-left languages. Never print "3–0" inline.
+Needs: match, result.
+{% endcomment %}<table class="scoreboard" data-score>
+  <caption class="visually-hidden">{% translate "Set scores" %}</caption>
+  <thead><tr><th scope="col">{% translate "Team" %}</th>{% for set in result.sets %}<th scope="col"><span class="visually-hidden">{% translate "Set" %} </span>{{ forloop.counter }}</th>{% endfor %}<th scope="col">{% translate "Sets" %}</th></tr></thead>
+  <tbody>
+    <tr{% if result.home_won %} class="is-winner"{% endif %}><th scope="row"><bdi>{{ match.home_team }}</bdi></th>{% for set in result.sets %}<td{% if set.0 > set.1 %} class="is-won"{% endif %}>{{ set.0 }}</td>{% endfor %}<td class="scoreboard__total" data-count>{{ result.home_sets }}</td></tr>
+    <tr{% if not result.home_won %} class="is-winner"{% endif %}><th scope="row"><bdi>{{ match.away_team }}</bdi></th>{% for set in result.sets %}<td{% if set.1 > set.0 %} class="is-won"{% endif %}>{{ set.1 }}</td>{% endfor %}<td class="scoreboard__total" data-count>{{ result.away_sets }}</td></tr>
+  </tbody>
+</table>

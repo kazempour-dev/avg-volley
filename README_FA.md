@@ -1,31 +1,32 @@
-# AVG — Afghan Volleyball Genève
+# AVG Volley
 
-این مخزن یک نمونهٔ اجرایی Django برای باشگاه والیبال است. داده‌ها ساختگی‌اند و به هیچ باشگاه، نتیجه یا حامی واقعی نسبت داده نمی‌شوند.
+سایت و پنل مدیریت «افغان والیبال ژنو» به چهار زبان فرانسوی، انگلیسی، آلمانی و فارسی.
 
-## راه‌اندازی محلی در ویندوز
+## شروع
 
-1. یک محیط Python 3.15+ بسازید و `pip install -r requirements.txt` را اجرا کنید.
-2. متغیرهای `.env.example` را در محیط خود وارد کنید؛ کلید محرمانه را هرگز در مخزن قرار ندهید.
-3. `python manage.py migrate` و سپس `python manage.py seed_avg` را اجرا کنید.
-4. برای ساخت مدیر: `python manage.py createsuperuser` (رمز پیش‌فرض وجود ندارد).
-5. `python manage.py runserver` را اجرا کنید و `http://127.0.0.1:8000/` را باز کنید.
+```sh
+make setup      # محیط مجازی، بسته‌ها و دیتابیس
+make demo       # اختیاری: دادهٔ نمونهٔ ساختگی و نقش‌های پنل
+venv/bin/python manage.py create_local_manager --username me --role "Club manager"
+make run
+```
 
-دادهٔ نمونه idempotent است: اجرای دوبارهٔ `seed_avg` رکورد تکراری نمی‌سازد.
+- سایت: <http://public.localhost:8012/>
+- پنل: <http://panel.localhost:8012/>
 
-## آزمون و کار روزانه
+در اولین ورود، پنل یک کد QR نشان می‌دهد. آن را با برنامه‌ای مثل Google Authenticator اسکن کنید و کدهای بازیابی را نگه دارید.
 
-- آزمون‌ها: `python manage.py test`
-- بررسی انتشار: `python manage.py check --deploy` (در محیط توسعه دربارهٔ کلید توسعه و HTTPS هشدار می‌دهد؛ قبل از انتشار باید متغیرهای واقعی و HTTPS تنظیم شوند.)
-- پنل: `/admin/`؛ مسابقه، سالن، تیم، درخواست تماس و امتیاز ست‌ها از آنجا مدیریت می‌شوند.
-- مسابقهٔ منتشرشده در `/matches/<slug>/` یک پیوند تقویم ICS و دو خروجی قابل‌چاپ پوستر دارد.
+## نقش‌ها
 
-## نقشهٔ کوتاه توسعه
+| نقش | دسترسی |
+|---|---|
+| Club manager | همه‌چیز |
+| Sports manager | مسابقه، نتیجه، تمرین، بازیکن، تیم، سالن، پیام‌ها |
+| Media manager | خبر، رسانه، حامیان، مشخصات باشگاه |
 
-- منطق امتیاز و اعتبارسنجی نتیجه: `club/services.py` و `SetScore.clean` در `club/models.py`.
-- مدل‌ها و مجوزهای پایه: `club/models.py` و پنل Django در `club/admin.py`.
-- صفحه‌ها و ICS: `club/views.py`؛ قالب‌ها در `templates/club/`؛ رنگ‌ها و واکنش‌گرایی در `static/club/site.css`.
-- ترجمهٔ کامل، PNG واقعی 1080×1920، نقش‌های دقیق، رسانه و تاریخچهٔ انتشار هنوز باید پیش از انتشار عمومی تکمیل شوند.
+## کار روی کد
 
-## استقرار و بازیابی
-
-در تولید از PostgreSQL، `DEBUG=False`، کلید یکتا، HTTPS، کوکی امن، `ALLOWED_HOSTS` محدود، پشتیبان روزانهٔ پایگاه‌داده و نسخه‌بندی پوشهٔ media استفاده کنید. بازیابی را ابتدا در یک محیط آزمایشی با یک نسخهٔ پشتیبان آزمون کنید. SQLite فقط برای توسعهٔ محلی مناسب است.
+- `make -j6 test` تست‌ها، `make e2e` آزمون مرورگر واقعی، `make lint` بررسی کد
+- نقشهٔ پروژه و قاعده‌های مهم: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)
+- تنظیمات: [.env.example](.env.example)
+- سرور و بازیابی: [deployment/ROLLBACK_FA.md](deployment/ROLLBACK_FA.md)

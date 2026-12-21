@@ -1,0 +1,5 @@
+{% extends "club/public/base.html" %}{% load i18n %}{% block title %}{{ story.title }}{% endblock %}{% block description %}{{ story.body|truncatewords:25 }}{% endblock %}
+{% block social %}<meta property="og:title" content="{{ story.title }}">{% if story.cover %}<meta property="og:image" content="{{ seo.origin }}{{ story.cover.url }}">{% endif %}{% endblock %}
+{% block content %}<article class="wrap page prose"><p class="story__date"><time datetime="{{ story.published_at|date:'c' }}">{{ story.published_at|date:"j F Y" }}</time></p><h1 dir="auto">{{ story.title }}</h1>
+{% if story.cover %}<img src="{{ story.cover.url }}" alt="">{% endif %}<div dir="auto">{{ story.body|linebreaks }}</div>
+<p class="actions"><button class="button button--ghost" type="button" data-share data-copied="{% translate 'Link copied' %}" hidden>{% translate "Share" %}</button> <a href="{% url 'story-list' %}">{% translate "All news" %}</a></p></article>{% endblock %}

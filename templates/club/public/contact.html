@@ -1,0 +1,5 @@
+{% extends "club/public/base.html" %}{% load i18n %}{% block title %}{% translate "Contact" %}{% endblock %}
+{% block content %}<div class="wrap page"><h1>{% translate "Write to us" %}</h1><p class="lead">{% translate "Free trial session, volunteering or partnership: we read every message." %}</p>
+<form method="post" class="form">{% csrf_token %}{% include "club/_form_fields.html" with skip="website" %}
+<div class="trap" aria-hidden="true"><label for="{{ form.website.id_for_label }}">Website</label>{{ form.website }}</div>
+<p class="field__help">{% translate "We use your details only to answer you." %}</p><button class="button">{% translate "Send" %}</button></form></div>{% endblock %}

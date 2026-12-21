@@ -1,16 +1,11 @@
-"""Presentation-only labels; database status values stay stable API values."""
-from django.utils.translation import get_language
+"""Presentation-only labels; stored status values stay stable."""
+from django.utils.translation import get_language, override
 
-
-STATUS_LABELS = {
-    "fr": {"scheduled": "À venir", "postponed": "Reporté", "cancelled": "Annulé", "finished": "Terminé"},
-    "en": {"scheduled": "Scheduled", "postponed": "Postponed", "cancelled": "Cancelled", "finished": "Finished"},
-    "de": {"scheduled": "Geplant", "postponed": "Verschoben", "cancelled": "Abgesagt", "finished": "Beendet"},
-    "fa": {"scheduled": "برنامه‌ریزی‌شده", "postponed": "به‌تعویق‌افتاده", "cancelled": "لغوشده", "finished": "پایان‌یافته"},
-}
+from .models import Match
 
 
 def status_label(status, language=None):
-    """Return the UI label for an unchanged Match.status storage value."""
-    language = language or get_language() or "fr"
-    return STATUS_LABELS.get(language, STATUS_LABELS["fr"]).get(status, status)
+    if status not in Match.Status.values:
+        return status
+    with override(language or get_language()):
+        return str(Match.Status(status).label)

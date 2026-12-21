@@ -1,1 +1,0 @@
-{% extends 'club/base.html' %}{% block content %}<h1>{{ heading }}</h1><form method="post" class="form">{% csrf_token %}{{ form.non_field_errors }}{% for field in form %}<p><label for="{{ field.id_for_label }}">{{ field.label }}</label>{{ field }}{{ field.errors }}</p>{% endfor %}<button class="button">Save draft</button></form>{% endblock %}

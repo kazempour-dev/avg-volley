@@ -1,0 +1,142 @@
+"""Hosts, languages, sign-in and roles."""
+from django.conf import settings
+from django_otp.oath import TOTP
+from django_otp.plugins.otp_totp.models import TOTPDevice
+
+from ..models import MediaAsset, MfaRecoveryCode
+from ..panel import RESOURCES
+from ..services import create_revision, publish_revision
+from ..views.account import _digest
+from ..views.language import translated_path
+from .base import PANEL, PASSWORD, PUBLIC, STRAIGHT_SETS, ClubTestCase, image_upload
+
+
+class HostTests(ClubTestCase):
+    def test_each_host_exposes_only_its_surface(self):
+        for path in ("/dashboard/", "/dashboard/login/", "/admin/", "/fa/dashboard/"):
+            self.assertEqual(self.client.get(path, **PUBLIC).status_code, 404, path)
+        self.assertEqual(self.client.get("/matches/", **PANEL).status_code, 404)
+        self.assertEqual(self.client.get("/dashboard/login/", **PANEL).status_code, 200)
+        self.assertRedirects(self.client.get("/", **PANEL), "/dashboard/", fetch_redirect_response=False)
+        self.assertIsNone(settings.SESSION_COOKIE_DOMAIN)
+
+    def test_security_headers(self):
+        self.assertIn("script-src 'self'", self.client.get("/", **PUBLIC)["Content-Security-Policy"])
+        self.assertIn("noindex", self.client.get("/dashboard/login/", **PANEL)["X-Robots-Tag"])
+
+    def test_missing_page_uses_the_site_design(self):
+        response = self.client.get("/en/nothing/", **PUBLIC)
+        self.assertContains(response, "That ball is out", status_code=404)
+
+
+class LanguageTests(ClubTestCase):
+    def test_direction_and_language(self):
+        self.assertContains(self.client.get("/fa/", **PUBLIC), '<html lang="fa" dir="rtl">')
+        self.assertContains(self.client.get("/de/", **PUBLIC), "Spiele")
+
+    def test_switch_keeps_the_page(self):
+        response = self.client.post("/i18n/setlang/", {"language": "de", "next": "/fa/matches/x/?page=2"}, **PUBLIC)
+        self.assertEqual(response["Location"], "/de/matches/x/?page=2")
+
+    def test_switch_never_leaves_the_site(self):
+        for target in ("//evil.com", "/en//evil.com", "/\\evil.com", "https://evil.com/", "/en/\\/evil.com"):
+            for language in ("fr", "en"):
+                path = translated_path(target, language)
+                self.assertTrue(path.startswith("/") and not path.startswith(("//", "/\\")), (target, path))
+
+
+class SignInTests(ClubTestCase):
+    def test_password_alone_is_not_enough_on_any_host(self):
+        """Regression: MFA was skipped when the panel was opened on localhost."""
+        self.client.force_login(self.make_user("Sports manager"))
+        for host in ("panel.localhost", "localhost", "127.0.0.1"):
+            for path in ("/dashboard/", "/fa/dashboard/roster/", "/de/admin/"):
+                response = self.client.get(path, HTTP_HOST=host)
+                self.assertEqual(response.status_code, 302, (host, path))
+                self.assertIn("/dashboard/two-factor/", response.url)
+
+    def test_first_sign_in_sets_up_the_authenticator(self):
+        user = self.make_user("Sports manager")
+        self.client.post("/dashboard/login/", {"username": user.username, "password": PASSWORD}, **PANEL)
+        page = self.client.get("/dashboard/two-factor/", **PANEL)
+        self.assertContains(page, "data:image/svg+xml")
+        device = TOTPDevice.objects.get(user=user)
+        token = TOTP(device.bin_key, device.step, device.t0, device.digits, device.drift).token()
+        response = self.client.post("/dashboard/two-factor/", {"token": f"{token:06d}"}, **PANEL)
+        self.assertIn("recovery-codes", response.url)
+        self.assertEqual(len(self.client.get(response.url, **PANEL).context["codes"]), 8)
+        self.assertEqual(self.client.get("/dashboard/", **PANEL).status_code, 200)
+
+    def test_recovery_code_works_once_and_forces_a_new_device(self):
+        user = self.make_user("Sports manager")
+        TOTPDevice.objects.create(user=user, confirmed=True, name="lost phone")
+        MfaRecoveryCode.objects.create(user=user, digest=_digest("CODE"))
+        good = {"username": user.username, "password": PASSWORD, "recovery_code": "code"}
+        self.assertEqual(self.client.post("/dashboard/recover/", good | {"password": "wrong"}, **PANEL).status_code, 200)
+        response = self.client.post("/dashboard/recover/", good, **PANEL)
+        self.assertIn("two-factor", response.url)
+        self.assertFalse(TOTPDevice.objects.filter(user=user).exists())
+        self.assertEqual(self.client.get("/dashboard/", **PANEL).status_code, 302)
+        self.client.logout()
+        self.assertEqual(self.client.post("/dashboard/recover/", good, **PANEL).status_code, 200)
+
+    def test_sign_out_needs_a_post(self):
+        self.sign_in("Club manager")
+        self.assertEqual(self.client.get("/dashboard/logout/", **PANEL).status_code, 405)
+        self.client.post("/dashboard/logout/", **PANEL)
+        self.assertEqual(self.client.get("/dashboard/", **PANEL).status_code, 302)
+
+
+class RoleTests(ClubTestCase):
+    def test_every_menu_link_opens_for_every_role(self):
+        """Regression: menus offered pages that answered 403 or 404."""
+        import re
+        for role, count in (("Club manager", 14), ("Sports manager", 10), ("Media manager", 6)):
+            self.sign_in(role)
+            page = self.client.get("/dashboard/", **PANEL).content.decode()
+            menu = page[page.index('id="site-nav"'):page.index("</nav>")]
+            links = re.findall(r'href="([^"]+)"', menu)
+            self.assertEqual(len(links), count, (role, links))
+            for link in {*links, *re.findall(r'href="(/dashboard[^"]*)"', page)}:
+                self.assertEqual(self.client.get(link, **PANEL).status_code, 200, (role, link))
+            self.assertIn("/dashboard/logout/", menu)
+
+    def test_role_matrix(self):
+        sports = {"trainings", "players", "roster", "seasons", "teams", "venues"}
+        content = {"stories", "media", "sponsors"}
+        self.assertEqual(sports | content, set(RESOURCES))
+        for role, allowed in (
+            ("Club manager", sports | content), ("Sports manager", sports), ("Media manager", content),
+        ):
+            self.sign_in(role)
+            for kind in RESOURCES:
+                for suffix in ("", "new/"):
+                    status = self.client.get(f"/dashboard/{kind}/{suffix}", **PANEL).status_code
+                    self.assertEqual(status, 200 if kind in allowed else 403, (role, kind))
+
+    def test_account_without_a_role_is_refused(self):
+        user = self.make_user()
+        self.client.force_login(user)
+        self.verify_session(user)
+        self.assertEqual(self.client.get("/dashboard/", **PANEL).status_code, 403)
+
+    def test_media_manager_cannot_publish_a_result(self):
+        revision = create_revision(self.match, STRAIGHT_SETS, None, self.match.version)
+        self.sign_in("Media manager")
+        url = f"/dashboard/matches/{self.match.pk}/preview/{revision.number}/"
+        self.assertEqual(self.client.get(url, **PANEL).status_code, 200)
+        self.assertEqual(self.client.post(url, {"version": 2}, **PANEL).status_code, 403)
+
+    def test_draft_media_needs_a_verified_manager_on_the_panel(self):
+        draft = create_revision(self.match, STRAIGHT_SETS, None, self.match.version)
+        asset = MediaAsset.objects.create(title="d", alt_text="d", is_public=True, revision=draft, file=image_upload())
+        url = f"/media/assets/{asset.pk}/"
+        self.assertEqual(self.client.get(url, **PUBLIC).status_code, 404)
+        user = self.make_user("Media manager")
+        self.client.force_login(user)
+        self.assertEqual(self.client.get(url, **PANEL).status_code, 404)
+        self.verify_session(user)
+        self.assertEqual(self.client.get(url, **PANEL).status_code, 200)
+        self.client.logout()
+        publish_revision(draft, self.match.version + 1)
+        self.assertEqual(self.client.get(url, **PUBLIC).status_code, 200)

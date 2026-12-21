@@ -1,2 +1,0 @@
-{% extends 'club/base_v3.html' %}
-{% block content %}<h1>{{ ui.roster }}{% if season %} · {{ season.name }}{% endif %}</h1><div class="match-list">{% for membership in memberships %}<article><h2>#{{ membership.number }} · {{ membership.player.name }}</h2><p>{{ membership.position }} · {{ membership.team.name }}</p></article>{% empty %}<p>—</p>{% endfor %}</div>{% endblock %}

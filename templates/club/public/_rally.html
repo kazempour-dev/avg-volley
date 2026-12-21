@@ -1,0 +1,22 @@
+{% load i18n %}<div class="rally is-playing" data-rally>
+  <svg viewBox="0 0 640 420" role="img" aria-label="{% translate 'A volleyball flying over the net' %}">
+    <path class="rally__floor" d="M20 388H520L612 288H232Z"/>
+    <g class="rally__lines"><path pathLength="1" d="M20 388H520L612 288H232Z"/><path pathLength="1" d="M187 388L359 288"/><path pathLength="1" d="M353 388L485 288"/><path pathLength="1" d="M270 388L422 288"/></g>
+    <ellipse class="rally__shadow" rx="24" ry="7"/>
+    <g class="rally__net">
+      <path class="rally__post" d="M270 388V226M422 288V166"/>
+      <path class="rally__mesh" d="M270 232L422 170V218L270 294Z"/>
+      <path class="rally__cords" d="M270 247L422 182M270 263L422 194M270 278L422 206M289 224V286M308 216V278M327 209V270M346 201V262M365 193V254M384 185V245M403 178V232"/>
+      <path class="rally__tape" d="M270 232L422 170"/>
+      <path class="rally__antenna" d="M280 290V176M412 224V124"/>
+    </g>
+    <path class="rally__trail" pathLength="1" d="M110 330C150 -20 440 -30 500 318C500 220 455 40 425 60C380 90 250 190 150 350"/>
+    <g class="rally__ball"><g class="rally__spin">
+      <circle r="25" fill="#fff"/>
+      <path fill="#2F3BFF" d="M-25 0A25 25 0 0 1 -6 -24.3C-9 -14 -7 -5 0 0C-8 4 -17 4 -25 0ZM21.6 -12.5A25 25 0 0 1 20.6 14.2C12 9 5 5 0 0C8 -2 16 -6 21.6 -12.5ZM8 23.7A25 25 0 0 1 -17 18.3C-8 14 -2 8 0 0C5 8 8 15 8 23.7Z"/>
+      <path fill="none" stroke="#F4E04D" stroke-width="2.6" d="M-6 -24.3C-9 -14 -7 -5 0 0M21.6 -12.5C16 -6 8 -2 0 0M-17 18.3C-8 14 -2 8 0 0"/>
+      <circle r="25" fill="none" stroke="#F4E04D" stroke-width="2"/>
+    </g></g>
+  </svg>
+  <button class="rally__serve" type="button" data-serve hidden>{% translate "Serve again" %}</button>
+</div>

@@ -8,3 +8,8 @@ tar -C /srv/avg/shared/media -czf "$backup_dir/media.tar.gz" .
 tar -tzf "$backup_dir/media.tar.gz" > /dev/null
 (cd "$backup_dir" && sha256sum database.dump media.tar.gz > SHA256SUMS)
 echo "AVG backup created and archive structure verified: $backup_dir"
+
+# Keep the 14 newest backups made by this script; other files are untouched.
+ls -1dt /var/backups/avg/backup-????????/ | tail -n +15 | while IFS= read -r old; do
+    rm -rf -- "$old"
+done

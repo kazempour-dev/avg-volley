@@ -1,0 +1,15 @@
+[project]
+name = "avg-volley"
+version = "2.0.0"
+requires-python = ">=3.12"
+
+[tool.ruff]
+line-length = 125
+extend-exclude = ["club/migrations", ".venv", "venv", "artifacts"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "S110", "S608"]
+
+[tool.ruff.lint.per-file-ignores]
+"avg_project/settings_production.py" = ["F403", "F405"]
+"e2e/*" = ["E402"]

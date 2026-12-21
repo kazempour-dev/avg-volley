@@ -1,8 +1,0 @@
-{% extends 'club/base_v3.html' %}
-{% block content %}
-<p class="eyebrow">{{ ui.preview }}</p><h1>{{ match.home_team }} — {{ match.away_team }}</h1>
-<p class="score">{{ draft.computed_home_sets }} – {{ draft.computed_away_sets }}</p>
-<ol>{% for score in draft.scores %}<li>{{ score.0 }} – {{ score.1 }}</li>{% endfor %}</ol>
-{% if assets %}<section><h2>Media</h2>{% for asset in assets %}<img src="{% url 'media-asset-file' asset.pk %}" alt="{{ asset.alt_text }}" style="max-width:240px">{% endfor %}</section>{% endif %}
-<form method="post">{% csrf_token %}<input type="hidden" name="version" value="{{ match.version }}"><button class="button" type="submit">{{ ui.publish }}</button></form>
-{% endblock %}

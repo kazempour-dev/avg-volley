@@ -1,4 +1,5 @@
 """Compile the repository's Django gettext catalogs without gettext binaries."""
+
 from pathlib import Path
 
 import polib

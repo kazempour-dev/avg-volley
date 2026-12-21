@@ -1,0 +1,4 @@
+{% extends "club/panel/base.html" %}{% load i18n %}{% block title %}{{ resource.title }}{% endblock %}
+{% block content %}<div class="wrap page"><div class="page-head"><h1>{{ resource.title }}</h1><a class="button" href="{% url 'dashboard-resource-new' resource.slug %}">{{ resource.add_label }}</a></div><p class="lead">{{ resource.hint }}</p>
+<ul class="rows">{% for row in rows %}<li><div><b><bdi>{{ row.item }}</bdi></b>{% if row.hidden %} <span class="badge badge--off">{% translate "Hidden" %}</span>{% endif %}<p dir="auto">{{ row.summary|truncatechars:110 }}</p></div>
+<p class="row-actions"><a href="{% url 'dashboard-resource-edit' resource.slug row.item.pk %}">{% translate "Edit" %}<span class="visually-hidden"> {{ row.item }}</span></a></p></li>{% empty %}<li>{% translate "Nothing here yet." %}</li>{% endfor %}</ul>{% include "club/_pagination.html" %}</div>{% endblock %}

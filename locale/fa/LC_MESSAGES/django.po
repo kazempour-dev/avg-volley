@@ -1,47 +1,836 @@
+#
 msgid ""
 msgstr ""
 "Language: fa\n"
+"MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+msgid "About the club"
+msgstr "دربارهٔ باشگاه"
+
+msgid "About the player"
+msgstr "دربارهٔ بازیکن"
+
+msgid "A completed volleyball match has three to five sets."
+msgstr "یک بازی کامل والیبال سه تا پنج ست دارد."
+
+msgid "Add a player"
+msgstr "افزودن یک بازیکن"
+
+msgid "Add file"
+msgstr "افزودن فایل"
+
+msgid "Add partner"
+msgstr "افزودن حامی"
+
+msgid "Add player"
+msgstr "افزودن بازیکن"
+
+msgid "Address"
+msgstr "آدرس"
+
+msgid "Addresses and map links. Changes are public immediately."
+msgstr "آدرس‌ها و لینک نقشه. تغییرات بلافاصله در سایت دیده می‌شود."
+
+msgid "Add season"
+msgstr "افزودن فصل"
+
+msgid "Add session"
+msgstr "افزودن تمرین"
+
+msgid "Add story"
+msgstr "افزودن خبر"
+
+msgid "Add team"
+msgstr "افزودن تیم"
+
+msgid ""
+"Add the opponent under Teams and the hall under Venues if they are new."
+msgstr ""
+"اگر حریف یا سالن جدید است، اول آن‌ها را در «تیم‌ها» و «سالن‌ها» اضافه کنید."
+
+msgid "Add to calendar"
+msgstr "افزودن به تقویم"
+
+msgid "Add to roster"
+msgstr "افزودن به ترکیب تیم"
+
+msgid "Add venue"
+msgstr "افزودن سالن"
+
+msgid "against"
+msgstr "مقابل"
+
+msgid "All matches"
+msgstr "همهٔ مسابقه‌ها"
+
+msgid "All news"
+msgstr "همهٔ خبرها"
+
+msgid "Announce a match"
+msgstr "اعلام یک مسابقه"
+
+msgid "Ask the club manager if you need access."
+msgstr "اگر به دسترسی نیاز دارید، به مدیر باشگاه بگویید."
+
+msgid "A volleyball flying over the net"
+msgstr "توپ والیبال از روی تور رد می‌شود"
+
+msgid "Away"
+msgstr "میهمان"
+
+msgid "Away team"
+msgstr "تیم میهمان"
+
+msgid "Back"
+msgstr "بازگشت"
+
+msgid "Back to the start page"
+msgstr "بازگشت به صفحهٔ اول"
+
+msgid "Beginners"
+msgstr "مبتدی‌ها"
+
+msgid "Being played now"
+msgstr "در حال برگزاری"
+
+msgid "Cancel"
+msgstr "انصراف"
+
+msgid "Cancelled"
+msgstr "لغوشده"
+
+msgid "Choose a file smaller than 10 MB."
+msgstr "فایلی کوچک‌تر از ۱۰ مگابایت انتخاب کنید."
+
+msgid "Choose a JPG, PNG or WebP image."
+msgstr "یک عکس JPG، PNG یا WebP انتخاب کنید."
+
+msgid "Choose an image smaller than 5 MB."
+msgstr "عکسی کوچک‌تر از ۵ مگابایت انتخاب کنید."
+
+msgid "Choose Publish result. Until then only managers see it."
+msgstr "«انتشار نتیجه» را بزنید. تا آن موقع فقط مدیران آن را می‌بینند."
+
+msgid "Choose two different teams."
+msgstr "دو تیم متفاوت انتخاب کنید."
+
+msgid "Club"
+msgstr "باشگاه"
+
+msgid "Club gallery"
+msgstr "گالری باشگاه"
+
+msgid "Club name"
+msgstr "نام باشگاه"
+
+msgid "Club profile"
+msgstr "مشخصات باشگاه"
+
+msgid "Code accepted. Now connect your new authenticator app."
+msgstr "کد پذیرفته شد. حالا برنامهٔ تأیید هویت جدیدتان را وصل کنید."
+
+msgid "Come and play with us"
+msgstr "بیا با ما بازی کن"
+
+msgid "Contact"
+msgstr "تماس"
+
+msgid "Contact email"
+msgstr "ایمیل تماس"
+
+msgid "Continue"
+msgstr "ادامه"
+
+msgid "Correct result"
+msgstr "اصلاح نتیجه"
+
+msgid "Cover image"
+msgstr "عکس اصلی"
+
+msgid ""
+"Create it under Seasons and tick Current season. Earlier rosters and numbers"
+" are kept."
+msgstr ""
+"آن را در «فصل‌ها» بسازید و «فصل جاری» را تیک بزنید. ترکیب‌ها و شماره‌های "
+"قبلی حفظ می‌شوند."
+
+msgid "Create the player with a photo under Players."
+msgstr "بازیکن را با عکس در «بازیکنان» بسازید."
+
+msgid "Current season"
+msgstr "فصل جاری"
+
+msgid "Date and time"
+msgstr "تاریخ و ساعت"
+
+msgid "Day"
+msgstr "روز"
+
+msgid "days"
+msgstr "روز"
+
+msgid "Defeat"
+msgstr "باخت"
+
+msgid "Defeats"
+msgstr "باخت‌ها"
+
+msgid "Delete"
+msgstr "حذف"
+
+msgid "Deleted."
+msgstr "حذف شد."
+
+msgid "Delete this for good?"
+msgstr "برای همیشه حذف شود؟"
+
+msgid "Description of the picture"
+msgstr "توضیح تصویر"
+
+msgid "Directions"
+msgstr "مسیر سالن"
+
+msgid "Edit"
+msgstr "ویرایش"
+
+msgid "Edit match"
+msgstr "ویرایش مسابقه"
+
+msgid "Email"
+msgstr "ایمیل"
+
+msgid "Ends at"
+msgstr "پایان"
+
+msgid "Enter both scores of this set."
+msgstr "امتیاز هر دو تیم را در این ست وارد کنید."
+
+msgid "Enter result"
+msgstr "ثبت نتیجه"
+
+msgid "Enter the points of each set and check the preview."
+msgstr "امتیاز هر ست را وارد کنید و پیش‌نمایش را ببینید."
+
+msgid ""
+"Enter three to five sets. Nothing is public until you publish it on the next"
+" page."
+msgstr ""
+"سه تا پنج ست وارد کنید. تا وقتی در صفحهٔ بعد منتشر نکنید، چیزی عمومی "
+"نمی‌شود."
+
+msgid "Everything is up to date."
+msgstr "همه‌چیز به‌روز است."
+
+msgid "File"
+msgstr "فایل"
+
+msgid "Fill in the previous set first."
+msgstr "اول ست قبلی را پر کنید."
+
+msgid "Finished"
+msgstr "پایان‌یافته"
+
+msgid "First day"
+msgstr "روز شروع"
+
+msgid "Fixtures, results and club life in Geneva."
+msgstr "برنامه، نتایج و زندگی باشگاه در ژنو."
+
+msgid "For example 2026–27."
+msgstr "مثلاً ۲۷–۲۰۲۶."
+
+msgid "For whom"
+msgstr "برای چه کسانی"
+
+msgid "Free trial session"
+msgstr "جلسهٔ آزمایشی رایگان"
+
+msgid ""
+"Free trial session, volunteering or partnership: we read every message."
+msgstr ""
+"جلسهٔ آزمایشی رایگان، همکاری داوطلبانه یا حمایت؛ همهٔ پیام‌ها را می‌خوانیم."
+
+msgid "Full timetable"
+msgstr "برنامهٔ کامل"
+
+msgid "Give the player a number and position for the season under Roster."
+msgstr "در «ترکیب تیم» شماره و پست بازیکن را برای فصل مشخص کنید."
+
+msgid "Guide"
+msgstr "راهنما"
+
+msgid "Hidden"
+msgstr "مخفی"
+
+msgid "Home"
+msgstr "میزبان"
+
+msgid "Home team"
+msgstr "تیم میزبان"
+
+msgid "hours"
+msgstr "ساعت"
+
+msgid "I cannot scan it"
+msgstr "نمی‌توانم اسکن کنم"
+
+msgid "I lost my phone"
+msgstr "گوشی‌ام را گم کرده‌ام"
+
+msgid "Image up to 5 MB or MP4 up to 10 MB."
+msgstr "عکس تا ۵ مگابایت یا MP4 تا ۱۰ مگابایت."
+
+msgid "Inbox"
+msgstr "پیام‌ها"
+
+msgid "Introduction in English"
+msgstr "معرفی به انگلیسی"
+
+msgid "Introduction in French"
+msgstr "معرفی به فرانسوی"
+
+msgid "Introduction in German"
+msgstr "معرفی به آلمانی"
+
+msgid "Introduction in Persian"
+msgstr "معرفی به فارسی"
+
+msgid "Invitation"
+msgstr "دعوت"
+
+msgid "I saved them"
+msgstr "ذخیره‌شان کردم"
+
+msgid "JPG, PNG or WebP, up to 5 MB."
+msgstr "JPG، PNG یا WebP، تا ۵ مگابایت."
+
+msgid "Language"
+msgstr "زبان"
+
+msgid "Languages"
+msgstr "زبان‌ها"
+
+msgid "Last day"
+msgstr "روز پایان"
+
+msgid "Latest form"
+msgstr "بازی‌های اخیر"
+
+msgid "Latest result"
+msgstr "آخرین نتیجه"
+
+msgid "Leave empty for the general club gallery."
+msgstr "برای گالری عمومی باشگاه خالی بگذارید."
+
+msgid "Link copied"
+msgstr "لینک کپی شد"
+
+msgid "Local time in Geneva."
+msgstr "به وقت ژنو."
+
+msgid "Logo"
+msgstr "لوگو"
+
+msgid "Logos and links of the club's partners."
+msgstr "لوگو و لینک حامیان باشگاه."
+
+msgid "Main navigation"
+msgstr "ناوبری اصلی"
+
+msgid "Manage"
+msgstr "مدیریت بخش‌ها"
+
+msgid "Management"
+msgstr "مدیریت"
+
+msgid "Map link"
+msgstr "لینک نقشه"
+
+msgid "Mark as answered"
+msgstr "علامت‌زدن به‌عنوان پاسخ‌داده‌شده"
+
+msgid "Match"
+msgstr "مسابقه"
+
+msgid "Match details"
+msgstr "جزئیات مسابقه"
+
+msgid "Matches"
+msgstr "مسابقه‌ها"
+
+msgid "Match report"
+msgstr "گزارش مسابقه"
+
+msgid "Match reports and club life."
+msgstr "گزارش مسابقه‌ها و زندگی باشگاه."
+
+msgid "Match saved."
+msgstr "مسابقه ذخیره شد."
+
+msgid "Media"
+msgstr "رسانه"
+
+msgid "Menu"
+msgstr "منو"
+
+msgid "Message"
+msgstr "پیام"
+
+msgid "minutes"
+msgstr "دقیقه"
+
+msgid "Name"
+msgstr "نام"
+
+msgid ""
+"Name, photo and short text. Then add the player to a season under Roster."
+msgstr ""
+"نام، عکس و متن کوتاه. بعد بازیکن را در «ترکیب تیم» به یک فصل اضافه کنید."
+
+msgid "New match"
+msgstr "مسابقهٔ جدید"
+
+msgid "News"
+msgstr "خبرها"
+
+msgid "New season"
+msgstr "فصل جدید"
+
+msgid "Next"
+msgstr "بعدی"
+
+msgid "Next match"
+msgstr "مسابقهٔ بعدی"
+
+msgid "Next training"
+msgstr "تمرین بعدی"
+
+msgid "No match is planned at the moment."
+msgstr "فعلاً مسابقه‌ای برنامه‌ریزی نشده است."
+
+msgid "No match yet."
+msgstr "هنوز مسابقه‌ای نیست."
+
+msgid "No messages yet."
+msgstr "هنوز پیامی نیست."
+
+msgid "No result yet."
+msgstr "هنوز نتیجه‌ای نیست."
+
+msgid "Note"
+msgstr "یادداشت"
+
+msgid "Nothing here yet."
+msgstr "هنوز چیزی اینجا نیست."
+
+msgid "Not visible on the site yet"
+msgstr "هنوز در سایت دیده نمی‌شود"
+
+msgid "One team must win three sets (3–0, 3–1 or 3–2)."
+msgstr "یک تیم باید سه ست ببرد."
+
+msgid "Only managers can see this draft."
+msgstr "این پیش‌نویس را فقط مدیران می‌بینند."
+
+msgid "Open Matches and choose Enter result."
+msgstr "«مسابقه‌ها» را باز کنید و «ثبت نتیجه» را بزنید."
+
+msgid ""
+"Open Matches, choose Edit and change the status. Subscribed calendars update"
+" by themselves."
+msgstr ""
+"«مسابقه‌ها» را باز کنید، «ویرایش» را بزنید و وضعیت را عوض کنید. تقویم "
+"مشترکان خودکار به‌روز می‌شود."
+
+msgid "Open Matches, choose New match and fill in the form."
+msgstr "«مسابقه‌ها» را باز کنید، «مسابقهٔ جدید» را بزنید و فرم را پر کنید."
+
+msgid "Open to everyone"
+msgstr "برای همه آزاد"
+
+msgid "Optional: keep this file private until that result is published."
+msgstr "اختیاری: این فایل تا انتشار آن نتیجه خصوصی می‌ماند."
+
+msgid "Our team"
+msgstr "تیم ما"
+
+msgid "Our team and our opponents."
+msgstr "تیم ما و حریفانمان."
+
+msgid "Overview"
+msgstr "نمای کلی"
+
+msgid "Pages"
+msgstr "صفحه‌ها"
+
+msgid "Partners"
+msgstr "حامیان"
+
+msgid "Partnership"
+msgstr "حمایت و همکاری"
+
+msgid "Password"
+msgstr "رمز عبور"
+
+msgid "Paste the complete https:// link from your map app."
+msgstr "لینک کامل https:// را از برنامهٔ نقشه بچسبانید."
+
+msgid "Photo"
+msgstr "عکس"
+
+msgid "Photos and videos"
+msgstr "عکس‌ها و ویدیوها"
+
+msgid "Photos and videos for a match or for the club gallery."
+msgstr "عکس و ویدیو برای یک مسابقه یا گالری باشگاه."
+
+msgid "Player"
+msgstr "بازیکن"
+
+msgid "Players"
+msgstr "بازیکنان"
+
+msgid "Position"
+msgstr "پست"
+
+msgid "Posters"
+msgstr "پوسترها"
+
+msgid "Postponed"
+msgstr "به‌تعویق‌افتاده"
+
+msgid "Postpone or cancel a match"
+msgstr "تعویق یا لغو مسابقه"
+
+msgid "Preview"
+msgstr "پیش‌نمایش"
+
+msgid "Previous"
+msgstr "قبلی"
+
+msgid "Protect your account"
+msgstr "از حسابتان محافظت کنید"
+
+msgid "Publish a result"
+msgstr "انتشار یک نتیجه"
+
+msgid "Publish result"
+msgstr "انتشار نتیجه"
+
+msgid "QR code for the authenticator app"
+msgstr "کد QR برای برنامهٔ تأیید هویت"
+
+msgid "Read aloud to visitors who cannot see the picture."
+msgstr "برای بازدیدکنندگانی که تصویر را نمی‌بینند خوانده می‌شود."
+
+msgid "Ready to share as an Instagram or WhatsApp story."
+msgstr "آماده برای استوری اینستاگرام یا واتس‌اپ."
+
+msgid "Recent changes"
+msgstr "تغییرات اخیر"
+
+msgid "Recover access"
+msgstr "بازیابی دسترسی"
+
+msgid "Recovery code"
+msgstr "کد بازیابی"
+
+msgid "Recovery codes"
+msgstr "کدهای بازیابی"
+
+msgid "Reopen"
+msgstr "بازکردن دوباره"
+
+msgid "Result"
+msgstr "نتیجه"
+
+msgid "Results"
+msgstr "نتایج"
+
+msgid "Result version"
+msgstr "نسخهٔ نتیجه"
+
+msgid "Roster"
+msgstr "ترکیب تیم"
+
+msgid "Save"
+msgstr "ذخیره"
+
+msgid "Saved."
+msgstr "ذخیره شد."
+
+msgid "Save draft and preview"
+msgstr "ذخیرهٔ پیش‌نویس و پیش‌نمایش"
+
+msgid "Save your recovery codes"
+msgstr "کدهای بازیابی را ذخیره کنید"
+
+msgid ""
+"Scan this picture with an authenticator app, then enter the six-digit code "
+"it shows."
+msgstr ""
+"این تصویر را با برنامهٔ تأیید هویت اسکن کنید و کد شش‌رقمی آن را وارد کنید."
+
+msgid "Scheduled"
+msgstr "برنامه‌ریزی‌شده"
+
+msgid "Season"
+msgstr "فصل"
+
+msgid "Seasons"
+msgstr "فصل‌ها"
+
+msgid "seconds"
+msgstr "ثانیه"
+
+msgid "Send"
+msgstr "ارسال"
+
+msgid "Serve again"
+msgstr "سرویس دوباره"
+
+msgid "Set"
+msgstr "ست"
+
+#, python-format
+msgid ""
+"Set %(number)s must end at %(target)s points, or later with exactly a two-"
+"point lead."
+msgstr ""
+"ست %(number)s باید در %(target)s امتیاز تمام شود، یا بعد از آن دقیقاً با دو "
+"امتیاز اختلاف."
+
+msgid "Sets"
+msgstr "ست‌ها"
+
+msgid "Set scores"
+msgstr "امتیاز ست‌ها"
+
+msgid "Share"
+msgstr "هم‌رسانی"
+
+msgid "Shirt number"
+msgstr "شمارهٔ پیراهن"
+
+msgid "Shirt number and position of each player, per season."
+msgstr "شماره و پست هر بازیکن در هر فصل."
+
+msgid "Short name"
+msgstr "نام کوتاه"
+
+msgid "Shown on the back of the player card. Optional."
+msgstr "پشت کارت بازیکن نمایش داده می‌شود. اختیاری."
+
+msgid "Shown on the match page. Optional."
+msgstr "در صفحهٔ مسابقه نمایش داده می‌شود. اختیاری."
+
+msgid "Shown on the site. New contact requests are sent here."
+msgstr "در سایت نمایش داده می‌شود و پیام‌های جدید به آن فرستاده می‌شود."
+
+msgid "Sign in"
+msgstr "ورود"
+
+msgid "Sign out"
+msgstr "خروج"
+
+msgid "Six-digit code"
+msgstr "کد شش‌رقمی"
 
 msgid "Skip to content"
 msgstr "رفتن به محتوا"
-msgid "Main navigation"
-msgstr "ناوبری اصلی"
-msgid "Matches"
-msgstr "مسابقه‌ها"
-msgid "Players"
-msgstr "بازیکنان"
-msgid "Contact"
-msgstr "تماس"
-msgid "Language"
-msgstr "زبان"
-msgid "Next match"
-msgstr "مسابقهٔ بعدی"
-msgid "No upcoming match"
-msgstr "مسابقهٔ آینده‌ای نیست"
-msgid "Directions"
-msgstr "مسیر سالن"
-msgid "Latest result"
-msgstr "آخرین نتیجه"
-msgid "Match details"
-msgstr "جزئیات مسابقه"
-msgid "Set scores"
-msgstr "امتیاز ست‌ها"
-msgid "Club"
-msgstr "باشگاه"
-msgid "Fixtures, results and club life in Geneva."
-msgstr "برنامه، نتایج و زندگی باشگاه در ژنو."
-msgid "Add to calendar"
-msgstr "افزودن به تقویم"
-msgid "Set"
-msgstr "ست"
-msgid "Home"
-msgstr "میزبان"
-msgid "Away"
-msgstr "میهمان"
-msgid "Posters"
-msgstr "پوسترها"
-msgid "Invitation"
-msgstr "دعوت"
-msgid "Result"
-msgstr "نتیجه"
+
+msgid "Starts at"
+msgstr "شروع"
+
+msgid "Status"
+msgstr "وضعیت"
+
+msgid "Subscribe in my calendar"
+msgstr "اشتراک در تقویم من"
+
+msgid "Swiss Volley page"
+msgstr "صفحهٔ Swiss Volley"
+
+msgid "Team"
+msgstr "تیم"
+
+msgid "Teams"
+msgstr "تیم‌ها"
+
+msgid "Team squad"
+msgstr "بازیکنان تیم"
+
+msgid "Text"
+msgstr "متن"
+
+msgid "Thank you! We received your message and will reply by email."
+msgstr "ممنون! پیامتان رسید و با ایمیل جواب می‌دهیم."
+
+msgid "That ball is out"
+msgstr "توپ بیرون رفت!"
+
+msgid "The current season decides which roster and statistics are shown."
+msgstr "ترکیب و آماری که نمایش داده می‌شود به فصل جاری بستگی دارد."
+
+msgid "The first stories are on their way."
+msgstr "اولین خبرها به‌زودی منتشر می‌شوند."
+
+msgid ""
+"The language menu changes the interface only. News, names and notes appear "
+"exactly as you write them."
+msgstr ""
+"منوی زبان فقط رابط را عوض می‌کند. خبرها، نام‌ها و یادداشت‌ها همان‌طور که "
+"می‌نویسید نمایش داده می‌شوند."
+
+msgid "The match ends as soon as one team has won three sets."
+msgstr "بازی همان لحظه که یک تیم سه ست ببرد تمام می‌شود."
+
+msgid ""
+"The public roster shows the current season. Only one season can be current."
+msgstr "سایت ترکیب فصل جاری را نشان می‌دهد. فقط یک فصل می‌تواند جاری باشد."
+
+msgid "The result is now public."
+msgstr "نتیجه منتشر شد."
+
+msgid "The roster will be published soon."
+msgstr "ترکیب تیم به‌زودی منتشر می‌شود."
+
+msgid "The season must end after it starts."
+msgstr "پایان فصل باید بعد از شروع آن باشد."
+
+msgid "These details were not accepted."
+msgstr "این اطلاعات پذیرفته نشد."
+
+msgid "The session must end after it starts."
+msgstr "پایان تمرین باید بعد از شروع آن باشد."
+
+msgid ""
+"The timetable will be published soon. Write to us and we will tell you when "
+"we train."
+msgstr ""
+"برنامهٔ تمرین به‌زودی منتشر می‌شود. به ما پیام بدهید تا زمان تمرین را "
+"بگوییم."
+
+msgid ""
+"They are shown only once. Each code works one time if you lose your phone."
+msgstr ""
+"فقط همین یک بار نمایش داده می‌شوند. اگر گوشی را گم کنید، هر کد یک بار کار "
+"می‌کند."
+
+msgid "This code is not valid. Wait for the next one and try again."
+msgstr "این کد معتبر نیست. منتظر کد بعدی بمانید و دوباره امتحان کنید."
+
+msgid "This file is not a valid MP4 video."
+msgstr "این فایل یک ویدیوی MP4 معتبر نیست."
+
+msgid "This is our own team"
+msgstr "این تیم خودمان است"
+
+msgid ""
+"This is still used by a match or a training session, so it cannot be "
+"deleted."
+msgstr "این مورد هنوز در یک مسابقه یا تمرین استفاده می‌شود و حذف‌شدنی نیست."
+
+msgid ""
+"This match was changed by another manager. Reload the page and try again."
+msgstr ""
+"مدیر دیگری این مسابقه را تغییر داده است. صفحه را تازه کنید و دوباره امتحان "
+"کنید."
+
+msgid "This page does not exist or has moved."
+msgstr "این صفحه وجود ندارد یا جابه‌جا شده است."
+
+msgid "This result is public."
+msgstr "این نتیجه عمومی است."
+
+msgid "Title"
+msgstr "عنوان"
+
+msgid "To do"
+msgstr "کارهای پیش رو"
+
+msgid ""
+"Too many requests. Please try again in an hour or write to us by email."
+msgstr "تعداد پیام‌ها زیاد است. یک ساعت دیگر امتحان کنید یا ایمیل بفرستید."
+
+msgid "Training"
+msgstr "تمرین"
+
+msgid "Try a free session"
+msgstr "یک جلسه رایگان امتحان کن"
+
+msgid ""
+"Try one session for free. Tell us when you would like to come and we will "
+"reply by email."
+msgstr ""
+"یک جلسه را رایگان امتحان کن. بگو چه زمانی می‌خواهی بیایی تا با ایمیل جواب "
+"بدهیم."
+
+msgid "Unanswered messages"
+msgstr "پیام‌های بی‌پاسخ"
+
+msgid "Upcoming"
+msgstr "بازی‌های پیش رو"
+
+msgid ""
+"Use one of the recovery codes you saved. Afterwards you connect a new "
+"authenticator app."
+msgstr ""
+"یکی از کدهای بازیابی که ذخیره کرده‌اید را وارد کنید. بعد برنامهٔ تأیید هویت "
+"جدید را وصل می‌کنید."
+
+msgid "Username"
+msgstr "نام کاربری"
+
+msgid "Venue"
+msgstr "سالن"
+
+msgid "Venues"
+msgstr "سالن‌ها"
+
+msgid "Verification code"
+msgstr "کد تأیید"
+
+msgid "View on site"
+msgstr "دیدن در سایت"
+
+msgid "Visible on the public site"
+msgstr "نمایش در سایت عمومی"
+
+msgid "Volunteering"
+msgstr "همکاری داوطلبانه"
+
+msgid "Website"
+msgstr "وب‌سایت"
+
+msgid "Weekly sessions on the public timetable."
+msgstr "تمرین‌های هفتگی در برنامهٔ سایت."
+
+msgid "We use your details only to answer you."
+msgstr "از اطلاعاتتان فقط برای پاسخ‌دادن استفاده می‌کنیم."
+
+msgid "What is it about?"
+msgstr "موضوع چیست؟"
+
+msgid "Whole team"
+msgstr "همهٔ تیم"
+
+msgid "Win"
+msgstr "برد"
+
+msgid "Wins"
+msgstr "بردها"
+
+msgid "With “Visible on the public site” ticked, it appears immediately."
+msgstr "اگر «نمایش در سایت عمومی» تیک خورده باشد، بلافاصله دیده می‌شود."
+
+msgid "Write to us"
+msgstr "برای ما بنویسید"
+
+msgid "Wrong username or password."
+msgstr "نام کاربری یا رمز عبور اشتباه است."
+
+msgid "Your role does not include this page"
+msgstr "نقش شما به این صفحه دسترسی ندارد"

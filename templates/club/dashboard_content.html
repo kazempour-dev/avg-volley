@@ -1,6 +1,0 @@
-{% extends 'club/base_v3.html' %}
-{% block content %}
-<h1>{{ heading }}</h1><p><a href="{% url 'dashboard-help' %}">Management guide for this task</a></p>
-<form method="post" enctype="multipart/form-data" class="form" novalidate>{% csrf_token %}{{ form.as_p }}{% if kind == 'media' %}<p>Images or MP4, maximum 10 MB. A private item remains unavailable on the public host; linked draft media also stays private until its revision is published.</p>{% endif %}{% if kind == 'sponsors' %}<p>Use the complete website URL. Public sponsors appear only after you mark them public.</p>{% endif %}<button class="button" type="submit">Save {{ heading }}</button></form>
-<section class="match-list"><h2>Saved items</h2>{% for item in items %}<article><strong>{{ item }}</strong></article>{% empty %}<p>Nothing saved yet.</p>{% endfor %}</section>
-{% endblock %}

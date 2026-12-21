@@ -1,0 +1,10 @@
+{% extends "club/panel/base.html" %}{% load i18n %}{% block title %}{% translate "Overview" %}{% endblock %}
+{% block content %}<div class="wrap page"><div class="page-head"><h1>{% translate "Overview" %}</h1>{% if can_edit_sport %}<a class="button" href="{% url 'dashboard-create-match' %}">{% translate "New match" %}</a>{% endif %}</div>
+{% if can_edit_sport %}<section class="panel-section"><h2>{% translate "To do" %}</h2><ul class="rows">
+{% for match in awaiting_score %}<li><div><b>{{ match }}</b><p>{{ match.starts_at|date:"j F, H:i" }}</p></div><a class="button button--small" href="{% url 'dashboard-score' match.pk %}">{% translate "Enter result" %}</a></li>{% endfor %}
+{% for match in unpublished %}<li><div><b>{{ match }}</b><p>{% translate "Not visible on the site yet" %}</p></div><a class="button button--small button--ghost" href="{% url 'dashboard-match-edit' match.pk %}">{% translate "Edit" %}</a></li>{% endfor %}
+{% if open_requests %}<li><div><b>{% translate "Unanswered messages" %}: {{ open_requests }}</b></div><a class="button button--small button--ghost" href="{% url 'dashboard-inbox' %}">{% translate "Inbox" %}</a></li>{% endif %}
+{% if not awaiting_score and not unpublished and not open_requests %}<li>{% translate "Everything is up to date." %}</li>{% endif %}</ul></section>{% endif %}
+{% if next_match %}<section class="panel-section"><h2>{% translate "Next match" %}</h2><p><b>{{ next_match }}</b><br>{{ next_match.starts_at|date:"l j F, H:i" }} · {{ next_match.venue }}</p></section>{% endif %}
+<section class="panel-section"><h2>{% translate "Manage" %}</h2><ul class="tiles">{% for resource in resources %}<li><a href="{{ resource.list_url }}"><b>{{ resource.title }}</b><span>{{ resource.hint }}</span></a></li>{% endfor %}</ul></section>
+{% if history %}<section class="panel-section"><h2>{% translate "Recent changes" %}</h2><ul class="history">{% for entry in history %}<li><time>{{ entry.created_at|date:"j M H:i" }}</time> <b>{{ entry.actor|default:"–" }}</b> <code dir="ltr">{{ entry.action }}</code> <bdi>{{ entry.detail }}</bdi></li>{% endfor %}</ul></section>{% endif %}</div>{% endblock %}

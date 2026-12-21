@@ -1,0 +1,22 @@
+{% extends "club/public/base.html" %}{% load i18n club_presentation %}
+{% block title %}{{ match }}{% endblock %}
+{% block description %}{{ match }} · {{ match.starts_at|date:"j F Y, H:i" }} · {{ match.venue.name }}{% endblock %}
+{% block social %}<meta property="og:title" content="{{ match }}"><meta property="og:image" content="{{ seo.origin }}{% url 'poster' match.slug poster_kind %}">
+  <script type="application/ld+json">{{ structured_data|json_ld }}</script>{% endblock %}
+{% block content %}<article>
+<header class="hero hero--compact"><div class="wrap">
+  <p class="badge {% if match.in_progress %}badge--live{% elif match.status == 'cancelled' or match.status == 'postponed' %}badge--off{% endif %}">{% if match.in_progress %}{% translate "Being played now" %}{% else %}{{ match.get_status_display }}{% endif %}</p>
+  <h1 class="versus"><bdi>{{ match.home_team }}</bdi> <span>{% translate "against" %}</span> <bdi>{{ match.away_team }}</bdi></h1>
+  <p class="hero__when"><time datetime="{{ match.starts_at|date:'c' }}">{{ match.starts_at|date:"l j F Y, H:i" }}</time><br>{{ match.venue.name }}, {{ match.venue.address }}</p>
+  <p class="actions">{% if match.venue.directions_url %}<a class="button" href="{{ match.venue.directions_url }}" rel="noopener">{% translate "Directions" %}</a>{% endif %}
+  {% if match.status != "finished" %}<a class="button button--ghost" href="{% url 'calendar' match.slug %}">{% translate "Add to calendar" %}</a>{% endif %}
+  <button class="button button--ghost" type="button" data-share data-copied="{% translate 'Link copied' %}" hidden>{% translate "Share" %}</button></p>
+</div></header>
+<div class="wrap">
+{% with result=match.result %}{% if result %}<section class="section"><h2>{% translate "Result" %}</h2>{% include "club/_scoreboard.html" %}
+  <ol class="set-bars" data-reveal aria-hidden="true">{% for set in result.sets %}<li style="--home:{{ set.0 }};--away:{{ set.1 }};--i:{{ forloop.counter }}"><span>{{ set.0 }}</span><i></i><span>{{ set.1 }}</span></li>{% endfor %}</ol></section>{% endif %}{% endwith %}
+{% if match.report %}<section class="section prose"><h2>{% translate "Match report" %}</h2><div dir="auto">{{ match.report|linebreaks }}</div></section>{% endif %}
+{% if assets %}<section class="section"><h2>{% translate "Photos and videos" %}</h2>{% include "club/public/_gallery.html" %}</section>{% endif %}
+<section class="section"><h2>{% translate "Posters" %}</h2><p>{% translate "Ready to share as an Instagram or WhatsApp story." %}</p>
+<p class="actions"><a class="button button--ghost" href="{% url 'poster' match.slug 'invitation' %}">{% translate "Invitation" %}</a>{% if match.result %} <a class="button button--ghost" href="{% url 'poster' match.slug 'result' %}">{% translate "Result" %}</a>{% endif %}</p></section>
+</div></article>{% endblock %}

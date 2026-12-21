@@ -1,0 +1,1 @@
+<div class="gallery">{% for asset in assets %}{% url 'media-asset-file' asset.pk as source %}{% if asset.is_video %}<video src="{{ source }}" controls preload="metadata" aria-label="{{ asset.alt_text }}"></video>{% elif asset.content_type %}<img src="{{ source }}" alt="{{ asset.alt_text }}" loading="lazy" data-reveal>{% endif %}{% endfor %}</div>

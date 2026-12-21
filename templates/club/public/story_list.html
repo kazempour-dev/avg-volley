@@ -1,0 +1,2 @@
+{% extends "club/public/base.html" %}{% load i18n %}{% block title %}{% translate "News" %}{% endblock %}
+{% block content %}<div class="wrap page"><h1>{% translate "News" %}</h1><div class="stories">{% for story in stories %}{% include "club/public/_story_card.html" %}{% empty %}<p>{% translate "The first stories are on their way." %}</p>{% endfor %}</div>{% include "club/_pagination.html" with page=stories %}</div>{% endblock %}

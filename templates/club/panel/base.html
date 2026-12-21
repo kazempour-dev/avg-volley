@@ -1,0 +1,6 @@
+{% extends "club/base.html" %}{% load i18n static club_presentation %}
+{% block head %}<meta name="robots" content="noindex">{% endblock %}
+{% block styles %}<link rel="stylesheet" href="{% static 'club/css/panel.css' %}">{% endblock %}
+{% block body_class %}panel{% endblock %}{% block brand_url %}{% url 'dashboard' %}{% endblock %}{% block brand_line %}{% translate "Management" %}{% endblock %}
+{% block navigation %}{% if request.user.is_authenticated and request.user.is_verified %}{% panel_navigation as items %}{% for label, url in items %}<a href="{{ url }}"{% if request.path == url %} aria-current="page"{% endif %}>{{ label }}</a>
+{% endfor %}<form method="post" action="{% url 'dashboard-logout' %}">{% csrf_token %}<button class="link">{% translate "Sign out" %}</button></form>{% endif %}{% endblock %}

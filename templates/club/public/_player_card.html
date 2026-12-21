@@ -1,0 +1,12 @@
+{% load i18n %}{% with player=membership.player %}<article class="player" data-reveal{% if player.bio %} data-flip{% endif %}>
+  <div class="player__inner">
+    <div class="player__face">
+      {% if player.photo %}<img src="{{ player.photo.url }}" alt="{{ player.name }}" loading="lazy" width="320" height="400">{% endif %}
+      <span class="player__number" aria-hidden="true">{{ membership.number }}</span>
+      <h3><bdi>{{ player.name }}</bdi></h3>
+      <p><span class="visually-hidden">{% translate "Shirt number" %} {{ membership.number }}, </span>{{ membership.position }}</p>
+    </div>
+    {% if player.bio %}<div class="player__back"><h3><bdi>{{ player.name }}</bdi></h3><p dir="auto">{{ player.bio }}</p></div>{% endif %}
+  </div>
+  {% if player.bio %}<button type="button" class="player__flip" aria-pressed="false" hidden><span class="visually-hidden">{% translate "About the player" %}: {{ player.name }}</span></button>{% endif %}
+</article>{% endwith %}
