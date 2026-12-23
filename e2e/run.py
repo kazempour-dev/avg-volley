@@ -39,18 +39,18 @@ def launch(playwright):
         return playwright.chromium.launch()
 
 
-# Chrome logs this when a page-to-page animation is skipped because the next
+# Chrome reports this (as a console error or a page error) when a page-to-page animation is skipped because the next
 # navigation started first; the page itself is fine. Seen on slow CI machines.
 SKIPPED_TRANSITION = "Transition was aborted because of invalid state"
 
 
 def watch(page, problems):
-    def console(message):
-        if message.type == "error" and not message.text.startswith(SKIPPED_TRANSITION):
-            problems.append(f"{page.url}: {message.text}")
+    def report(text):
+        if SKIPPED_TRANSITION not in text:
+            problems.append(f"{page.url}: {text}")
 
-    page.on("pageerror", lambda error: problems.append(f"{page.url}: {error}"))
-    page.on("console", console)
+    page.on("pageerror", lambda error: report(str(error)))
+    page.on("console", lambda message: message.type == "error" and report(message.text))
 
 
 def assert_fits(page):
