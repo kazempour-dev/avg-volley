@@ -147,7 +147,7 @@ def check_panel(public, panel, password, shots):
         otp.time = time.time()
         page.fill("[name=token]", f"{otp.token():06d}")
         submit()
-        assert page.locator(".codes li").count() == 8
+        expect(page.locator(".codes li")).to_have_count(8)
 
         page.goto(panel + "/en/dashboard/")
         shot("overview")
@@ -170,14 +170,17 @@ def check_panel(public, panel, password, shots):
         page.select_option("[name=venue]", index=1)
         page.fill("[name=starts_at]", "2027-03-06T18:00")
         submit()
-        page.locator(".rows li", has_text="6 March 2027").get_by_role("link", name="Enter result").click()
+        with page.expect_navigation():
+            page.locator(".rows li", has_text="6 March 2027").get_by_role("link", name="Enter result").click()
         score_url = page.url
+        assert score_url.endswith("/score/"), score_url
         for name, value in {"home_1": 25, "away_1": 24, "home_2": 25, "away_2": 20, "home_3": 25, "away_3": 18}.items():
             page.fill(f"[name={name}]", str(value))
         # 25–24 does not end a set, so only two of three count.
-        assert page.locator("[data-side=home]").inner_text() == "2"
+        expect(page.locator("[data-side=home]")).to_have_text("2")
         submit()
-        assert page.locator(".errorlist").is_visible() and page.input_value("[name=away_1]") == "24"
+        expect(page.locator(".errorlist").first).to_be_visible()
+        expect(page.locator("[name=away_1]")).to_have_value("24")
         shot("score-error")
         page.fill("[name=away_1]", "23")
         submit()
@@ -188,7 +191,7 @@ def check_panel(public, panel, password, shots):
         shot("preview")
         submit()
         visitor.goto(address)
-        assert visitor.locator(".scoreboard__total").all_inner_texts() == ["3", "0"]
+        expect(visitor.locator(".scoreboard__total")).to_have_text(["3", "0"])
         assert visitor.goto(score_url.replace("panel.", "public.")).status == 404
 
         page.locator(".nav-toggle").click()
