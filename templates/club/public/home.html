@@ -1,4 +1,7 @@
-{% extends "club/public/base.html" %}{% load i18n %}
+{% extends "club/public/base.html" %}{% load i18n club_presentation %}
+{% block title %}{{ club.name }} – {% translate "Volleyball club in Geneva" %}{% endblock %}{% block title_suffix %}{% endblock %}
+{% block description %}{% blocktranslate with name=club.name %}{{ name }} is a volleyball club in Geneva. Fixtures, live results, the league table, training times and online membership.{% endblocktranslate %}{% endblock %}
+{% block structured_data %}<script type="application/ld+json">{{ structured_data|json_ld }}</script>{% endblock %}
 {% block content %}
 <section class="hero"><div class="wrap hero__grid">
   <div class="hero__text">

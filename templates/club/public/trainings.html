@@ -1,4 +1,4 @@
-{% extends "club/public/base.html" %}{% load i18n %}{% block title %}{% translate "Training" %}{% endblock %}
+{% extends "club/public/base.html" %}{% load i18n %}{% block title %}{% translate "Training" %}{% endblock %}{% block description %}{% blocktranslate with name=club.name %}Training days, times and halls of {{ name }} in Geneva. Newcomers are welcome.{% endblocktranslate %}{% endblock %}
 {% block content %}<div class="wrap page"><h1>{% translate "Training" %}</h1>
 {% if next_training %}<p class="lead">{% translate "Next training" %}: {{ next_training.starts|date:"l j F, H:i" }}, {{ next_training.session.venue.name }}</p>{% endif %}
 {% include "club/public/_timetable.html" %}

@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{% block title %}{{ club.name }}{% endblock %} · {{ club.short_name }}</title>
+  <title>{% block title %}{{ club.name }}{% endblock %}{% block title_suffix %} · {{ club.short_name }}{% endblock %}</title>
   {% block head %}{% endblock %}
   <link rel="icon" type="image/png" sizes="32x32" href="{% static 'club/img/favicon-32.png' %}">
   <link rel="stylesheet" href="{% static 'club/css/base.css' %}">

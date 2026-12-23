@@ -3,6 +3,7 @@ from django.contrib import messages
 from django.core.cache import cache
 from django.core.paginator import Paginator
 from django.shortcuts import get_object_or_404, redirect, render
+from django.templatetags.static import static
 from django.utils.translation import get_language
 from django.utils.translation import gettext as _
 from django.views.decorators.http import require_http_methods
@@ -22,9 +23,34 @@ def _introduction():
     return (ClubSettings.objects.first() or ClubSettings()).introduction(get_language())
 
 
+def _club_structured_data(request):
+    """schema.org data that tells search engines who the club is."""
+    club = ClubSettings.objects.first() or ClubSettings()
+    home = public_url(request, "/")
+    logo = club.logo.url if club.logo else static("club/img/avg-logo.jpeg")
+    team = {
+        "@type": "SportsTeam", "@id": home + "#club", "name": club.name, "alternateName": club.short_name,
+        "sport": "Volleyball", "url": home, "logo": public_url(request, logo),
+        "description": _("Volleyball club in Geneva"),
+        "address": {"@type": "PostalAddress", "addressLocality": "Genève", "addressCountry": "CH"},
+        "memberOf": {"@type": "SportsOrganization", "name": "Swiss Volley Région Genève"},
+    }
+    if club.contact_email:
+        team["email"] = club.contact_email
+    if club.phone:
+        team["telephone"] = club.phone
+    links = [url for url in (club.facebook_url, club.instagram_url, club.swiss_volley_url) if url]
+    if links:
+        team["sameAs"] = links
+    site = {"@type": "WebSite", "@id": home + "#website", "name": club.name, "alternateName": club.short_name,
+            "url": home, "inLanguage": ["fr", "en", "de", "fa"], "publisher": {"@id": home + "#club"}}
+    return {"@context": "https://schema.org", "@graph": [team, site]}
+
+
 def home(request):
     season = selectors.current_season()
     return render(request, "club/public/home.html", {
+        "structured_data": _club_structured_data(request),
         "intro": _introduction(),
         "next_match": selectors.next_match(),
         "results": selectors.finished_matches()[:3],

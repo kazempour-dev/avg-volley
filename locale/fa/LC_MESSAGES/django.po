@@ -1570,3 +1570,39 @@ msgstr "حسین کاظم‌پور"
 
 msgid "Need a website for your club or project? Get in touch"
 msgstr "برای باشگاه یا پروژهٔ خودتان سایت می‌خواهید؟ به من پیام دهید"
+
+msgid "Volleyball club in Geneva"
+msgstr "باشگاه والیبال در ژنو"
+
+msgid "%(name)s is a volleyball club in Geneva. Fixtures, live results, the league table, training times and online membership."
+msgstr "%(name)s یک باشگاه والیبال در ژنو است. برنامهٔ مسابقه‌ها، نتایج زنده، جدول لیگ، ساعت تمرین و عضویت آنلاین."
+
+msgid "Fixtures and results of %(name)s, with the points of every set, updated automatically from Swiss Volley."
+msgstr "برنامه و نتایج مسابقه‌های %(name)s با امتیاز هر ست، به‌روزرسانی خودکار از Swiss Volley."
+
+msgid "The current league table of %(name)s in Swiss Volley Région Genève, updated automatically."
+msgstr "جدول فعلی لیگ %(name)s در Swiss Volley Région Genève، با به‌روزرسانی خودکار."
+
+msgid "Meet the players and coaches of %(name)s, a volleyball club in Geneva."
+msgstr "با بازیکنان و مربیان %(name)s، باشگاه والیبال ژنو، آشنا شوید."
+
+msgid "Training days, times and halls of %(name)s in Geneva. Newcomers are welcome."
+msgstr "روزها، ساعت‌ها و سالن‌های تمرین %(name)s در ژنو. تازه‌واردها خوش آمدند."
+
+msgid "News from %(name)s: matches, events and life at the club."
+msgstr "اخبار %(name)s: مسابقه‌ها، رویدادها و زندگی باشگاه."
+
+msgid "The story, honours and people behind %(name)s, a volleyball club for Afghan youth in Geneva."
+msgstr "داستان، افتخارات و آدم‌های %(name)s، باشگاه والیبال جوانان افغان در ژنو."
+
+msgid "Contact %(name)s: email, phone, social media and a message form."
+msgstr "تماس با %(name)s: ایمیل، تلفن، شبکه‌های اجتماعی و فرم پیام."
+
+msgid "Photos of %(name)s: match days, trophies and club life in Geneva."
+msgstr "عکس‌های %(name)s: روزهای مسابقه، جام‌ها و زندگی باشگاه در ژنو."
+
+msgid "The partners and sponsors who support %(name)s in Geneva."
+msgstr "حامیان و اسپانسرهایی که از %(name)s در ژنو پشتیبانی می‌کنند."
+
+msgid "Join %(name)s: online membership form, fees and everything you need to start playing volleyball in Geneva."
+msgstr "عضویت در %(name)s: فرم آنلاین، حق عضویت و هرچه برای شروع والیبال در ژنو لازم است."

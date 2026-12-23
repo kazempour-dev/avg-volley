@@ -1,4 +1,4 @@
-{% extends "club/public/base.html" %}{% load i18n %}{% block title %}{% translate "Join us" %}{% endblock %}
+{% extends "club/public/base.html" %}{% load i18n %}{% block title %}{% translate "Join us" %}{% endblock %}{% block description %}{% blocktranslate with name=club.name %}Join {{ name }}: online membership form, fees and everything you need to start playing volleyball in Geneva.{% endblocktranslate %}{% endblock %}
 {% block content %}<div class="wrap page"><div class="no-print"><h1>{% translate "Join us" %}</h1>{% if texts.join %}<p class="lead" dir="auto">{{ texts.join }}</p>{% endif %}
 <p class="actions"><a class="button" href="{% url 'contact' %}?kind=trial">{% translate "Try a free session" %}</a></p>
 <section class="section"><h2>{% translate "Training" %}</h2>{% include "club/public/_timetable.html" %}{% include "club/public/_home_venue.html" %}</section></div>

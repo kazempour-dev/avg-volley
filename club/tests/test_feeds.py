@@ -1,8 +1,10 @@
+import json
 from datetime import UTC, datetime
 from io import BytesIO
 
 from PIL import Image
 
+from ..models import ClubSettings
 from .base import FIVE_SETS, PUBLIC, STRAIGHT_SETS, ClubTestCase
 
 
@@ -86,3 +88,34 @@ class CrawlerTests(ClubTestCase):
         self.other.name = "</script><script>alert(1)</script>"
         self.other.save()
         self.assertNotContains(self.client.get("/matches/avg-leman/", **PUBLIC), "<script>alert")
+
+
+class SearchEngineTests(ClubTestCase):
+    def structured_data(self, response):
+        html = response.content.decode()
+        start = html.index('<script type="application/ld+json">') + len('<script type="application/ld+json">')
+        return json.loads(html[start:html.index("</script>", start)])
+
+    def test_home_tells_search_engines_who_the_club_is(self):
+        ClubSettings.objects.update_or_create(pk=1, defaults={
+            "contact_email": "club@example.test", "facebook_url": "https://facebook.example/avg"})
+        response = self.client.get("/", **PUBLIC)
+        self.assertContains(response, "<title>Afghan Volleyball Genève – Club de volleyball à Genève</title>")
+        team, site = self.structured_data(response)["@graph"]
+        self.assertEqual((team["@type"], team["sport"], team["email"]), ("SportsTeam", "Volleyball", "club@example.test"))
+        self.assertEqual(team["sameAs"], ["https://facebook.example/avg"])
+        self.assertEqual(site["publisher"], {"@id": team["@id"]})
+
+    def test_every_section_has_its_own_description_in_every_language(self):
+        pages = ("/", "/matches/", "/standings/", "/players/", "/training/", "/news/", "/club/", "/contact/",
+                 "/gallery/", "/partners/", "/join/")
+        for prefix, locale in (("", "fr_CH"), ("/en", "en_GB"), ("/de", "de_CH"), ("/fa", "fa_IR")):
+            descriptions = set()
+            for page in pages:
+                response = self.client.get(prefix + page, **PUBLIC)
+                self.assertContains(response, f'<meta property="og:locale" content="{locale}">')
+                self.assertContains(response, "og-card")
+                html = response.content.decode()
+                start = html.index('<meta name="description" content="') + len('<meta name="description" content="')
+                descriptions.add(html[start:html.index('"', start)])
+            self.assertEqual(len(descriptions), len(pages), prefix)

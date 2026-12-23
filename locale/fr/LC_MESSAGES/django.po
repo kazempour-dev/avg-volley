@@ -1589,3 +1589,39 @@ msgstr "Hossein Kazempour"
 
 msgid "Need a website for your club or project? Get in touch"
 msgstr "Besoin d’un site pour votre club ou votre projet ? Écrivez-moi"
+
+msgid "Volleyball club in Geneva"
+msgstr "Club de volleyball à Genève"
+
+msgid "%(name)s is a volleyball club in Geneva. Fixtures, live results, the league table, training times and online membership."
+msgstr "%(name)s est un club de volleyball à Genève. Calendrier, résultats en direct, classement, entraînements et inscription en ligne."
+
+msgid "Fixtures and results of %(name)s, with the points of every set, updated automatically from Swiss Volley."
+msgstr "Calendrier et résultats de %(name)s, avec les points de chaque set, mis à jour automatiquement depuis Swiss Volley."
+
+msgid "The current league table of %(name)s in Swiss Volley Région Genève, updated automatically."
+msgstr "Le classement actuel de %(name)s en Swiss Volley Région Genève, mis à jour automatiquement."
+
+msgid "Meet the players and coaches of %(name)s, a volleyball club in Geneva."
+msgstr "Découvrez les joueurs et entraîneurs de %(name)s, club de volleyball à Genève."
+
+msgid "Training days, times and halls of %(name)s in Geneva. Newcomers are welcome."
+msgstr "Jours, horaires et salles d’entraînement de %(name)s à Genève. Les nouveaux sont les bienvenus."
+
+msgid "News from %(name)s: matches, events and life at the club."
+msgstr "Actualités de %(name)s : matchs, événements et vie du club."
+
+msgid "The story, honours and people behind %(name)s, a volleyball club for Afghan youth in Geneva."
+msgstr "L’histoire, le palmarès et les personnes de %(name)s, club de volleyball de la jeunesse afghane à Genève."
+
+msgid "Contact %(name)s: email, phone, social media and a message form."
+msgstr "Contacter %(name)s : e-mail, téléphone, réseaux sociaux et formulaire de message."
+
+msgid "Photos of %(name)s: match days, trophies and club life in Geneva."
+msgstr "Photos de %(name)s : jours de match, trophées et vie du club à Genève."
+
+msgid "The partners and sponsors who support %(name)s in Geneva."
+msgstr "Les partenaires et sponsors qui soutiennent %(name)s à Genève."
+
+msgid "Join %(name)s: online membership form, fees and everything you need to start playing volleyball in Geneva."
+msgstr "Rejoindre %(name)s : inscription en ligne, cotisation et tout ce qu’il faut pour jouer au volleyball à Genève."

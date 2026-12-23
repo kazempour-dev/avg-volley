@@ -8,13 +8,17 @@ from django.test import SimpleTestCase
 
 BASE = Path(settings.BASE_DIR)
 TEMPLATE = re.compile(r"""{%\s*translate\s+(?:"([^"]+)"|'([^']+)')""")
+BLOCK = re.compile(r"{%\s*blocktranslate\b[^%]*%}(.*?){%\s*endblocktranslate\s*%}", re.S)
+VARIABLE = re.compile(r"{{\s*(\w+)\s*}}")
 PYTHON = re.compile(r"""\b(?:_|gettext)\(\s*"([^"]+)"\s*\)""")
 
 
 def used_messages():
     found = set()
     for path in (BASE / "templates").rglob("*.html"):
-        found |= {a or b for a, b in TEMPLATE.findall(path.read_text())}
+        text = path.read_text()
+        found |= {a or b for a, b in TEMPLATE.findall(text)}
+        found |= {VARIABLE.sub(r"%(\1)s", block) for block in BLOCK.findall(text)}
     for path in (BASE / "club").rglob("*.py"):
         if "tests" not in path.parts and "migrations" not in path.parts:
             found |= set(PYTHON.findall(path.read_text()))

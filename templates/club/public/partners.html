@@ -1,4 +1,4 @@
-{% extends "club/public/base.html" %}{% load i18n %}{% block title %}{% translate "Partners" %}{% endblock %}
+{% extends "club/public/base.html" %}{% load i18n %}{% block title %}{% translate "Partners" %}{% endblock %}{% block description %}{% blocktranslate with name=club.name %}The partners and sponsors who support {{ name }} in Geneva.{% endblocktranslate %}{% endblock %}
 {% block content %}<div class="wrap page"><h1>{% translate "Partners" %}</h1>
 {% if sponsors %}{% if texts.sponsor_thanks %}<p class="lead" dir="auto">{{ texts.sponsor_thanks }}</p>{% endif %}{% include "club/public/_sponsor_list.html" %}{% endif %}
 <section class="section"><h2>{% translate "Support the team" %}</h2><p class="lead">{% translate "Would you like to support us? Write to us and we will find the right form together." %}</p>

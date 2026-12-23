@@ -17,6 +17,9 @@ def documents(request):
     return {"documents": SimpleLazyObject(published_documents)}
 
 
+LOCALES = {"fr": "fr_CH", "en": "en_GB", "de": "de_CH", "fa": "fa_IR"}
+
+
 def seo(request):
     """Canonical and alternate-language URLs, never pointing at the panel host."""
     path = request.path
@@ -34,4 +37,5 @@ def seo(request):
         "canonical": localized(get_language() or settings.LANGUAGE_CODE),
         "alternates": [(code, localized(code)) for code in codes],
         "default": localized(settings.LANGUAGE_CODE),
+        "locale": LOCALES.get(get_language(), "fr_CH"),
     }}

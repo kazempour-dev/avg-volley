@@ -1,4 +1,4 @@
-{% extends "club/public/base.html" %}{% load i18n static %}{% block title %}{% translate "Club" %}{% endblock %}
+{% extends "club/public/base.html" %}{% load i18n static %}{% block title %}{% translate "Club" %}{% endblock %}{% block description %}{% blocktranslate with name=club.name %}The story, honours and people behind {{ name }}, a volleyball club for Afghan youth in Geneva.{% endblocktranslate %}{% endblock %}
 {% block content %}<div class="wrap page"><div class="about"><img src="{% if club.logo %}{{ club.logo.url }}{% else %}{% static 'club/img/avg-logo.jpeg' %}{% endif %}" alt="{{ club.name }}" width="280" height="280">
 <div class="prose"><h1>{{ club.name }}</h1>{{ intro|linebreaks }}<p class="actions"><a class="button" href="{% url 'contact' %}">{% translate "Contact" %}</a> <a class="button button--ghost" href="{% url 'trainings' %}">{% translate "Training" %}</a></p></div></div>
 {% if honours %}<section class="section"><h2>{% translate "Honours" %}</h2><ol class="honours">{% for honour in honours %}<li data-reveal><b>{{ honour.year }}</b> <span dir="auto">{{ honour.text }}</span></li>{% endfor %}</ol></section>{% endif %}

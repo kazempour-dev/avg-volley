@@ -1,4 +1,4 @@
-{% extends "club/public/base.html" %}{% load i18n %}{% block title %}{% translate "Team" %}{% endblock %}
+{% extends "club/public/base.html" %}{% load i18n %}{% block title %}{% translate "Team" %}{% endblock %}{% block description %}{% blocktranslate with name=club.name %}Meet the players and coaches of {{ name }}, a volleyball club in Geneva.{% endblocktranslate %}{% endblock %}
 {% block content %}<div class="wrap page"><h1>{% translate "Team" %}</h1>{% if season %}<p class="lead">{% translate "Season" %} <bdi>{{ season.name }}</bdi></p>{% endif %}
 <div class="players">{% for membership in memberships %}{% include "club/public/_player_card.html" %}{% empty %}<p>{% translate "The roster will be published soon." %}</p>{% endfor %}</div>
 {% if coaches %}<section class="section"><h2>{% translate "Coaches" %}</h2>{% include "club/public/_people.html" with people=coaches %}</section>{% endif %}</div>{% endblock %}

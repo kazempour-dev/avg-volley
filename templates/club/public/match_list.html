@@ -1,5 +1,5 @@
 {% extends "club/public/base.html" %}{% load i18n %}
-{% block title %}{% translate "Matches" %}{% endblock %}
+{% block title %}{% translate "Matches" %}{% endblock %}{% block description %}{% blocktranslate with name=club.name %}Fixtures and results of {{ name }}, with the points of every set, updated automatically from Swiss Volley.{% endblocktranslate %}{% endblock %}
 {% block content %}<div class="wrap page">
 <h1>{% translate "Matches" %}</h1>
 <p class="actions"><a class="button button--ghost" href="{{ feed_url }}">{% translate "Subscribe in my calendar" %}</a> <a class="button button--ghost" href="{% url 'standings' %}">{% translate "League table" %}</a></p>
