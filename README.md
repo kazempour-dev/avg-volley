@@ -92,8 +92,12 @@ Windows without `make`: create a virtual environment, install
 Configuration is described in [.env.example](.env.example). Server files and
 recovery steps are in [deployment/](deployment/ROLLBACK_FA.md).
 
-## About the content
+## License
 
-Club texts, documents and the logo are the club's own. Photos of people are
-deliberately kept out of this repository; the import skips them when they are
-missing.
+The code is released under the [MIT License](LICENSE).
+
+The license does not cover the club's own material: the name and logo of
+Afghan Volleyball Genève, the texts and documents in `data/`, and its photos.
+They belong to the club. The fonts in `static/club/fonts/` keep their own
+licenses (SIL Open Font License). Photos of people are deliberately kept out of
+this repository; the import skips them when they are missing.
