@@ -1,0 +1,3 @@
+{% load i18n %}{% get_current_language as language %}
+<p>{% translate "Website designed and built by" %} <a href="https://kazempour.dev/{% if language != 'fr' %}{{ language }}/{% endif %}" rel="noopener">{% translate "Hossein Kazempour" %}</a></p>
+<p><a href="https://kazempour.dev/{% if language != 'fr' %}{{ language }}/{% endif %}contact/" rel="noopener">{% translate "Need a website for your club or project? Get in touch" %} <span aria-hidden="true">→</span></a></p>

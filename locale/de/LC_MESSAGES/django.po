@@ -1578,3 +1578,12 @@ msgstr "Ihre Rolle hat keinen Zugriff auf diese Seite"
 
 msgid "Your username:"
 msgstr "Dein Benutzername:"
+
+msgid "Website designed and built by"
+msgstr "Website gestaltet und entwickelt von"
+
+msgid "Hossein Kazempour"
+msgstr "Hossein Kazempour"
+
+msgid "Need a website for your club or project? Get in touch"
+msgstr "Brauchen Sie eine Website für Ihren Verein oder Ihr Projekt? Schreiben Sie mir"

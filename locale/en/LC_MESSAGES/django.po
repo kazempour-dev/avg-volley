@@ -1564,3 +1564,12 @@ msgstr "Your role does not include this page"
 
 msgid "Your username:"
 msgstr "Your username:"
+
+msgid "Website designed and built by"
+msgstr "Website designed and built by"
+
+msgid "Hossein Kazempour"
+msgstr "Hossein Kazempour"
+
+msgid "Need a website for your club or project? Get in touch"
+msgstr "Need a website for your club or project? Get in touch"

@@ -1561,3 +1561,12 @@ msgstr "نقش شما به این صفحه دسترسی ندارد"
 
 msgid "Your username:"
 msgstr "نام کاربری شما:"
+
+msgid "Website designed and built by"
+msgstr "طراحی و ساخت سایت:"
+
+msgid "Hossein Kazempour"
+msgstr "حسین کاظم‌پور"
+
+msgid "Need a website for your club or project? Get in touch"
+msgstr "برای باشگاه یا پروژهٔ خودتان سایت می‌خواهید؟ به من پیام دهید"

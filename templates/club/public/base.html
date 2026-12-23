@@ -27,4 +27,4 @@
   </ul>
 </div><div class="wrap site-footer__legal"><p>© {% now "Y" %} {{ club.name }}</p>
   <ul>{% for document in documents.values %}{% if document.slug != "reglement" %}<li><a href="{{ document.get_absolute_url }}">{{ document }}</a></li>{% endif %}{% endfor %}</ul>
-</div></footer>{% endblock %}
+</div><div class="wrap site-footer__credit">{% include "club/public/_credit.html" %}</div></footer>{% endblock %}

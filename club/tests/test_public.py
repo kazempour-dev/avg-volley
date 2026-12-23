@@ -112,6 +112,13 @@ class PageTests(ClubTestCase):
         self.assertContains(self.client.get("/en/", **PUBLIC), "Hello Geneva")
         self.assertContains(self.client.get("/fa/", **PUBLIC), "سلام ژنو")
 
+    def test_footer_credits_the_developer_in_the_reader_language(self):
+        languages = (("", "Site conçu"), ("en/", "Website designed"), ("de/", "Website gestaltet"), ("fa/", "طراحی و ساخت"))
+        for prefix, words in languages:
+            page = self.client.get(f"/{prefix}", **PUBLIC)
+            self.assertContains(page, words)
+            self.assertContains(page, f'href="https://kazempour.dev/{prefix}contact/"')
+
     def test_roster_shows_only_the_current_season(self):
         player = Player.objects.create(name="Seasonal", show_as="first")
         old = Season.objects.create(name="old", starts_on=date(2025, 8, 1), ends_on=date(2026, 6, 30), active=True)
