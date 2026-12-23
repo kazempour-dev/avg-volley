@@ -89,6 +89,9 @@ def _import_photos(show_drafts, report):
         name, taken_on = photo["file"], date.fromisoformat(photo["date"])
         if MediaAsset.objects.filter(source_name=name).exists():
             continue
+        if not (folder / name).exists():  # photos of people are kept out of the public repository
+            report.notices.append(f"photo {name} is not in data/media; add it there to import it")
+            continue
         position, *titles = ALBUMS[photo["album"]]
         album, _created = Album.objects.get_or_create(
             slug=photo["album"], defaults=_by_language("title", titles) | {"position": position})

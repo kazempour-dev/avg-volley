@@ -1,6 +1,7 @@
 """Documents, photos, consent, membership form and contact emails."""
 from datetime import timedelta
 from io import StringIO
+from pathlib import Path
 from unittest import mock
 
 from django.core import mail
@@ -77,6 +78,15 @@ class ImportedContentTests(ClubTestCase):
         self.assertTrue(photo.width and photo.height)
         for prefix, caption in (("", "Les trophées"), ("/en", "The trophies"), ("/de", "Die Pokale"), ("/fa", "جام‌ها")):
             self.assertContains(self.client.get(f"{prefix}/gallery/", **PUBLIC), caption)
+
+    def test_a_photo_missing_from_the_folder_is_skipped_with_a_notice(self):
+        MediaAsset.objects.filter(source_name="logo-avg.jpg").delete()
+        output = StringIO()
+        real = Path.exists
+        with mock.patch.object(Path, "exists", lambda path: path.name != "logo-avg.jpg" and real(path)):
+            call_command("import_avg_content", stdout=output)
+        self.assertIn("logo-avg.jpg is not in data/media", output.getvalue())
+        self.assertFalse(MediaAsset.objects.filter(source_name="logo-avg.jpg").exists())
 
     def test_every_translation_has_the_sections_of_the_french_text(self):
         for document in ClubDocument.objects.exclude(slug="statuts"):
