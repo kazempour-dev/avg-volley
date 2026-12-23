@@ -3,6 +3,9 @@
 Website and management panel of Afghan Volleyball Genève, in French, English,
 German and Persian. [راهنمای فارسی](README_FA.md)
 
+**Live:** <https://avgvolley.ch> · Results and the league table update themselves from the
+Swiss Volley API. Built by [Hossein Kazempour](https://kazempour.dev).
+
 ```sh
 make setup      # virtual environment, packages, database
 make demo       # optional: fictional sample data and panel roles
